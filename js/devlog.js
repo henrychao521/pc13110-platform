@@ -1065,6 +1065,24 @@ const PHASES = [
       '驗證:node --check;三視圖測試照舊通過',
     ],
   },
+  {
+    tag: '段落 71',
+    date: '2026-11-11',
+    title: '控制板與機台 3D 模型重畫:ESP32、micro:bit 依官方尺寸新建,Arduino、麵包板、3D 印表機換成依型錄建模的版本',
+    verbatim: '我剛剛在iphone 18 pro看過了，這板內榮很不錯。<br>但有些過去畫的圖片、3D物件都還是錯的。<br>我有連接onshape，你可以檢視一下各項工具、機器、設備、物理模擬等內容，重新運用onshape、blender或是openscad重新繪製嗎？',
+    context: '舊的 5 個 glb 都是藍色單色塊狀,排針像柵欄,認不出是哪一塊板子。生活科技平台已有一套 build123d 依型錄實際尺寸建模、Blender 上材質輸出 glb 的管線(models/tool-glb/),Arduino、麵包板、3D 印表機已用它重畫過,直接沿用;ESP32 與 micro:bit 用同一套管線新建。',
+    decisions: [
+      '沿用生活科技平台的 build123d 版:arduino、breadboard、printer3d(頁面只設檔案路徑、viewer 自動縮放,直接替換可行)',
+      'ESP32-DevKitC V4:依 Espressif 使用指南與 WROOM-32 規格書,54.4 × 27.9 mm,模組含屏蔽罩與 PCB 天線、兩排 19 腳排針朝下',
+      'micro:bit V2:外框依 tech.microbit.org;5 個大孔間距與背面元件位置是依照片估計,腳本檔頭已註明',
+      '沒用 Onshape:這幾件都是規則外形,build123d 腳本可重跑、可追溯尺寸出處,Onshape 免費帳號每年只有 2500 次 API 呼叫',
+    ],
+    outputs: [
+      'assets/models/arduino、breadboard、printer3d、esp32、microbit .glb(舊 0.1～3.4 MB → 新 29～76 KB)',
+      'boards.html、print3d.html、components.html 的 glb 加 ?v=2;boards.html 拿掉「OpenSCAD 製作」的舊說明',
+      '驗證:Blender 四視圖逐張目視、measure_glb.py 外框與官方尺寸相符(2% 內)',
+    ],
+  },
 ];
 
 /* ============================================================
