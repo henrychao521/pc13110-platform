@@ -106,7 +106,7 @@
     <script>
     (function(){
       var v=document.getElementById('bd3d-viewer'),tabs=document.querySelectorAll('#bd3d-tabs .bd3d-btn');
-      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'#0ea5e9':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';});}
+      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'var(--brand,#0ea5e9)':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';});}
       tabs.forEach(function(b){
         b.style.cssText='padding:6px 14px;border:none;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600';
         b.addEventListener('click',function(){v.setAttribute('src','../../assets/models/'+b.dataset.src);sel(b);});
