@@ -25,7 +25,7 @@ const MATERIALS = [
     note: '風扣板即發泡板(Foam Board/Foam Core),「風扣」是 Foam Core 的音譯。' },
   { emoji: '🧽', name: 'PU 泡綿',
     img: 'pu-foam.jpg', credit: 'Silverchemist・CC BY-SA 3.0', file: 'Molded_polyurethane_foam.JPG',
-    feat: '質地軟、好塑形,可手工鋸切並用砂紙磨出外型。',
+    feat: '做模型用的是硬質的 PU 發泡材（不是會回彈的軟海綿）:好塑形,可手工鋸切並用砂紙磨出外型。',
     use: '產品外觀模型,反覆操作做出心中的造型。',
     note: '表面會有孔洞,需塗補土填補。' },
   { emoji: '🪣', name: '補土（Filler）',
