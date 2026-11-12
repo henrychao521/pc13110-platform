@@ -83,9 +83,11 @@ function drawCam(ctx, w, h) {
   ctx.fillRect(C.x - 9, followerBottom - 80, 18, 80);
   ctx.fillStyle = '#FBBF24';
   ctx.beginPath(); ctx.arc(C.x, followerBottom, 11, 0, 7); ctx.fill();
-  /* 導軌 */
+  /* 導軌:固定在機架上的導套,位置與長度不隨從動件改變。
+     桿身(followerBottom−80 ～ followerBottom)在整個行程都會經過 C.y−111 ～ C.y−83;
+     取其中 C.y−111 ～ C.y−95,滾子升到最高點(頂緣 C.y−94)也不會撞進導套。 */
   ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
-  ctx.strokeRect(C.x - 16, h * 0.05, 32, followerBottom - 80 - h * 0.05 + 4);
+  ctx.strokeRect(C.x - 16, C.y - 111, 32, 16);
   ctx.fillStyle = '#fff'; ctx.font = '12px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText('凸輪旋轉', C.x, C.y + 34);
   ctx.fillText('↕ 從動件升降', C.x, h * 0.05 - 6);

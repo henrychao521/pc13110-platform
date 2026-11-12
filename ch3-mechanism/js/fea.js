@@ -14,6 +14,17 @@ const canvas = document.getElementById('feaCanvas');
 function maxStress() { return load * 12 / (thick * thick); }
 function safetyFactor() { return MATERIALS[mat].yield / maxStress(); }
 
+/* 雲圖用的示意應力場:以「內側轉角」為唯一峰值,數值 = 面板的最大應力,
+   往水平臂端點方向遞減(最多 −85%)、往垂直臂頂端遞減(最多 −70%),全場連續。
+   每格取「格子到內側轉角的最近距離」,所以碰到轉角的格子恰為最大值,
+   場內不會出現高於面板最大應力的格子。 */
+function feaCellStress(px, py, cell, cornerX, cornerY, hL, vH, stress0) {
+  const dx = Math.max(px - cornerX, cornerX - (px + cell), 0);
+  const dy = Math.max(py - cornerY, cornerY - (py + cell), 0);
+  const u = Math.hypot(dx / hL * 0.85, dy / vH * 0.7);
+  return stress0 * Math.max(0, 1 - u);
+}
+
 /* 應力 → 顏色(藍→綠→黃→紅) */
 function stressColor(t) {
   t = Math.max(0, Math.min(1, t));
@@ -36,31 +47,14 @@ function draw() {
   const wallX = 70, topY = 50;
   const armT = 18 + thick * 4;                 /* 支架壁厚(畫面)*/
   const vH = 150, hL = w - wallX - 90;
-  const cornerX = wallX, cornerY = topY + vH;   /* 內側轉角 */
-
-  /* 牆 */
-  ctx.fillStyle = '#475569';
-  ctx.fillRect(wallX - 24, topY - 14, 24, vH + armT + 28);
-  for (let y = topY - 8; y < topY + vH + armT + 20; y += 14) {
-    ctx.strokeStyle = '#1E293B'; ctx.beginPath();
-    ctx.moveTo(wallX - 24, y); ctx.lineTo(wallX - 12, y - 9); ctx.stroke();
-  }
+  const cornerX = wallX + armT, cornerY = topY + vH;   /* 內側轉角(與下方標示圓圈同一點) */
 
   /* 以網格繪製 L 型支架,每格依應力上色 */
   const stress0 = maxStress();
   const yieldV = MATERIALS[mat].yield;
   const cell = 6;
-  function cellAt(px, py, inV, inH) {
-    /* 應力:離內側轉角越近越大;水平臂上的彎矩沿長度遞減 */
-    let s;
-    if (inV) {           /* 垂直臂 */
-      const distBelow = (cornerY - py) / vH;     /* 0 在轉角,1 在頂 */
-      s = stress0 * (1 - distBelow * 0.7);
-    } else {             /* 水平臂 */
-      const along = (px - cornerX) / hL;          /* 0 在轉角,1 在端點 */
-      s = stress0 * (1 - along * 0.85);
-    }
-    return s;
+  function cellAt(px, py) {
+    return feaCellStress(px, py, cell, cornerX, cornerY, hL, vH, stress0);
   }
   ctx.lineWidth = 0;
   for (let py = topY; py < cornerY + armT; py += cell) {
@@ -68,7 +62,7 @@ function draw() {
       const inV = (px < wallX + armT) && (py < cornerY + armT);
       const inH = (py >= cornerY) && (py < cornerY + armT) && (px < wallX + hL);
       if (!inV && !inH) continue;
-      const s = cellAt(px, py, inV, inH);
+      const s = cellAt(px, py);
       ctx.fillStyle = stressColor(s / yieldV);
       ctx.fillRect(px, py, cell, cell);
     }

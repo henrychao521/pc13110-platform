@@ -149,6 +149,7 @@ function drawPreview() {
   });
   s.ctx.fillStyle = 'rgba(255,255,255,.5)'; s.ctx.font = '12px "Noto Sans TC"';
   s.ctx.fillText(`圖案預覽：${P.design}（${P.mode}模式)`, s.ox, s.oy - 6);
+  return s;
 }
 
 /* ---- 加工動畫 ---- */
@@ -169,7 +170,6 @@ function run() {
   running = true;
   document.getElementById('goBtn').disabled = true;
   resEl.innerHTML = '';
-  const s = setup();
   drawPreview();
 
   /* 攤平所有線段 */
@@ -180,32 +180,45 @@ function run() {
   const colors = { good: '#22C55E', undercut: '#FBBF24', burnt: '#9A6B3F' };
   const col = colors[outcome];
 
+  /* 每一格都清畫面重畫:底圖 → 已加工線段(結果色) → 雷射頭紅點。
+     紅點只存在於當前位置,不會殘留蓋住結果色。
+     回傳目前雷射頭位置(全部完成時為 null,不畫紅點)。 */
+  function redraw(si, t) {
+    const s = drawPreview();
+    s.ctx.strokeStyle = col;
+    s.ctx.lineWidth = outcome === 'burnt' ? 4 : 2.4;
+    s.ctx.setLineDash(outcome === 'undercut' ? [4, 4] : []);
+    let head = null;
+    for (let k = 0; k < segs.length && k <= si; k++) {
+      const A = T(segs[k][0], s), B = T(segs[k][1], s);
+      const f = k < si ? 1 : Math.min(1, t);
+      const cx = A.x + (B.x - A.x) * f, cy = A.y + (B.y - A.y) * f;
+      s.ctx.beginPath(); s.ctx.moveTo(A.x, A.y); s.ctx.lineTo(cx, cy); s.ctx.stroke();
+      if (k === si) head = { x: cx, y: cy };
+    }
+    s.ctx.setLineDash([]);
+    if (head) {
+      /* 雷射頭 + 光點 */
+      s.ctx.fillStyle = '#EF4444';
+      s.ctx.beginPath(); s.ctx.arc(head.x, head.y, 4, 0, Math.PI * 2); s.ctx.fill();
+      s.ctx.strokeStyle = 'rgba(239,68,68,.4)';
+      s.ctx.beginPath(); s.ctx.arc(head.x, head.y, 8, 0, Math.PI * 2); s.ctx.stroke();
+    }
+  }
+
   let si = 0, t = 0;
   const speedStep = 0.04 + P.speed * 0.03;
   const timer = setInterval(() => {
     if (si >= segs.length) {
       clearInterval(timer);
+      redraw(si, 0);            /* 成品:只留結果色線條,不含紅點 */
       running = false;
       document.getElementById('goBtn').disabled = false;
       finish(outcome);
       return;
     }
-    const [a, b] = segs[si];
-    const A = T(a, s), B = T(b, s);
     t += speedStep;
-    const cx = A.x + (B.x - A.x) * Math.min(1, t);
-    const cy = A.y + (B.y - A.y) * Math.min(1, t);
-    /* 畫已加工線段 */
-    s.ctx.strokeStyle = col;
-    s.ctx.lineWidth = outcome === 'burnt' ? 4 : 2.4;
-    s.ctx.setLineDash(outcome === 'undercut' ? [4, 4] : []);
-    s.ctx.beginPath(); s.ctx.moveTo(A.x, A.y); s.ctx.lineTo(cx, cy); s.ctx.stroke();
-    s.ctx.setLineDash([]);
-    /* 雷射頭 + 光點 */
-    s.ctx.fillStyle = '#EF4444';
-    s.ctx.beginPath(); s.ctx.arc(cx, cy, 4, 0, Math.PI * 2); s.ctx.fill();
-    s.ctx.strokeStyle = 'rgba(239,68,68,.4)';
-    s.ctx.beginPath(); s.ctx.arc(cx, cy, 8, 0, Math.PI * 2); s.ctx.stroke();
+    redraw(si, t);
     if (typeof SoundFX !== 'undefined' && Math.random() < .25) SoundFX.tick();
     if (t >= 1) { t = 0; si++; }
   }, 30);

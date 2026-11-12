@@ -341,7 +341,7 @@ function renderQuizQ(i, box) {
             <path class="csim-wire ${mode==='discharge'?'live':''}" d="M300 70 L500 70 L500 128"/>
             <line x1="280" y1="130" x2="320" y2="130" stroke="#1F2937" stroke-width="3"/>
             <line x1="280" y1="150" x2="320" y2="150" stroke="#1F2937" stroke-width="3"/>
-            <rect id="capFill" x="280" y="118" width="40" height="10" fill="#FCD34D" opacity="${f}"/>
+            <rect id="capFill" x="282" y="132" width="36" height="16" fill="#FCD34D" opacity="${f}"/>
             <text x="300" y="170" text-anchor="middle" font-size="11" fill="#6B7280">電容 C</text>
             ${resistor(180, 70, '1kΩ')}
             ${led(500, 140, mode==='discharge' && f>0.05, '#22C55E', 90)}
@@ -442,6 +442,9 @@ function renderQuizQ(i, box) {
     },
     trans: {
       init() {
+        /* 圖中電路的電流(常見值:Vbe ≈ 0.7 V、紅光 LED 順向電壓 Vf ≈ 2.0 V、Vce(sat) ≈ 0.2 V):
+           基極 Ib = (9 − 0.7) / 10 kΩ ≈ 0.83 mA
+           集極 Ic = (9 − 2.0 − 0.2) / 220 Ω ≈ 30.9 mA(由 220 Ω 與 LED 決定,電晶體為飽和導通) */
         let base = false;
         const draw = () => {
           svg.innerHTML = `
@@ -456,6 +459,13 @@ function renderQuizQ(i, box) {
             <path id="bPath" class="csim-wire ${base?'live':''}"
               d="M83 198 L83 175 L380 175 L380 140 L400 140"/>
             <path class="csim-wire ${base?'live':''}" d="M83 242 L83 250"/>
+            <!-- 電流點走的完整迴路(不顯示線條,只給黃點定位):
+                 主迴路 電源＋→220Ω→LED→集極 C→射極 E→共地線→電源−;
+                 基極迴路 電源＋→10kΩ→基極 B→射極 E→共地線→電源− -->
+            <path id="cLoop" fill="none" stroke="none"
+              d="M83 58 L83 30 L640 30 L640 70 L464 70 L464 102 L464 120 L438 132 L438 148 L464 160 L464 178 L464 250 L40 250 L40 102 L83 102"/>
+            <path id="bLoop" fill="none" stroke="none"
+              d="M83 198 L83 175 L380 175 L380 140 L400 140 L438 140 L438 148 L464 160 L464 178 L464 250 L83 250 L83 242"/>
             ${resistor(220, 175, '10kΩ')}
             <text x="280" y="266" font-size="11" fill="#6B7280">基極小電流(透過 10kΩ 限流);兩迴路共地</text>
             <g transform="translate(450,140)">
@@ -479,7 +489,12 @@ function renderQuizQ(i, box) {
               <text y="-26" text-anchor="middle" font-size="10" font-weight="700" fill="#1F2937">${base?'按下':'放開'}</text>
             </g>`;
           const groups = [];
-          if (base) { groups.push(makeDots('cPath', 12)); groups.push(makeDots('bPath', 5)); }
+          /* 黃點沿完整迴路流動(流進 B、C 後由 E 流出、回到電源負極:IE = IB + IC)。
+             迴路比原本只到腳位的路徑長,速度(每格走全長的比例)相應調小,維持原本的視覺速度。 */
+          if (base) {
+            const gc = makeDots('cLoop', 22); gc.speed = 0.007; groups.push(gc);
+            const gb = makeDots('bLoop', 8);  gb.speed = 0.006; groups.push(gb);
+          }
           return groups;
         };
         let groups = draw();
@@ -491,11 +506,11 @@ function renderQuizQ(i, box) {
               base = !base; groups = draw();
               document.getElementById('tFlip').classList.toggle('on', base);
               infoEl.innerHTML = base
-                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>:幾 mA 基極電流就控制了幾百 mA 集極電流——「<strong>小電流控制大電流</strong>」。'
+                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>:圖中不到 1 mA(約 0.8 mA)的基極電流,就控制了約 30 mA 的集極電流——「<strong>小電流控制大電流</strong>」。'
                 : '⏸ 基極沒電流 → 電晶體截止 → 主迴路斷掉 → LED 不亮。';
             });
           },
-          tick() { for (const g of groups) stepDots(g, 0.014); },
+          tick() { for (const g of groups) stepDots(g, g.speed || 0.014); },
         };
       },
     },

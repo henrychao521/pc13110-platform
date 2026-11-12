@@ -29,6 +29,11 @@ document.getElementById('loadSlider').addEventListener('input', e => {
   draw();
 });
 
+/* ---- 相對應力(0～1):σ ∝ 載重 ×(1 − 位置)÷ 厚度² ---- */
+function beamStress(load, thick, t0) {
+  return (load / 100) * (1 - t0) / (thick * thick);
+}
+
 /* ---- 繪製懸臂梁 ---- */
 const canvas = document.getElementById('beamCanvas');
 function draw() {
@@ -40,7 +45,8 @@ function draw() {
   ctx.clearRect(0, 0, w, h);
 
   const wallX = 60, beamLen = w - 130, beamY = h * 0.38;
-  const beamThick = 10 + thick * 9;
+  /* 畫面梁厚與計算用的厚度比例一致（細：中：粗 = 1：2：3） */
+  const beamThick = thick * 12;
 
   /* 牆 */
   ctx.fillStyle = '#475569';
@@ -61,8 +67,11 @@ function draw() {
     const t0 = i / N, t1 = (i + 1) / N;
     const x0 = wallX + beamLen * t0, x1 = wallX + beamLen * t1;
     const d0 = maxDefl * t0 * t0, d1 = maxDefl * t1 * t1;
-    /* 應力:固定端最大(彎矩最大)→ 紅,自由端 → 藍 */
-    const stress = 1 - t0;
+    /* 相對應力:懸臂梁端點載重 P、長 L、矩形斷面 b×h,距固定端 x 處
+       彎矩 M = P(L−x),表面彎曲應力 σ = 6M/(b·h²)
+       → 與載重成正比、與厚度平方成反比、沿梁長線性遞減到自由端為 0。
+       以「細梁(thick=1)、最大載重 100、固定端」的應力為 1 做正規化。 */
+    const stress = beamStress(load, thick, t0);
     const r = Math.round(60 + stress * 195);
     const g = Math.round(120 - stress * 70);
     const b = Math.round(220 - stress * 180);
@@ -76,25 +85,45 @@ function draw() {
     ctx.fill();
   }
 
-  /* 自由端載重箭頭 */
+  /* 自由端載重箭頭（載重為 0 時不畫力箭頭） */
   const tipX = wallX + beamLen, tipY = beamY + maxDefl + beamThick;
-  const arrowLen = 18 + load * 0.5;
-  ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(tipX, tipY); ctx.lineTo(tipX, tipY + arrowLen); ctx.stroke();
-  ctx.fillStyle = '#0F172A';
-  ctx.beginPath();
-  ctx.moveTo(tipX, tipY + arrowLen + 8);
-  ctx.lineTo(tipX - 6, tipY + arrowLen);
-  ctx.lineTo(tipX + 6, tipY + arrowLen);
-  ctx.fill();
   ctx.font = '12px "Noto Sans TC"';
-  ctx.fillText(`載重 ${load}`, tipX + 10, tipY + arrowLen);
+  if (load > 0) {
+    const arrowLen = 18 + load * 0.5;
+    ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY); ctx.lineTo(tipX, tipY + arrowLen); ctx.stroke();
+    ctx.fillStyle = '#0F172A';
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY + arrowLen + 8);
+    ctx.lineTo(tipX - 6, tipY + arrowLen);
+    ctx.lineTo(tipX + 6, tipY + arrowLen);
+    ctx.fill();
+    ctx.fillText(`載重 ${load}`, tipX + 10, tipY + arrowLen);
+  } else {
+    ctx.fillStyle = '#64748B';
+    ctx.textAlign = 'right';
+    ctx.fillText('載重 0（尚未施力）', tipX + 60, tipY + 16);
+    ctx.textAlign = 'left';
+  }
 
-  /* 應力集中標示 */
-  ctx.fillStyle = '#DC2626';
-  ctx.font = '700 11px "Noto Sans TC"';
-  ctx.fillText('← 應力最大（最易斷裂）', wallX + 6, beamY - 10);
+  /* 應力最大位置標示（有載重才有應力） */
+  if (load > 0) {
+    ctx.fillStyle = '#DC2626';
+    ctx.font = '700 11px "Noto Sans TC"';
+    ctx.fillText('← 這支梁應力最大處（最易斷裂）', wallX + 6, beamY - 10);
+  }
+
+  /* 圖例:顏色 = 相對應力 */
+  const lgX = wallX, lgY = 10, lgW = 110, lgH = 8;
+  const grad = ctx.createLinearGradient(lgX, 0, lgX + lgW, 0);
+  grad.addColorStop(0, 'rgb(60,120,220)');
+  grad.addColorStop(1, 'rgb(255,50,40)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(lgX, lgY, lgW, lgH);
+  ctx.fillStyle = '#64748B';
+  ctx.font = '11px "Noto Sans TC"';
+  ctx.fillText('相對應力:低 → 高（最紅 = 細梁、最大載重時的固定端）', lgX, lgY + lgH + 13);
 
   /* 統計 */
   const stat = document.getElementById('beamStat');
