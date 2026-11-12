@@ -226,7 +226,8 @@ function renderQuizQ(i, box) {
           listen(update) { slider.addEventListener('input', update); },
           read() {
             const lux = upd();
-            const R_ldr = Math.max(50, 1e6 / Math.pow(Math.max(1, lux), 0.7));
+            /* 依常見 GL5528 規格:10 lux 約 8～20kΩ(取 15kΩ)、γ≈0.7、全暗約 1MΩ → R = 15kΩ × (lux/10)^-0.7 */
+            const R_ldr = lux <= 0 ? 1e6 : Math.min(1e6, Math.max(50, 15000 * Math.pow(lux / 10, -0.7)));
             const v = 3.3 * 10000 / (10000 + R_ldr);
             const adc = Math.round(4095 * v / 3.3);
             return `光線=${lux} lux | R(LDR)≈${Math.round(R_ldr)}Ω | analogRead(34)=${adc} | V≈${v.toFixed(2)}V`;

@@ -144,6 +144,18 @@ function parseLine(line) {
   return { shape, p };
 }
 
+/* 檢查一行的參數：回傳錯誤訊息字串，沒問題回傳 ''（不認識的零件交給 buildModel 報錯） */
+const SIZE_KEYS = { box: ['w', 'd', 'h'], cylinder: ['r', 'h'], sphere: ['r'], cone: ['r', 'h'] };
+function badParam(shape, p) {
+  for (const k of (SIZE_KEYS[shape] || [])) {
+    if (k in p && !(Number.isFinite(p[k]) && p[k] > 0)) return `${k} 必須是大於 0 的數字`;
+  }
+  for (const k of ['x', 'y', 'z']) {
+    if (!Number.isFinite(p[k])) return `${k} 必須是數字`;
+  }
+  return '';
+}
+
 /* 錯誤訊息會帶入使用者輸入的零件名稱，寫進 innerHTML 前先跳脫 */
 function escHtml(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
@@ -166,6 +178,9 @@ function buildModel(fromUser = false) {
     if (!parsed) return;
     const { shape, p } = parsed;
     let geo;
+    /* 尺寸參數有寫就必須是大於 0 的數字（原本 h=0、r=abc、負數會被 || 靜默換成預設值）；位置必須是數字 */
+    const bad = badParam(shape, p);
+    if (bad) { errors.push(`第 ${idx + 1} 行:${bad}`); return; }
     try {
       if (shape === 'box') geo = new THREE.BoxGeometry(p.w || 20, p.h || 20, p.d || 20);
       else if (shape === 'cylinder') geo = new THREE.CylinderGeometry(p.r || 10, p.r || 10, p.h || 20, 40);

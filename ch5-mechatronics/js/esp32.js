@@ -53,8 +53,7 @@ Interactions.SequencePuzzle({
   container: '#seqArea',
   title: '把 ESP32 在 Arduino IDE 的開發流程排回正確順序',
   items: [
-    '下載並安裝 Arduino IDE',
-    '安裝 USB 晶片驅動程式(CP210x 或 CH340)',
+    '下載並安裝 Arduino IDE 與 USB 晶片驅動程式(CP210x 或 CH340)',
     '在「開發板管理員」安裝 ESP32 相容性套件',
     '在工具選單選擇開發板(如 NodeMCU-32S,選 Node32s 也可)與序列埠',
     '撰寫程式,編譯並上傳燒錄到 ESP32',
@@ -132,7 +131,7 @@ Interactions.SequencePuzzle({
     const d = +slider.value;
     dutyVal.textContent = d + '%';
     led.style.opacity = (d / 100).toFixed(2);
-    volt.textContent = (3.3 * d / 100).toFixed(2) + ' V';
+    volt.textContent = (Math.round(3.3 * d * 10) / 1000).toFixed(3) + ' V';   /* 三位小數:25% → 0.825 V,與檢核題一致(toFixed(2) 會顯示 0.82) */
     draw();
   }
   slider.addEventListener('input', update);
@@ -146,22 +145,28 @@ const QUIZ = [
     options: [
       { text: '內建 WiFi 與藍牙,適合物聯網專案', correct: true,
         explain: '正確。ESP32 把 WiFi 與藍牙做進晶片,還有雙核心 CPU,很適合需要連網的專案。' },
-      { text: '完全不需要寫程式', correct: false },
-      { text: '體積比房子還大', correct: false },
+      { text: '工作電壓是 5V,可直接接各種 5V 感測器', correct: false,
+        explain: 'ESP32 的工作電壓是 3.3V,不是 5V;它相較於 Uno 最大的優勢是內建 WiFi 與藍牙。' },
+      { text: '運算速度較慢,但比 Uno 更省電', correct: false,
+        explain: 'ESP32 是雙核心 CPU,運算速度比 Uno 快;它最大的優勢是內建 WiFi 與藍牙。' },
     ] },
   { question: 'ESP32 的 GPIO6～11 腳位,為什麼「不建議使用」?',
     options: [
       { text: '它們已接到模組內部存放程式的快閃記憶體,接其他元件會讓程式無法讀取、無法開機或當機', correct: true,
         explain: '正確。GPIO6～11 是 ESP32 讀取 SPI 快閃記憶體(Flash)的腳位,CPU 執行程式時一直在用;燒錄程式則是走 GPIO1/GPIO3 的序列埠。' },
-      { text: '它們會漏電', correct: false },
-      { text: '它們的電壓特別高', correct: false },
+      { text: '它們是只能輸入、不能輸出的腳位,所以沒辦法用來控制 LED 或馬達這類需要輸出訊號的元件', correct: false,
+        explain: '只能輸入的是 GPIO34～39。GPIO6～11 的問題是已接到模組內部的快閃記憶體,CPU 執行程式時一直在用。' },
+      { text: '它們輸出的是 5V 而不是 3.3V,直接接上一般 3.3V 的感測器或模組會把元件燒壞', correct: false,
+        explain: 'ESP32 的 GPIO 都是 3.3V 邏輯,沒有 5V 輸出的腳位。GPIO6～11 的問題是已接到模組內部的快閃記憶體。' },
     ] },
   { question: '在「序列埠控制 LED」實作中,為什麼「閃爍模式」的程式碼要放在會持續執行的迴圈裡?',
     options: [
       { text: '因為閃爍需要「持續地」改變 LED 狀態,不是一次性設定', correct: true,
         explain: '正確。恆亮/恆滅是一次設定;閃爍要不斷切換狀態,所以必須放在持續執行的迴圈中。' },
-      { text: '因為迴圈裡的程式比較漂亮', correct: false },
-      { text: '因為這樣比較省電', correct: false },
+      { text: '因為 LED 設定一次就會自己閃,放進迴圈只是讓程式比較整齊', correct: false,
+        explain: 'LED 本身只有亮與滅兩種狀態,不會自己閃;要閃爍就得由程式反覆切換,所以要放在持續執行的迴圈裡。' },
+      { text: '因為程式放在迴圈裡比較省電,LED 也比較不容易壞', correct: false,
+        explain: '放在迴圈裡和省電無關。閃爍要不斷切換亮與滅,不是一次性設定,所以必須放在持續執行的迴圈中。' },
     ] },
   { question: 'ESP32 以 PWM 輸出(高電位 3.3V),工作週期 25% 時,腳位的「平均電壓」約是多少?',
     options: [

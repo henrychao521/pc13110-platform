@@ -251,17 +251,26 @@ window.Interactions = (function() {
     const feedbackEl = root.querySelector('.dq-feedback');
     let answered = false;
 
-    options.forEach((opt, i) => {
+    // 顯示順序洗牌（避免正解固定在同一個位置）;作答紀錄仍用原始選項代號,與 register 的 options／answer 對得上
+    const order = options.map((_, k) => k);
+    for (let k = order.length - 1; k > 0; k--) {
+      const r = Math.floor(Math.random() * (k + 1));
+      [order[k], order[r]] = [order[r], order[k]];
+    }
+
+    order.forEach((i, pos) => {
+      const opt = options[i];
       const btn = document.createElement('button');
       btn.style.cssText = 'background:#fff;border:2px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14px;text-align:left;cursor:pointer;font-family:var(--font-sans);transition:all .2s';
-      btn.innerHTML = `<strong>${String.fromCharCode(65 + i)}.</strong> ${opt.text}`;
+      btn.innerHTML = `<strong>${String.fromCharCode(65 + pos)}.</strong> ${opt.text}`;
       btn.addEventListener('mouseenter', () => { if (!answered) btn.style.borderColor = 'var(--primary)'; });
       btn.addEventListener('mouseleave', () => { if (!answered) btn.style.borderColor = 'var(--border)'; });
       btn.addEventListener('click', () => {
         if (answered) return;
         answered = true;
         // 標記所有選項
-        optsEl.querySelectorAll('button').forEach((b, j) => {
+        optsEl.querySelectorAll('button').forEach((b, p) => {
+          const j = order[p];
           b.disabled = true;
           if (options[j].correct) {
             b.style.background = 'var(--success-light)';

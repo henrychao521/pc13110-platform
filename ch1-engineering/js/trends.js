@@ -347,7 +347,7 @@ const QUIZ = [
     options: [
       { text: '7 奈米', correct: false },
       { text: '5 奈米', correct: false },
-      { text: '3 奈米', correct: true, explain: '台積電 3 奈米製程於 2022 年底量產、2023 年放量,使 AI 晶片效能提升至少 15%、節能達 30%。' },
+      { text: '3 奈米', correct: true, explain: '台積電 3 奈米製程於 2022 年底量產、2023 年放量,相較 5 奈米,同功耗下速度提升約 10～15%,或同速度下功耗降低約 25～30%(兩者擇一,不是同時達成)。' },
       { text: '1 奈米', correct: false },
     ],
   },

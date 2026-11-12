@@ -114,7 +114,7 @@ function renderQuizQ(i, box) {
       draw(step) {
         let elements = '';
         if (step >= 1) elements += battery(60, 140);
-        if (step >= 2) elements += wire('M60 118 L60 60 L160 60');
+        if (step >= 2) elements += wire('M60 118 L60 60 L175 60');
         if (step >= 3) elements += resistor(200, 60, 50, '470Ω') + wire('M225 60 L260 60');
         if (step >= 4) elements += led(300, 60, step >= 6) + wire('M260 60 L290 60') + wire('M311 60 L320 60 L320 200');
         if (step >= 5) elements += wire('M60 162 L60 200 L320 200');
@@ -135,11 +135,11 @@ function renderQuizQ(i, box) {
       draw(step) {
         let elements = '';
         if (step >= 1) elements += battery(60, 140);
-        if (step >= 2) elements += wire('M60 118 L60 60 L160 60') + resistor(200, 60, 50, 'R1 4.7kΩ');
-        if (step >= 3) elements += wire('M225 60 L300 60 L300 100') +
+        if (step >= 2) elements += wire('M60 118 L60 60 L175 60') + resistor(200, 60, 50, 'R1 4.7kΩ');
+        if (step >= 3) elements += wire('M225 60 L300 60 L300 105') +
           `<rect x="288" y="105" width="24" height="50" rx="3" fill="#FBBF24" stroke="#92400E"/>
            <text x="320" y="135" font-size="11" font-weight="700" fill="#92400E">R2 10kΩ</text>` +
-          wire('M300 160 L300 200 L60 200 L60 162');
+          wire('M300 155 L300 200 L60 200 L60 162');
         if (step >= 4) elements += `<circle cx="300" cy="100" r="6" fill="#FBBF24" stroke="#1F2937" stroke-width="2"/>
           <text x="315" y="100" font-size="13" font-weight="800" fill="#1F2937">B</text>`;
         svg.innerHTML = elements;
