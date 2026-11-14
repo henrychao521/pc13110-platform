@@ -241,11 +241,13 @@ function renderQuestion() {
   const wrap = document.createElement('div');
   wrap.className = q.type === 'triplet' ? 'trip-opts' : 'opt-grid';
   /* 同一題的選項用同一比例尺，大小也是線索 */
-  let maxMm = 0;
+  let maxWmm = 0, maxHmm = 0;
   q.options.forEach(o => (q.type === 'triplet' ? ['front', 'top', 'right'].map(k => o[k]) : [o]).forEach(s => {
-    const b = OV.viewOf(s).box; maxMm = Math.max(maxMm, (b[2] - b[0]) / 10, (b[3] - b[1]) / 10);
+    const b = OV.viewOf(s).box; maxWmm = Math.max(maxWmm, (b[2] - b[0]) / 10); maxHmm = Math.max(maxHmm, (b[3] - b[1]) / 10);
   }));
   const optW = Math.min(150, Math.max(110, (host.clientWidth || 320) / 2 - 24));
+  /* 比例尺同時看寬與高：畫布高 = optW*0.82，上下各留 8px，否則 40×40 的圖會被上下裁掉 */
+  const optPpm = Math.min((optW - 20) / maxWmm, (optW * 0.82 - 16) / maxHmm);
   order.forEach((oi, pos) => {
     const o = q.options[oi];
     const el = document.createElement('button');
@@ -258,7 +260,7 @@ function renderQuestion() {
         front: OV.viewOf(o.front), top: OV.viewOf(o.top), right: OV.viewOf(o.right) }, 'three',
         { maxWidth: tw, names: NAMES_PC, symbol: false, gapMm: 10, title: label })}</div>`;
     } else {
-      el.innerHTML = OV.svgSingle(OV.viewOf(o), { pxPerMm: (optW - 20) / maxMm, width: optW, height: optW * 0.82, title: label }) +
+      el.innerHTML = OV.svgSingle(OV.viewOf(o), { pxPerMm: optPpm, width: optW, height: optW * 0.82, title: label }) +
         `<div class="opt-label">${label}</div>`;
     }
     el.addEventListener('click', () => {
