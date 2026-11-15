@@ -330,11 +330,15 @@ function renderQuizQ(i, box) {
           const f = charge;
           svg.innerHTML = `
             ${battery(80, 140)}
-            <path id="capCh" class="csim-wire ${mode==='charge'?'live':''}"
-              d="M83 118 L83 70 L300 70 L300 130"/>
-            <path id="capDi" fill="none" stroke="none" d="M500 152 L500 220 L300 220 L300 150"/>
+            <!-- 電流點路徑(不顯示):充電走整圈 電池正極→1kΩ→上極板 / 下極板→S1→電池負極;
+                 放電走整圈 上極板→LED→S2→470Ω→下極板。導線紅色(live)依各段實際有無電流分開標 -->
+            <path id="capCh" fill="none" stroke="none" d="M83 118 L83 70 L300 70 L300 130 M300 150 L300 220 L83 220 L83 162"/>
+            <path id="capDi" fill="none" stroke="none" d="M300 130 L300 70 L500 70 L500 128 L500 152 L500 220 L300 220 L300 150"/>
+            <path class="csim-wire ${mode==='charge'?'live':''}" d="M83 118 L83 70 L300 70"/>
+            <path class="csim-wire ${mode!=='open'?'live':''}" d="M300 70 L300 130"/>
             <path class="csim-wire ${mode==='discharge'?'live':''}" d="M500 152 L500 220 L440 220"/>
-            <path class="csim-wire ${mode==='discharge'?'live':''}" d="M400 220 L300 220 L300 150"/>
+            <path class="csim-wire ${mode==='discharge'?'live':''}" d="M400 220 L300 220"/>
+            <path class="csim-wire ${mode!=='open'?'live':''}" d="M300 220 L300 150"/>
             ${sw(400, 440, 220, mode === 'discharge', 'S2 放電')}
             <path class="csim-wire ${mode==='charge'?'live':''}" d="M83 162 L83 220 L260 220"/>
             ${sw(260, 300, 220, mode === 'charge', 'S1 充電')}
@@ -353,8 +357,9 @@ function renderQuizQ(i, box) {
               <text id="capPct" x="10" y="220" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#1E3A8A">${Math.round(f*100)}%</text>
             </g>`;
           drawnKey = stateKey();
-          if (mode === 'charge' && f < 0.99) return makeDots('capCh', 6);
-          if (mode === 'discharge' && f > 0.05) return makeDots('capDi', 6);
+          // 路徑改成整圈(長度約為原本兩倍):點數加倍、tick 速度減半,畫面上的點距與流速和原本相同
+          if (mode === 'charge' && f < 0.99) return makeDots('capCh', 12);
+          if (mode === 'discharge' && f > 0.05) return makeDots('capDi', 12);
           return null;
         };
         let grp = draw();
@@ -396,7 +401,7 @@ function renderQuizQ(i, box) {
               if (bar) { bar.setAttribute('y', 202 - charge * 200); bar.setAttribute('height', charge * 200); }
               if (pct) pct.textContent = Math.round(charge * 100) + '%';
             }
-            if (grp) stepDots(grp, mode === 'discharge' ? 0.014 : 0.012);
+            if (grp) stepDots(grp, mode === 'discharge' ? 0.007 : 0.006);
           },
         };
       },

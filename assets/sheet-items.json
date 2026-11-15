@@ -1,6 +1,6 @@
 {
  "platform": "pc13110",
- "version": "2026-10-28",
+ "version": "2026-11-15",
  "questions": [
   {
    "q": "ch1.career:q1",
@@ -889,12 +889,12 @@
   },
   {
    "q": "ch5.boards:q2",
-   "h": "77d99f13",
+   "h": "5c0a071f",
    "t": "single",
    "page": "ch5.boards",
    "stem": "課堂上要讓「完全沒寫過程式」的同學,最快做出一個會偵測搖晃的小裝置,適合用?",
    "options": {
-    "A": "micro:bit——板上內建加速度計與感測器,可用積木式程式,門檻最低",
+    "A": "micro:bit",
     "B": "Raspberry Pi",
     "C": "ESP32"
    },
@@ -903,13 +903,13 @@
   },
   {
    "q": "ch5.boards:q3",
-   "h": "03930002",
+   "h": "c297a960",
    "t": "single",
    "page": "ch5.boards",
    "stem": "某專案需要「即時影像辨識」,要處理大量影像運算,較適合?",
    "options": {
     "A": "Arduino Uno",
-    "B": "Raspberry Pi——是會跑作業系統的單板電腦,運算力較強",
+    "B": "Raspberry Pi",
     "C": "micro:bit"
    },
    "answer": "B",

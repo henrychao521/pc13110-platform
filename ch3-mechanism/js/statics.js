@@ -63,7 +63,7 @@ function draw() {
     ctx.moveTo(x, beamY + 38); ctx.lineTo(x - 6, beamY + 48); ctx.lineTo(x + 6, beamY + 48);
     ctx.fill();
     ctx.font = '700 12px "Noto Sans TC"';
-    ctx.fillText(label + '=' + val.toFixed(0) + 'N', x, beamY + 56 + al);
+    ctx.fillText(label + '=' + val.toFixed(1) + ' N', x, beamY + 56 + al);  /* 與下方讀數同為一位小數,Rₐ+Rᵦ 才會等於 P */
   }
   reaction(x0, RA, 'Rₐ');
   reaction(x1, RB, 'Rᵦ');
