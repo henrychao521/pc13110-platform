@@ -96,7 +96,7 @@ function refreshLight() {
   document.getElementById('brightVal').textContent = label;
   document.getElementById('lightStat').innerHTML = `
     光敏電阻阻值:<b style="font-family:var(--font-mono)">${r.Rcds.toFixed(1)} kΩ</b>
-    （${bright > 50 ? '光亮→阻值低' : '昏暗→阻值高'})<br>
+    （${bright >= 70 ? '光亮→阻值低' : '昏暗→阻值高'})<br>
     分壓點電壓 V<sub>o</sub>:<b style="font-family:var(--font-mono)">${r.Vo.toFixed(2)} V</b>
     　(門檻 ${THRESHOLD} V)<br>
     <strong style="color:${r.lampOn ? 'var(--warning)' : 'var(--text-muted)'}">
