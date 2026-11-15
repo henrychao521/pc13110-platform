@@ -100,7 +100,7 @@ function refreshLight() {
     分壓點電壓 V<sub>o</sub>:<b style="font-family:var(--font-mono)">${r.Vo.toFixed(2)} V</b>
     　(門檻 ${THRESHOLD} V)<br>
     <strong style="color:${r.lampOn ? 'var(--warning)' : 'var(--text-muted)'}">
-      路燈狀態:${r.lampOn ? '💡 自動點亮(天色已暗,V_o 超過門檻)' : '⚫ 熄滅(天色仍亮,V_o 未達門檻)'}</strong>`;
+      路燈狀態:${r.lampOn ? '💡 自動點亮(天色已暗,V<sub>o</sub> 超過門檻)' : '⚫ 熄滅(天色仍亮,V<sub>o</sub> 未達門檻)'}</strong>`;
 }
 document.getElementById('brightSlider').addEventListener('input', e => { bright = +e.target.value; refreshLight(); });
 window.addEventListener('resize', refreshLight);

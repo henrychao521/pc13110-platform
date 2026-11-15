@@ -132,7 +132,9 @@
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
       <strong>Wokwi</strong> 是一個線上電子模擬平台(部分模擬核心開源),不需要實體硬體,就能在瀏覽器中
       接線、寫程式、模擬 ESP32 的運作——非常適合在家練習。課本的「序列埠控制 LED 閃滅」
-      「藍牙音樂盒」等實作,都能在 Wokwi 上模擬。
+      可以完整在 Wokwi 上模擬;「藍牙音樂盒」則只能模擬播放音樂的部分,藍牙連線無法模擬——
+      Wokwi 官方文件的 ESP32 模擬功能表把 Bluetooth 列為尚未支援(docs.wokwi.com/guides/esp32,2026-11-15 查閱),
+      藍牙控制要用實體 ESP32 測試。
     </p>
     <div style="text-align:center">
       <a class="btn btn-primary" href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener">

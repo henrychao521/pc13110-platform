@@ -113,11 +113,14 @@ function updateResistor() {
     res.appendChild(b);
   });
   document.getElementById('resOut').textContent = fmtOhm(val) + '  ±' + tol + '%';
-  const target = Math.abs(val - 4700) < 1;
+  /* 第一環是黑色(0)的色碼不存在:例如五環 黑-黃-紫-紅 雖然算得出 047×100 = 4.7 kΩ,但不算過關 */
+  const firstBlack = DIGIT_COLORS[sel.d[0]][2] === 0;
+  const target = Math.abs(val - 4700) < 1 && !firstBlack;
   document.getElementById('resNote').innerHTML = target
     ? (bandMode === 5 ? '🎉 答對了!黃-紫-黑-棕 = 470 × 10 = 4.7 kΩ(最後一環是誤差)。'
                       : '🎉 答對了!黃-紫-紅 = 47 × 10² = 4.7 kΩ(最後一環是誤差,金色 ±5% 最常見)。')
-    : '目前阻值:' + fmtOhm(val) + '。試著調出 4.7 kΩ(' + (bandMode === 5 ? '五色環:黃-紫-黑-棕' : '四色環:黃-紫-紅') + ')。';
+    : '目前阻值:' + fmtOhm(val) + '。' + (firstBlack ? '注意:第一環不會是黑色(實際電阻沒有這種色碼)。' : '') +
+      '試著調出 4.7 kΩ(' + (bandMode === 5 ? '五色環:黃-紫-黑-棕' : '四色環:黃-紫-紅') + ')。';
   if (target && !Progress.isDone('ch4-components')) {
     if (quizDone) finishModule();
     else if (!resistorTarget && typeof showToast === 'function') showToast('色碼正確!完成下方檢核即可過關', '');
@@ -281,7 +284,7 @@ function renderQuizQ(i, box) {
             ${battery(80, 140)}
             <path id="loopPath" class="csim-wire ${on?'live':''}"
               d="M83 118 L83 70 L640 70 L640 140 L580 140 L580 200 L83 200 L83 162"/>
-            ${resistor(300, 70, '330Ω')}
+            ${resistor(300, 70, '470Ω')}
             ${led(610, 140, on, '#DC2626', 180)}
             <g transform="translate(500,70)">
               <circle r="6" fill="#0EA5E9" stroke="#0b0b18" stroke-width="1.5"/>
@@ -450,7 +453,8 @@ function renderQuizQ(i, box) {
       init() {
         /* 圖中電路的電流(常見值:Vbe ≈ 0.7 V、紅光 LED 順向電壓 Vf ≈ 2.0 V、Vce(sat) ≈ 0.2 V):
            基極 Ib = (9 − 0.7) / 10 kΩ ≈ 0.83 mA
-           集極 Ic = (9 − 2.0 − 0.2) / 220 Ω ≈ 30.9 mA(由 220 Ω 與 LED 決定,電晶體為飽和導通) */
+           集極 Ic = (9 − 2.0 − 0.2) / 470 Ω ≈ 14.5 mA(由 470 Ω 與 LED 決定,電晶體為飽和導通;
+           低於一般 5 mm LED 的 20 mA 額定,和本頁限流電阻計算器 5～20 mA 的原則一致) */
         let base = false;
         const draw = () => {
           svg.innerHTML = `
@@ -458,7 +462,7 @@ function renderQuizQ(i, box) {
             <path id="cPath" class="csim-wire ${base?'live':''}"
               d="M83 58 L83 30 L640 30 L640 70 L464 70 L464 102"/>
             <path class="csim-wire ${base?'live':''}" d="M464 178 L464 250 L40 250 L40 102 L83 102"/>
-            ${resistor(300, 30, '220Ω')}
+            ${resistor(300, 30, '470Ω')}
             ${led(560, 70, base, '#DC2626', 180)}
             <text x="180" y="22" font-size="11" fill="#6B7280">主迴路(大電流)</text>
             ${battery(80, 220)}
@@ -466,7 +470,7 @@ function renderQuizQ(i, box) {
               d="M83 198 L83 175 L380 175 L380 140 L400 140"/>
             <path class="csim-wire ${base?'live':''}" d="M83 242 L83 250"/>
             <!-- 電流點走的完整迴路(不顯示線條,只給黃點定位):
-                 主迴路 電源＋→220Ω→LED→集極 C→射極 E→共地線→電源−;
+                 主迴路 電源＋→470Ω→LED→集極 C→射極 E→共地線→電源−;
                  基極迴路 電源＋→10kΩ→基極 B→射極 E→共地線→電源− -->
             <path id="cLoop" fill="none" stroke="none"
               d="M83 58 L83 30 L640 30 L640 70 L464 70 L464 102 L464 120 L438 132 L438 148 L464 160 L464 178 L464 250 L40 250 L40 102 L83 102"/>
@@ -512,7 +516,7 @@ function renderQuizQ(i, box) {
               base = !base; groups = draw();
               document.getElementById('tFlip').classList.toggle('on', base);
               infoEl.innerHTML = base
-                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>:圖中不到 1 mA(約 0.8 mA)的基極電流,就控制了約 30 mA 的集極電流——「<strong>小電流控制大電流</strong>」。'
+                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>:圖中不到 1 mA(約 0.8 mA)的基極電流,就控制了約 15 mA 的集極電流——「<strong>小電流控制大電流</strong>」。'
                 : '⏸ 基極沒電流 → 電晶體截止 → 主迴路斷掉 → LED 不亮。';
             });
           },

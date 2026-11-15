@@ -55,7 +55,8 @@ function draw() {
 
   /* 反力箭頭(向上,綠) */
   function reaction(x, val, label) {
-    const al = 24 + val * 0.35;
+    /* 箭頭長度隨反力加長,超過 150 N 不再加長,標籤基線(beamY+56+al)才會留在畫布內(h=280 時最低 272.5) */
+    const al = 24 + Math.min(val, 150) * 0.35;
     ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(x, beamY + 40 + al); ctx.lineTo(x, beamY + 42); ctx.stroke();
     ctx.fillStyle = '#16A34A';

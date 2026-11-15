@@ -13,10 +13,12 @@ function rasterPocket(x1, y1, x2, y2, step) {
   }
   return p;
 }
+/* 圈數 7:相鄰兩圈相距 22/7 ≈ 3.1 單位,小於最小刀具直徑(約 3.5 單位),圈與圈之間不留未切木料 */
 function spiral(cx, cy, rMax) {
   const p = [];
-  for (let a = 0; a < Math.PI * 2 * 6; a += 0.25) {
-    const r = (a / (Math.PI * 2 * 6)) * rMax;
+  const TURNS = 7;
+  for (let a = 0; a < Math.PI * 2 * TURNS; a += 0.25) {
+    const r = (a / (Math.PI * 2 * TURNS)) * rMax;
     p.push({ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r });
   }
   return p;
@@ -31,8 +33,9 @@ function starPath(cx, cy, rOut, rIn) {
   return p;
 }
 
+/* 方形凹槽走刀間距 3 單位:不超過最小刀具直徑(小刀 9.4 px ÷ 2.688 px/單位 ≈ 3.5 單位),列與列之間才切得滿 */
 const TASKS = {
-  '方形凹槽': rasterPocket(28, 32, 72, 68, 5),
+  '方形凹槽': rasterPocket(28, 32, 72, 68, 3),
   '圓形孔':   spiral(50, 50, 22),
   '星形輪廓': starPath(50, 50, 30, 13),
 };
@@ -155,13 +158,17 @@ function run() {
   function frame() {
     s.ctx.clearRect(0, 0, s.w, s.h);
     drawMaterial(s);
-    /* 已切削區域 */
-    s.ctx.fillStyle = '#3F3A33';
-    carved.forEach(c => {
+    /* 已切削區域:沿刀具走過的路徑畫一條寬度＝刀具直徑的連續粗線(銑刀是連續切削,不是一格一個點) */
+    if (carved.length) {
+      s.ctx.strokeStyle = '#3F3A33';
+      s.ctx.lineWidth = toolR * 2;
+      s.ctx.lineCap = 'round';
+      s.ctx.lineJoin = 'round';
       s.ctx.beginPath();
-      s.ctx.arc(s.ox + c.x * s.scale, s.oy + c.y * s.scale, toolR, 0, Math.PI * 2);
-      s.ctx.fill();
-    });
+      s.ctx.moveTo(s.ox + path[0].x * s.scale, s.oy + path[0].y * s.scale);
+      carved.forEach(c => s.ctx.lineTo(s.ox + c.x * s.scale, s.oy + c.y * s.scale));
+      s.ctx.stroke();
+    }
     if (i >= path.length - 1 || (breakAt >= 0 && i >= breakAt)) {
       finish(willBreak, s, carved.length ? carved[carved.length - 1] : path[0], toolR);
       return;

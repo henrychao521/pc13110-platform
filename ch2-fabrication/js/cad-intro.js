@@ -184,14 +184,16 @@ function drawSmudges(ctx, count, alpha) {
 function renderHand(frame, task) {
   const s = setupCv(handCv);
   const { ctx, w, h } = s;
+  /* 複製任務(copies ≥ 2)是在描圖紙上重描,不擦原稿,所以不畫擦拭痕 */
+  const erase = task.after.copies < 2;
   if (frame <= HAND_A) {
     drawSketch(ctx, w, h, task.before, 1);
   } else if (frame <= HAND_B) {
     drawSketch(ctx, w, h, task.before, 1);
     const ep = (frame - HAND_A) / (HAND_B - HAND_A);
-    drawSmudges(ctx, Math.floor(ep * 18), 0.5);
+    if (erase) drawSmudges(ctx, Math.floor(ep * 18), 0.5);
   } else {
-    drawSmudges(ctx, 18, 0.2);
+    if (erase) drawSmudges(ctx, 18, 0.2);
     const rp = Math.min(1, (frame - HAND_B) / (HAND_END - HAND_B));
     drawSketch(ctx, w, h, task.after, rp);
   }

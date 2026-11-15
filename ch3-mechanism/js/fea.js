@@ -75,7 +75,8 @@ function draw() {
 
   /* 載重箭頭(水平臂端點) */
   const tipX = wallX + hL - cell, tipY = cornerY + armT / 2;
-  const al = 22 + load * 0.12;
+  /* 箭頭長度隨載重加長,但上限讓箭頭尖與「N」數字(基線 tipY+al+22)都留在畫布內(h − 12 以上) */
+  const al = Math.min(22 + load * 0.12, h - tipY - 34);
   ctx.strokeStyle = '#FBBF24'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(tipX, tipY + al); ctx.stroke();
   ctx.fillStyle = '#FBBF24';
