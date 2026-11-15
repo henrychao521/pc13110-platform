@@ -60,13 +60,16 @@ function draw() {
   const stiffness = Math.pow(thick, 3);
   const maxDefl = load / stiffness * 5.5;
   const overload = maxDefl > 70;
+  /* 畫面上的變形量設上限：細梁載重大時 maxDefl 可到 550 px，梁尾與載重箭頭會畫出 260 px 畫布；
+     下方讀數與「變形過大」判斷仍用 maxDefl */
+  const dispDefl = Math.min(maxDefl, 120);
 
   /* 以多段四邊形畫出變形的梁 */
   const N = 40;
   for (let i = 0; i < N; i++) {
     const t0 = i / N, t1 = (i + 1) / N;
     const x0 = wallX + beamLen * t0, x1 = wallX + beamLen * t1;
-    const d0 = maxDefl * t0 * t0, d1 = maxDefl * t1 * t1;
+    const d0 = dispDefl * t0 * t0, d1 = dispDefl * t1 * t1;
     /* 相對應力:懸臂梁端點載重 P、長 L、矩形斷面 b×h,距固定端 x 處
        彎矩 M = P(L−x),表面彎曲應力 σ = 6M/(b·h²)
        → 與載重成正比、與厚度平方成反比、沿梁長線性遞減到自由端為 0。
@@ -86,10 +89,11 @@ function draw() {
   }
 
   /* 自由端載重箭頭（載重為 0 時不畫力箭頭） */
-  const tipX = wallX + beamLen, tipY = beamY + maxDefl + beamThick;
+  const tipX = wallX + beamLen, tipY = beamY + dispDefl + beamThick;
   ctx.font = '12px "Noto Sans TC"';
   if (load > 0) {
-    const arrowLen = 18 + load * 0.5;
+    /* 箭頭尖端(tipY + arrowLen + 8)留在畫布內 */
+    const arrowLen = Math.min(18 + load * 0.5, h - 12 - tipY);
     ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(tipX, tipY); ctx.lineTo(tipX, tipY + arrowLen); ctx.stroke();

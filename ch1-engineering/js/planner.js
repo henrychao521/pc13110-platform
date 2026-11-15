@@ -108,15 +108,17 @@ function addDays(base, n) {
   d.setDate(d.getDate() + n);
   return ymd(d);
 }
+// Frappe Gantt 把沒有時間的 end 當成「含當天」(會畫到隔天 0 時)：
+// end 寫前一項的最後一天，後一項從隔天開始，長條才不會重疊一天
 function defaultTasks() {
   const t0 = new Date();
   return [
-    { id: 't1', name: '界定問題與背景調查', start: addDays(t0, 0),  end: addDays(t0, 5),  progress: 20 },
-    { id: 't2', name: '創意構思與選擇方案', start: addDays(t0, 5),  end: addDays(t0, 9),  progress: 0, dependencies: 't1' },
-    { id: 't3', name: 'CAD 設計與建模',     start: addDays(t0, 9),  end: addDays(t0, 18), progress: 0, dependencies: 't2' },
-    { id: 't4', name: '製作與組裝原型',     start: addDays(t0, 18), end: addDays(t0, 30), progress: 0, dependencies: 't3' },
-    { id: 't5', name: '測試與評估',         start: addDays(t0, 30), end: addDays(t0, 37), progress: 0, dependencies: 't4' },
-    { id: 't6', name: '改進設計與成果發表', start: addDays(t0, 37), end: addDays(t0, 44), progress: 0, dependencies: 't5' },
+    { id: 't1', name: '界定問題與背景調查', start: addDays(t0, 0),  end: addDays(t0, 4),  progress: 20 },
+    { id: 't2', name: '創意構思與選擇方案', start: addDays(t0, 5),  end: addDays(t0, 8),  progress: 0, dependencies: 't1' },
+    { id: 't3', name: 'CAD 設計與建模',     start: addDays(t0, 9),  end: addDays(t0, 17), progress: 0, dependencies: 't2' },
+    { id: 't4', name: '製作與組裝原型',     start: addDays(t0, 18), end: addDays(t0, 29), progress: 0, dependencies: 't3' },
+    { id: 't5', name: '測試與評估',         start: addDays(t0, 30), end: addDays(t0, 36), progress: 0, dependencies: 't4' },
+    { id: 't6', name: '改進設計與成果發表', start: addDays(t0, 37), end: addDays(t0, 43), progress: 0, dependencies: 't5' },
   ];
 }
 function loadTasks() {

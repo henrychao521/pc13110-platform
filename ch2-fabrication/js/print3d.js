@@ -109,9 +109,17 @@ function computeStats() {
   const heightMM = (topRow + 1) * 2;
   const layers = Math.round(heightMM / PARAMS.layer);
   const printed = shellN + innerN * PARAMS.infill / 100 + supportN;
-  const time = printed * 0.045 * (0.2 / PARAMS.layer);
+  /* 每格約 0.45 分鐘：0.2 mm 層高時約每小時 11 公克，和一般桌上型 FDM 切片軟體的估計同一量級
+     （舊係數 0.045 等於每小時 113 公克，少估約 10 倍） */
+  const time = printed * 0.45 * (0.2 / PARAMS.layer);
   const material = printed * 0.085;
   return { layers, time, material, overhangN, supportN, g, a };
+}
+
+/* 分鐘數 → 「X 小時 Y 分」(不到 1 小時只寫分鐘) */
+function fmtTime(min) {
+  const m = Math.round(min);
+  return m < 60 ? `${m} 分鐘` : `${Math.floor(m / 60)} 小時 ${m % 60} 分`;
 }
 
 /* ---- 控制項 UI ---- */
@@ -147,7 +155,7 @@ function refreshStats() {
   const s = computeStats();
   document.getElementById('statBox').innerHTML = `
     <div class="sb-row"><span>預估層數</span><b>${s.layers} 層</b></div>
-    <div class="sb-row"><span>粗估列印時間</span><b>${s.time.toFixed(0)} 分鐘</b></div>
+    <div class="sb-row"><span>粗估列印時間</span><b>${fmtTime(s.time)}</b></div>
     <div class="sb-row"><span>粗估耗材</span><b>${s.material.toFixed(1)} 公克</b></div>
     <div class="sb-row"><span>懸空格數</span><b style="color:${s.overhangN ? 'var(--danger)' : 'var(--success)'}">${s.overhangN}</b></div>`;
   drawStatic(s);
@@ -260,7 +268,7 @@ function finishPrint(failed, s) {
       extra += '<br>💡 <strong>DFM 實戰:</strong>你讓拱橋翻轉 90° 側躺,懸空消失,不開支撐也一次印成——比直立開支撐更省料省時。';
     }
     res.innerHTML = `<div style="background:var(--success-light);color:#15803d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--success)">
-      ✓ <strong>列印成功!</strong>共 ${s.layers} 層,耗時約 ${s.time.toFixed(0)} 分鐘、用料約 ${s.material.toFixed(1)} 公克。${extra}</div>`;
+      ✓ <strong>列印成功!</strong>共 ${s.layers} 層,耗時約 ${fmtTime(s.time)}、用料約 ${s.material.toFixed(1)} 公克。${extra}</div>`;
     if (PARAMS.model === '拱橋' && !Progress.isDone('ch2-print3d')) {
       celebrateModule('ch2-print3d', '3D 列印操作');
       document.getElementById('nextBtn').classList.add('pop-in');

@@ -180,7 +180,7 @@
       <div class="tl-item"><div class="tl-year">② 建立或匯入模型</div>
         <div class="tl-text">用 Part Design 畫一個簡單 L 型支架(或匯入課本提供的 STEP 檔)。先移除不影響結構強度的圓角、刻字、小孔——這就是「模型淨化」。</div></div>
       <div class="tl-item"><div class="tl-year">③ 建立 FEM 分析容器</div>
-        <div class="tl-text">點工具列「Analysis container」,系統會自動帶入 Solver(CalculiXccxTools)、Material、Constraints 等預設步驟。材料先選「Steel」(或課堂指定的鋼/鋁)。</div></div>
+        <div class="tl-text">點工具列「Analysis container」建立分析容器,系統會依偏好設定自動帶入求解器 Solver(CalculiXccxTools);材料與約束不會自動加入。接著按「Material for solid」加入材料,先選「Steel」(或課堂指定的鋼/鋁);約束在下一步自行加入。</div></div>
       <div class="tl-item"><div class="tl-year">④ 設定邊界條件</div>
         <div class="tl-text">在支架要固定的安裝面加入 <strong>Constraint fixed</strong>(完全約束);在受力面加入 <strong>Constraint force</strong>,輸入力的大小與方向(例如 100 N,沿 -Z)。</div></div>
       <div class="tl-item"><div class="tl-year">⑤ 網格切割</div>
