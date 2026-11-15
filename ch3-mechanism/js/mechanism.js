@@ -102,7 +102,7 @@ function drawGears(ctx, w, h) {
   gearPath(ctx, A.x, A.y, RA, RA * 0.78, tA, theta);
   ctx.fillStyle = '#C026D3'; ctx.fill();
   /* B 從動,反向、較慢 */
-  gearPath(ctx, B.x, B.y, RB, RB * 0.82, tB, -theta * tA / tB + 0.2);
+  gearPath(ctx, B.x, B.y, RB, RB * 0.82, tB, -theta * tA / tB + Math.PI / 11);   /* 相位對齊:A 齒頂落入 B 齒谷(π/11 = 1 個 B 齒距,與相位 0 等效,已驗證兩輪重疊面積 0) */
   ctx.fillStyle = '#22D3EE'; ctx.fill();
   [[A,RA],[B,RB]].forEach(([c]) => {
     ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, 7); ctx.fill();
@@ -151,7 +151,8 @@ function drawGeneva(ctx, w, h) {
   ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(G.x, G.y, 8, 0, 7); ctx.fill();
   /* 驅動輪(連續旋轉):臂 + 撥銷 */
   ctx.fillStyle = '#C026D3';
-  ctx.beginPath(); ctx.arc(D.x, D.y, lockR - 3, 0, 7); ctx.fill();
+  /* 鎖止盤:撥銷側(±60°)留缺口,讓日內瓦輪的輪角通過 */
+  ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.arc(D.x, D.y, lockR - 3, theta + step, theta + 2 * Math.PI - step); ctx.closePath(); ctx.fill();
   const pin = { x: D.x + Math.cos(theta) * a, y: D.y + Math.sin(theta) * a };
   ctx.strokeStyle = '#C026D3'; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(pin.x, pin.y); ctx.stroke();

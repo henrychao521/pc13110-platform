@@ -254,7 +254,7 @@ function finishPrint(failed, s) {
     if (typeof SoundFX !== 'undefined') SoundFX.win();
     let extra = '';
     if (PARAMS.support && s.overhangN === 0) {
-      extra = '<br>💡 提示:這個模型沒有懸空,其實<strong>不需要支撐</strong>——你白白多花了材料與時間。';
+      extra = '<br>💡 提示:這個模型沒有懸空,切片軟體不會產生支撐,所以這次<strong>沒有多花料</strong>;平常可以直接關閉支撐。';
     }
     if (PARAMS.model === '拱橋' && PARAMS.orient === '翻轉' && !PARAMS.support) {
       extra += '<br>💡 <strong>DFM 實戰:</strong>你讓拱橋翻轉 90° 側躺,懸空消失,不開支撐也一次印成——比直立開支撐更省料省時。';

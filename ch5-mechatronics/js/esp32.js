@@ -99,7 +99,7 @@ Interactions.SequencePuzzle({
     ctx.beginPath(); ctx.moveTo(padL, yAvg); ctx.lineTo(w - padR, yAvg); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#F59E0B'; ctx.textAlign = 'left';
-    ctx.fillText('平均 ' + (3.3 * duty).toFixed(2) + 'V', padL + 4, yAvg - 5);
+    ctx.fillText('平均 ' + (Math.round(3.3 * duty * 1000) / 1000).toFixed(3) + 'V', padL + 4, yAvg - 5);
 
     /* 方波:4 個週期,高電位比例 = duty */
     const periods = 4, pw = (w - padL - padR) / periods;

@@ -344,6 +344,7 @@ function renderQuizQ(i, box) {
             <rect id="capFill" x="282" y="132" width="36" height="16" fill="#FCD34D" opacity="${f}"/>
             <text x="300" y="170" text-anchor="middle" font-size="11" fill="#6B7280">電容 C</text>
             ${resistor(180, 70, '1kΩ')}
+            ${resistor(350, 220, '470Ω')}
             ${led(500, 140, mode==='discharge' && f>0.05, '#22C55E', 90)}
             <g transform="translate(640,40)">
               <rect width="20" height="200" fill="none" stroke="#1F2937" stroke-width="2" rx="3"/>
@@ -365,9 +366,9 @@ function renderQuizQ(i, box) {
           });
           grp = draw();
           infoEl.innerHTML = m === 'charge'
-            ? '🔌 <strong>充電中</strong>:電子流向電容兩極板,正負電荷累積。電容「滿」起來後充電電流趨近於零。'
+            ? '🔌 <strong>充電中</strong>:(習慣上)電流由電池正極流向電容上極板,使上極板帶正電、下極板帶負電(電子實際上反向,由上極板經電池流向下極板)。電容「滿」起來後充電電流趨近於零。'
             : m === 'discharge'
-            ? '⚡ <strong>放電中</strong>:把電容接到 LED——電容像小電池一樣推動電流,LED 亮起。能量很快用完(充電量條會下降)。'
+            ? '⚡ <strong>放電中</strong>:把電容接到 LED——電容像小電池一樣推動電流,LED 亮起;放電迴路上的 470Ω 電阻負責限流,和 LED 分頁一樣不能省。能量很快用完(充電量條會下降)。'
             : '⏸ <strong>斷開</strong>:電容保留電荷不消失,等待下一次連接。';
         };
         return {
