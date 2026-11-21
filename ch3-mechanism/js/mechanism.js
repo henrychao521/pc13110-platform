@@ -38,29 +38,32 @@ function setup() {
 }
 
 function drawCrankSlider(ctx, w, h) {
+  const k = Math.max(0.2, Math.min(1, (w - 24) / 360));
   const O = { x: w * 0.3, y: h * 0.5 };
-  const r = 52, L = 150;
+  const r = 52 * k, L = 150 * k;
   const P = { x: O.x + Math.cos(theta) * r, y: O.y + Math.sin(theta) * r };
   const dy = P.y - O.y;
   const sx = P.x + Math.sqrt(Math.max(0, L * L - dy * dy));
   /* 滑軌 */
   ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
-  ctx.strokeRect(O.x + r + 20, O.y - 22, w - (O.x + r + 20) - 20, 44);
+  const railX = O.x + r + 20 * k, railH = 44 * k;
+  ctx.strokeRect(railX, O.y - railH / 2, Math.max(0, w - railX - 20 * k), railH);
   /* 曲柄 */
-  ctx.strokeStyle = '#C026D3'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.strokeStyle = '#C026D3'; ctx.lineWidth = 8 * k; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(O.x, O.y); ctx.lineTo(P.x, P.y); ctx.stroke();
   /* 連桿 */
-  ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 6;
+  ctx.strokeStyle = '#22D3EE'; ctx.lineWidth = 6 * k;
   ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(sx, O.y); ctx.stroke();
   /* 滑塊 */
+  const sw = 44 * k, sh = 36 * k;
   ctx.fillStyle = '#FBBF24';
-  ctx.fillRect(sx - 22, O.y - 18, 44, 36);
+  ctx.fillRect(sx - sw / 2, O.y - sh / 2, sw, sh);
   /* 樞紐 */
   ctx.fillStyle = '#E2E8F0';
-  [[O.x,O.y],[P.x,P.y],[sx,O.y]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,6,0,7); ctx.fill(); });
+  [[O.x,O.y],[P.x,P.y],[sx,O.y]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,6*k,0,7); ctx.fill(); });
   ctx.fillStyle = '#fff'; ctx.font = '12px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText('旋轉輸入', O.x, O.y + r + 34);
-  ctx.fillText('↔ 直線輸出', sx, O.y - 30);
+  ctx.fillText('↔ 直線輸出', sx, O.y - sh / 2 - 12);
 }
 
 function drawCam(ctx, w, h) {
@@ -94,10 +97,11 @@ function drawCam(ctx, w, h) {
 }
 
 function drawGears(ctx, w, h) {
+  const k = Math.max(0.2, Math.min(1, (w - 24) / 360));
   const tA = 14, tB = 22;
-  const RA = 56, RB = RA * tB / tA;
+  const RA = 56 * k, RB = RA * tB / tA;
   const A = { x: w * 0.36, y: h * 0.5 };
-  const B = { x: A.x + RA + RB - 8, y: h * 0.5 };
+  const B = { x: A.x + RA + RB - 8 * k, y: h * 0.5 };
   /* A 驅動 */
   gearPath(ctx, A.x, A.y, RA, RA * 0.78, tA, theta);
   ctx.fillStyle = '#C026D3'; ctx.fill();
@@ -105,7 +109,7 @@ function drawGears(ctx, w, h) {
   gearPath(ctx, B.x, B.y, RB, RB * 0.82, tB, -theta * tA / tB + Math.PI / 11);   /* 相位對齊:A 齒頂落入 B 齒谷(π/11 = 1 個 B 齒距,與相位 0 等效,已驗證兩輪重疊面積 0) */
   ctx.fillStyle = '#22D3EE'; ctx.fill();
   [[A,RA],[B,RB]].forEach(([c]) => {
-    ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(c.x, c.y, 9, 0, 7); ctx.fill();
+    ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(c.x, c.y, 9 * k, 0, 7); ctx.fill();
   });
   ctx.fillStyle = '#fff'; ctx.font = '12px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText('驅動 ' + tA + ' 齒(快)', A.x, A.y + RA + 22);
@@ -115,7 +119,8 @@ function drawGears(ctx, w, h) {
 function drawGeneva(ctx, w, h) {
   /* 6 槽日內瓦機構的真實幾何:中心距 C、撥銷半徑 a = C·sin30°、槽口半徑 b = C·cos30°,
      撥銷在驅動輪轉到兩輪連心線 ±60° 範圍內才進入槽中,把日內瓦輪撥過 60°,其餘時間日內瓦輪靜止 */
-  const C = Math.min(120, h * 0.4);
+  const k = Math.max(0.2, Math.min(1, (w - 24) / 360));
+  const C = Math.min(120, h * 0.4) * k;
   const a = C * 0.5, b = C * Math.sqrt(3) / 2;
   const D = { x: w * 0.5 - C * 0.5, y: h * 0.5 };   /* 驅動輪 */
   const G = { x: D.x + C, y: h * 0.5 };             /* 日內瓦輪 */
@@ -132,7 +137,7 @@ function drawGeneva(ctx, w, h) {
   }
   const gAngle = -n * step + delta;
   const slot0 = -5 * Math.PI / 6;                    /* 靜止時有一個槽口正對撥銷進入的位置 */
-  const R = b * 1.02, pinR = 7, lockR = C * 0.32;
+  const R = b * 1.02, pinR = 7 * k, slotHalf = pinR + 2 * k, lockR = C * 0.32;
   /* 日內瓦輪:圓盤 + 6 條徑向槽 + 槽間的鎖止凹弧 */
   ctx.save();
   ctx.translate(G.x, G.y); ctx.rotate(gAngle);
@@ -142,26 +147,26 @@ function drawGeneva(ctx, w, h) {
   for (let i = 0; i < 6; i++) {
     const ang = slot0 + i * step;
     ctx.save(); ctx.rotate(ang);
-    ctx.fillRect(C - a - pinR - 2, -pinR - 2, R - (C - a - pinR - 2) + 2, (pinR + 2) * 2);   /* 槽 */
+    ctx.fillRect(C - a - slotHalf, -slotHalf, R - (C - a - slotHalf) + 2 * k, slotHalf * 2);   /* 槽 */
     ctx.restore();
     const lk = ang + step / 2;                       /* 鎖止凹弧(驅動輪鎖止圓盤卡在這裡) */
     ctx.beginPath(); ctx.arc(Math.cos(lk) * C, Math.sin(lk) * C, lockR, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
-  ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(G.x, G.y, 8, 0, 7); ctx.fill();
+  ctx.fillStyle = '#E2E8F0'; ctx.beginPath(); ctx.arc(G.x, G.y, 8 * k, 0, 7); ctx.fill();
   /* 驅動輪(連續旋轉):臂 + 撥銷 */
   ctx.fillStyle = '#C026D3';
   /* 鎖止盤:撥銷側(±60°)留缺口,讓日內瓦輪的輪角通過 */
-  ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.arc(D.x, D.y, lockR - 3, theta + step, theta + 2 * Math.PI - step); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.arc(D.x, D.y, lockR - 3 * k, theta + step, theta + 2 * Math.PI - step); ctx.closePath(); ctx.fill();
   const pin = { x: D.x + Math.cos(theta) * a, y: D.y + Math.sin(theta) * a };
-  ctx.strokeStyle = '#C026D3'; ctx.lineWidth = 6;
+  ctx.strokeStyle = '#C026D3'; ctx.lineWidth = 6 * k;
   ctx.beginPath(); ctx.moveTo(D.x, D.y); ctx.lineTo(pin.x, pin.y); ctx.stroke();
   ctx.fillStyle = '#FBBF24';
   ctx.beginPath(); ctx.arc(pin.x, pin.y, pinR, 0, 7); ctx.fill();
-  ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(D.x, D.y, 6, 0, 7); ctx.fill();
+  ctx.fillStyle = '#0F172A'; ctx.beginPath(); ctx.arc(D.x, D.y, 6 * k, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = '12px "Noto Sans TC"'; ctx.textAlign = 'center';
-  ctx.fillText('連續旋轉', D.x - a - 10, h - 16);
-  ctx.fillText('間歇旋轉', G.x + 10, h - 16);
+  ctx.fillText('連續旋轉', D.x - a - 10 * k, h - 16);
+  ctx.fillText('間歇旋轉', G.x + 10 * k, h - 16);
 }
 
 const DRAW = { '曲柄滑塊': drawCrankSlider, '凸輪從動件': drawCam, '齒輪系': drawGears, '日內瓦機構': drawGeneva };

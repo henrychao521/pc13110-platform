@@ -272,7 +272,7 @@ function finishPrint(failed, s) {
     if (PARAMS.model === '拱橋' && !Progress.isDone('ch2-print3d')) {
       celebrateModule('ch2-print3d', '3D 列印操作');
       document.getElementById('nextBtn').classList.add('pop-in');
-      res.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰:成功印出有懸空的拱橋模型!</div>';
+      res.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰:成功印出拱橋模型!</div>';
     }
   }
 }

@@ -1245,6 +1245,22 @@ const PHASES = [
       'ch2 cnc.js(?v=r1)、cad-intro.js(?v=r2)、prototype.html、modeling.html、laser.html;ch3 fea.js(?v=r1)、statics.js(?v=r2);ch4 components.js(?v=r4)、logic.js(?v=r3)、tools.html;ch5 boards.html、esp32.html;ch1 trends.html',
     ],
   },
+  {
+    tag: '段落 82',
+    date: '2026-11-21',
+    title: '三輪檢查低嚴重度修正:趨勢里程碑、拱橋挑戰文、機構窄螢幕縮放、電路步驟位置說明',
+    verbatim: '(三輪檢查裁決成立之低嚴重度修正,pc13110 共 4 項:#22–#25)',
+    context: '趨勢頁文字漏列圖上已有的 2025.3 與 2025.8 兩點;3D 列印翻轉 90° 無懸空過關仍寫「有懸空的拱橋模型」與前句「懸空消失」矛盾;機構模擬器三種機構在窄螢幕(iPhone 直式約 289–344 px)尺寸寫死導致右緣裁切;電路引導步驟說「右側清單／左側畫布」與單欄版面不符。',
+    decisions: [
+      'trends.html 補齊 2025 年 3 月 5 億、2025 年 8 月 7 億,與折線圖 7 點一致',
+      'print3d.js 完成挑戰文改「成功印出拱橋模型」,直立開支撐與翻轉 90° 無支撐皆不矛盾',
+      'mechanism.js 的 drawCrankSlider、drawGears、drawGeneva 依 k = Math.max(0.2, Math.min(1, (w - 24) / 360)) 等比例縮放,窄螢幕(240–344 px)不再裁切,w ≥ 384 px 維持原尺寸',
+      'circuit.html 改寫為「步驟清單會勾掉一步,畫布會多放一個元件」,不再依賴左右方位',
+    ],
+    outputs: [
+      'ch1 trends.html;ch2 print3d.js(?v=r7);ch3 mechanism.js(?v=r3);ch4 circuit.html',
+    ],
+  },
 ];
 
 /* ============================================================
