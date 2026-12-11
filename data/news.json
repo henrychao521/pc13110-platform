@@ -1,288 +1,293 @@
 {
- "generated": "2026-11-06T06:30:32+08:00",
+ "generated": "2026-12-12T06:30:33+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "利用年度績效考核爭取升遷",
-   "title_orig": "Use Your Year-End Review to Reach for a Promotion",
+   "title_zh": "歷史風洞展廳",
+   "title_orig": "Historical Wind Tunnel Gallery",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
+   "date": "2026-12-12"
+  },
+  {
+   "title_zh": "基本物體運動",
+   "title_orig": "Basic Object Motion",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
+   "date": "2026-12-12"
+  },
+  {
+   "title_zh": "自由落體運動",
+   "title_orig": "Motion of Free Falling Object",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
+   "date": "2026-12-12"
+  },
+  {
+   "title_zh": "一頁概念計畫勾勒出奈及利亞微型電網的蓬勃發展",
+   "title_orig": "A One-Page Concept Plan Sketched Out Nigeria’s Minigrid Boom",
    "source": "IEEE Spectrum",
    "source_id": "ieee-spectrum",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/how-to-get-a-promotion",
-   "date": "2026-11-06"
+   "url": "https://spectrum.ieee.org/ieee-smart-village-minigrid-nigeria",
+   "date": "2026-12-12"
   },
   {
-   "title_zh": "確定夸克-膠子等離子體的結構：宇宙的第一種流體",
-   "title_orig": "Pinning down the structure of quark-gluon plasma, the universe’s first fluid",
+   "title_zh": "從地球看見宇宙新視野",
+   "title_orig": "From Earth, a new view of the universe",
    "source": "MIT News 麻省理工學院新聞",
    "source_id": "mit-news",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/pinning-down-quark-gluon-plasma-structure-1105",
-   "date": "2026-11-06"
+   "url": "https://news.mit.edu/2026/from-earth-new-view-of-universe-1211",
+   "date": "2026-12-12"
   },
   {
-   "title_zh": "章魚如何一步步擠過微小開口",
-   "title_orig": "How octopuses squeeze through tiny openings, step by step",
+   "title_zh": "此基因讓滾翻鴿做出後空翻動作",
+   "title_orig": "This gene makes roller pigeons do backflips",
    "source": "Science News",
    "source_id": "science-news",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/octopuses-squeeze-escape-steps-video",
-   "date": "2026-11-06"
+   "url": "https://www.sciencenews.org/article/glrx2-gene-roller-pigeons-backflips",
+   "date": "2026-12-12"
   },
   {
-   "title_zh": "中國太空站創下歷史最低溫紀錄",
-   "title_orig": "Record-low temperature created on China’s space station",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/lowest-temperature-china-space-station",
-   "date": "2026-11-06"
-  },
-  {
-   "title_zh": "中西部城市燈光",
-   "title_orig": "Midwestern City Lights",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/midwestern-city-lights/",
-   "date": "2026-11-05"
-  },
-  {
-   "title_zh": "NASA太空人將回答佛州學生的提問",
-   "title_orig": "NASA Astronauts to Answer Questions from Florida Students",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/learning-resources/nasa-astronauts-to-answer-questions-from-florida-students-2/",
-   "date": "2026-11-05"
-  },
-  {
-   "title_zh": "哈伯望遠鏡從恆星學習銀河歷史",
-   "title_orig": "Hubble Learns Galactic History From Stars",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/missions/hubble/hubble-learns-galactic-history-from-stars/",
-   "date": "2026-11-05"
-  },
-  {
-   "title_zh": "歐洲軌道器在火星上偵測到火山活動的跡象",
-   "title_orig": "European orbiter detects hints of volcanic activity on Mars",
+   "title_zh": "赫拉號小行星在對齊中被瞥見",
+   "title_orig": "Hera’s asteroids glimpsed in alignment",
    "source": "ESA 歐洲太空總署",
    "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.esa.int/articles/news-media/news/european-orbiter-detects-hints-of-volcanic-activity-on-mars",
-   "date": "2026-11-05"
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-glimpsed-in-alignment",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "為何數學家正以演算法和相機追尋日食",
-   "title_orig": "Why a Mathematician Is Chasing Eclipses With Algorithms and Cameras",
+   "title_zh": "人類擁有權利，機器則否",
+   "title_orig": "Humans Have Rights. Machines Do Not",
    "source": "IEEE Spectrum",
    "source_id": "ieee-spectrum",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/2026-solar-eclipse",
-   "date": "2026-11-05"
+   "url": "https://spectrum.ieee.org/human-vs-machine-rights",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "釐清機器人模糊的記憶",
-   "title_orig": "Clearing up a robot’s fuzzy memory",
+   "title_zh": "Sophia Henneberg 和 Shu-Heng Shao 獲頒能源部早期職業獎",
+   "title_orig": "Sophia Henneberg and Shu-Heng Shao receive Department of Energy Early Career Awards",
    "source": "MIT News 麻省理工學院新聞",
    "source_id": "mit-news",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/clearing-up-robot-fuzzy-memory-1105",
-   "date": "2026-11-05"
+   "url": "https://news.mit.edu/2026/sophia-henneberg-shu-heng-shao-receive-doe-early-career-awards-1210",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "歐洲小冰河時期的降溫可能增加了佝僂病的風險",
-   "title_orig": "Little Ice Age cooling in Europe may have raised the risk of rickets",
+   "title_zh": "AI「嗅覺生成器」提供客製化氣味",
+   "title_orig": "An AI ‘smellorator’ serves up made-to-order scents",
    "source": "Science News",
    "source_id": "science-news",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/little-ice-age-climate-europe-rickets",
-   "date": "2026-11-05"
+   "url": "https://www.sciencenews.org/article/ai-smellorator-scents",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "歐洲太空總署的歐幾里得望遠鏡捕捉到銀河系擁擠的核心",
-   "title_orig": "ESA’s Euclid captures the Milky Way’s crowded heart",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/science/euclid/esa-s-euclid-captures-the-milky-way-s-crowded-heart",
-   "date": "2026-11-04"
-  },
-  {
-   "title_zh": "IEEE電腦學會分會提供與產業專家合作的網路研討會",
-   "title_orig": "IEEE Computer Society Chapter Offers Webinars With Industry Experts",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/ieee-industry-experts-webinar",
-   "date": "2026-11-04"
-  },
-  {
-   "title_zh": "麻省理工學院主導團隊獲資助開發用於早期疾病檢測的可穿戴監測器",
-   "title_orig": "MIT-led team receives funding to develop a wearable monitor for early disease detection",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/mit-led-team-receives-funding-for-early-disease-detection-wearable-monitor-1104",
-   "date": "2026-11-04"
-  },
-  {
-   "title_zh": "日本公開天文台：連結星空與人的百年歷程",
-   "title_orig": "日本の公開天文台 星空と人をつなぐ100年",
+   "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
+   "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
    "source": "國立天文台（日本 NAOJ）",
    "source_id": "naoj",
    "lang": "ja",
    "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/blog/2026/20261104-public-observatory.html",
-   "date": "2026-11-04"
+   "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "拉尼娜現象對經濟的影響可能大於厄爾尼諾現象",
-   "title_orig": "La Niña pourrait davantage affecter l’économie qu’El Niño",
+   "title_zh": "小藍企鵝：不捕食即死亡",
+   "title_orig": "Manchot pygmée : pêcher ou mourir",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
    "lang": "fr",
    "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/articles/la-nina-pourrait-davantage-affecter-leconomie-quel-nino",
-   "date": "2026-11-03"
+   "url": "https://lejournal.cnrs.fr/videos/manchot-pygmee-pecher-ou-mourir",
+   "date": "2026-12-11"
   },
   {
-   "title_zh": "國立天文台水澤VLBI觀測所所長本間希樹教授獲頒紫綬褒章",
-   "title_orig": "国立天文台水沢VLBI観測所長 本間希樹教授が紫綬褒章を受章",
+   "title_zh": "抵達：貝皮可倫坡號成為首個在水星執行雙航天器任務的探測計畫",
+   "title_orig": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+   "date": "2026-12-10"
+  },
+  {
+   "title_zh": "如何在人工智慧時代為職業未來保值的策略",
+   "title_orig": "How to Future-Proof Careers in the Age of AI",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/future-proof-careers-ai",
+   "date": "2026-12-10"
+  },
+  {
+   "title_zh": "推理系統引導大型語言模型選擇最佳問題解決策略",
+   "title_orig": "Reasoning system guides LLMs to choose the best problem-solving strategy",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
+   "date": "2026-12-10"
+  },
+  {
+   "title_zh": "氣候變遷對健康影響的證據持續增加",
+   "title_orig": "Evidence for climate change’s impact on health continues to mount",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/climate-change-health-endangerment",
+   "date": "2026-12-10"
+  },
+  {
+   "title_zh": "未來我們的窗戶將產生電力？",
+   "title_orig": "Bientôt de l’électricité dans nos fenêtres ?",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/articles/bientot-de-lelectricite-dans-nos-fenetres",
+   "date": "2026-12-10"
+  },
+  {
+   "title_zh": "深空首創：赫拉小行星任務學會自主飛行",
+   "title_orig": "Deep space first: Hera asteroid mission learns to fly itself",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/technology-engineering-and-quality/deep-space-first-hera-asteroid-mission-learns-to-fly-itself",
+   "date": "2026-12-09"
+  },
+  {
+   "title_zh": "發現包含靜默星系的極遠方星系團",
+   "title_orig": "静かな銀河を含む最遠方の銀河群を発見",
    "source": "國立天文台（日本 NAOJ）",
    "source_id": "naoj",
    "lang": "ja",
    "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/topics/2026/20261102-honma.html",
-   "date": "2026-11-02"
+   "url": "https://www.nao.ac.jp/news/science/2026/20261208-subaru.html",
+   "date": "2026-12-08"
   },
   {
-   "title_zh": "從磁鐵中回收稀土元素的新方法",
-   "title_orig": "Neue Verfahren zum Upcycling Seltener Erden aus Magneten",
-   "source": "Fraunhofer 弗勞恩霍夫協會",
-   "source_id": "fraunhofer",
-   "lang": "de",
-   "lang_label": "德文",
-   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/november-2026/neue-verfahren-zum-upcycling-seltener-erden-aus-magneten.html",
-   "date": "2026-11-02"
+   "title_zh": "劣幣驅逐良幣，或為何我們選出最無能者？",
+   "title_orig": "La kakistocratie, ou pourquoi élit-on les moins compétents ?",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/articles/la-kakistocratie-ou-pourquoi-elit-les-moins-competents",
+   "date": "2026-12-08"
   },
   {
-   "title_zh": "新技術優化工業用酵素",
-   "title_orig": "Neue Technologie optimiert Enzyme für die Industrie",
-   "source": "Fraunhofer 弗勞恩霍夫協會",
-   "source_id": "fraunhofer",
-   "lang": "de",
-   "lang_label": "德文",
-   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/november-2026/neue-technologie-optimiert-enzyme-fuer-die-industrie.html",
-   "date": "2026-11-02"
+   "title_zh": "逼近宇宙與寶可夢之謎的特別企劃展「寶可夢天文台」",
+   "title_orig": "宇宙とポケモンの謎に迫る特別企画展『ポケモン天文台』",
+   "source": "國立天文台（日本 NAOJ）",
+   "source_id": "naoj",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.nao.ac.jp/news/events/2026/20260731-pokemon.html",
+   "date": "2026-12-07"
   },
   {
    "title_zh": null,
-   "title_orig": "KI-gestützte Plattform soll Bevölkerung besser schützen",
+   "title_orig": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
+   "source": "JAXA 日本宇宙航空研究開發機構",
+   "source_id": "jaxa",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.jaxa.jp/press/2026/12/20261203-1_j.html",
+   "date": "2026-12-03"
+  },
+  {
+   "title_zh": "成立「NCAMP日本支部」使航空器用複合材料的認證程序可在日本國內實施",
+   "title_orig": "航空機用複合材料の認証プロセスを日本国内で実施可能とする「NCAMP日本支部」を設立",
+   "source": "JAXA 日本宇宙航空研究開發機構",
+   "source_id": "jaxa",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.jaxa.jp/press/2026/12/20261201-2_j.html",
+   "date": "2026-12-01"
+  },
+  {
+   "title_zh": null,
+   "title_orig": "イプシロンロケット7号機（イプシロンSロケット実証機）の打上げ",
+   "source": "JAXA 日本宇宙航空研究開發機構",
+   "source_id": "jaxa",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.jaxa.jp/press/2026/12/20261201-1_j.html",
+   "date": "2026-12-01"
+  },
+  {
+   "title_zh": "可靠監控橋樑",
+   "title_orig": "Brücken zuverlässig überwachen",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
    "lang": "de",
    "lang_label": "德文",
-   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/november-2026/ki-gestuetzte-plattform-soll-bevoelkerung-besser-schuetzen.html",
-   "date": "2026-11-02"
-  },
-  {
-   "title_zh": "MMX，或如何將火星的一小部分帶回家",
-   "title_orig": "MMX, ou comment ramener un peu de Mars à la maison",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/articles/mmx-ou-comment-ramener-un-peu-de-mars-a-la-maison",
-   "date": "2026-11-02"
-  },
-  {
-   "title_zh": "第350次歐洲太空總署理事會會議之主要成果",
-   "title_orig": "Key outcomes of the 350th ESA Council meeting",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/news-media/news/key-outcomes-of-the-350th-esa-council-meeting",
-   "date": "2026-10-31"
-  },
-  {
-   "title_zh": "克爾西：化石見證氣候變遷",
-   "title_orig": "Quercy : des fossiles témoins d’un bouleversement climatique",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/videos/quercy-des-fossiles-temoins-dun-bouleversement-climatique",
-   "date": "2026-10-30"
+   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/dezember-2026/bruecken-zuverlaessig-ueberwachen.html",
+   "date": "2026-12-01"
   },
   {
    "title_zh": null,
-   "title_orig": "日本の天文学研究を日常から支える「国立天文台エポスカード」が誕生",
-   "source": "國立天文台（日本 NAOJ）",
-   "source_id": "naoj",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/topics/2026/20261023-epos.html",
-   "date": "2026-10-23"
+   "title_orig": "KI-Modelle zur Krisenbewältigung",
+   "source": "Fraunhofer 弗勞恩霍夫協會",
+   "source_id": "fraunhofer",
+   "lang": "de",
+   "lang_label": "德文",
+   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/dezember-2026/ki-modelle-zur-krisenbewaeltigung.html",
+   "date": "2026-12-01"
   },
   {
-   "title_zh": "火星衛星探測器（MMX）初期關鍵任務階段結束",
-   "title_orig": "火星衛星探査機（MMX）の初期クリティカル運用フェーズ終了",
-   "source": "JAXA 日本宇宙航空研究開發機構",
-   "source_id": "jaxa",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.jaxa.jp/press/2026/10/20261021-1_j.html",
-   "date": "2026-10-21"
-  },
-  {
-   "title_zh": "H3火箭第10號發射器發射火星衛星探測器（MMX）的結果",
-   "title_orig": "H3ロケット10号機による火星衛星探査機（MMX）の打上げ結果",
-   "source": "JAXA 日本宇宙航空研究開發機構",
-   "source_id": "jaxa",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.jaxa.jp/press/2026/10/20261020-1_j.html",
-   "date": "2026-10-20"
-  },
-  {
-   "title_zh": "H3火箭第10號發射器發射火星衛星探測器（MMX）的時間",
-   "title_orig": "H3ロケット10号機による火星衛星探査機（MMX）の打上げ時刻",
-   "source": "JAXA 日本宇宙航空研究開發機構",
-   "source_id": "jaxa",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.jaxa.jp/press/2026/10/20261018-1_j.html",
-   "date": "2026-10-18"
+   "title_zh": "古方配方作為建築轉型的藍圖",
+   "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
+   "source": "Fraunhofer 弗勞恩霍夫協會",
+   "source_id": "fraunhofer",
+   "lang": "de",
+   "lang_label": "德文",
+   "url": "https://www.fraunhofer.de/de/presse/presseinformationen/2026/dezember-2026/antike-rezepturen-als-blaupause-fuer-die-bauwende.html",
+   "date": "2026-12-01"
   }
  ],
  "dropped": [
   {
-   "source": "naoj",
-   "title": "日本の天文学研究を日常から支える「国立天文台エポスカード」が誕生",
-   "reason": "出現原文沒有的外文字詞「EPOS」"
+   "source": "jaxa",
+   "title": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
+   "reason": "出現原文沒有的外文字詞「Dejion」"
+  },
+  {
+   "source": "jaxa",
+   "title": "イプシロンロケット7号機（イプシロンSロケット実証機）の打上げ",
+   "reason": "出現原文沒有的外文字詞「Epsilon」"
   },
   {
    "source": "fraunhofer",
-   "title": "KI-gestützte Plattform soll Bevölkerung besser schützen",
+   "title": "KI-Modelle zur Krisenbewältigung",
    "reason": "出現原文沒有的外文字詞「AI」"
   }
  ],
