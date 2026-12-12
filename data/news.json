@@ -1,8 +1,18 @@
 {
- "generated": "2026-12-12T06:30:33+08:00",
+ "generated": "2026-12-13T06:30:33+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
+  {
+   "title_zh": "每日天文圖：2026年12月12日——法厄同的後代",
+   "title_orig": "APOD: 2026 December 12 – Phaethon’s Brood",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
+   "date": "2026-12-12"
+  },
   {
    "title_zh": "歷史風洞展廳",
    "title_orig": "Historical Wind Tunnel Gallery",
@@ -21,16 +31,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
-   "date": "2026-12-12"
-  },
-  {
-   "title_zh": "自由落體運動",
-   "title_orig": "Motion of Free Falling Object",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/motion-of-free-falling-object/",
    "date": "2026-12-12"
   },
   {
