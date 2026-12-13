@@ -1,36 +1,36 @@
 {
- "generated": "2026-12-13T06:30:33+08:00",
+ "generated": "2026-12-14T06:30:29+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "每日天文圖：2026年12月12日——法厄同的後代",
+   "title_zh": "哈薩克斯坦加入阿提米絲協定，NASA迎來創紀錄的簽署年",
+   "title_orig": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+   "date": "2026-12-14"
+  },
+  {
+   "title_zh": "APOD：2026年12月13日 – 英仙座流星雨掠過MAGIC望遠鏡",
+   "title_orig": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
+   "date": "2026-12-13"
+  },
+  {
+   "title_zh": "每日天文圖：2026年12月12日——法厄同的後裔",
    "title_orig": "APOD: 2026 December 12 – Phaethon’s Brood",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
    "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-   "date": "2026-12-12"
-  },
-  {
-   "title_zh": "歷史風洞展廳",
-   "title_orig": "Historical Wind Tunnel Gallery",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/historical-wind-tunnel-gallery/",
-   "date": "2026-12-12"
-  },
-  {
-   "title_zh": "基本物體運動",
-   "title_orig": "Basic Object Motion",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/basic-object-motion/",
    "date": "2026-12-12"
   },
   {
@@ -44,7 +44,7 @@
    "date": "2026-12-12"
   },
   {
-   "title_zh": "從地球看見宇宙新視野",
+   "title_zh": "從地球看宇宙的新視野",
    "title_orig": "From Earth, a new view of the universe",
    "source": "MIT News 麻省理工學院新聞",
    "source_id": "mit-news",
