@@ -1,37 +1,107 @@
 {
- "generated": "2026-12-14T06:30:29+08:00",
+ "generated": "2026-12-15T06:30:32+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "哈薩克斯坦加入阿提米絲協定，NASA迎來創紀錄的簽署年",
-   "title_orig": "Kazakhstan Joins Artemis Accords as NASA Reaches Record Signing Year",
+   "title_zh": "NASA 邀請媒體參加波音星際客機發射任務",
+   "title_orig": "NASA Invites Media to Boeing’s Starliner Launch",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+   "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-boeings-starliner-launch/",
+   "date": "2026-12-15"
+  },
+  {
+   "title_zh": "氣旋以相反方向旋轉",
+   "title_orig": "Cyclones Spinning in Opposite Directions",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+   "date": "2026-12-15"
+  },
+  {
+   "title_zh": "IEEE TryEngineering 邁入第 20 年持續啟發未來工程師",
+   "title_orig": "IEEE TryEngineering At 20 Continues to Inspire Future Engineers",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/tryengineering-at-20",
+   "date": "2026-12-15"
+  },
+  {
+   "title_zh": "運動是強效藥物",
+   "title_orig": "Exercise is a potent medicine",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/exercise-activity-health-life-benefits",
+   "date": "2026-12-15"
+  },
+  {
+   "title_zh": "美國兒童因藥物過量死亡人數大幅下降",
+   "title_orig": "The number of U.S. kids dying from drug overdoses has fallen sharply",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/adolescents-fentanyl-overdose-deaths",
+   "date": "2026-12-15"
+  },
+  {
+   "title_zh": "NASA 數據挑戰發現",
+   "title_orig": "NASA Data to Discovery Challenge",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
    "date": "2026-12-14"
   },
   {
-   "title_zh": "APOD：2026年12月13日 – 英仙座流星雨掠過MAGIC望遠鏡",
-   "title_orig": "APOD: 2026 December 13 – Geminid Meteors over MAGIC Telescopes",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "迪莫弗斯小行星遮蔽其雙星系統主星迪德摩斯",
+   "title_orig": "Dimorphos asteroid casts shade on its Didymos parent",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-13-geminid-meteors-over-magic-telescopes/",
-   "date": "2026-12-13"
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/dimorphos-asteroid-casts-shade-on-its-didymos-parent",
+   "date": "2026-12-14"
   },
   {
-   "title_zh": "每日天文圖：2026年12月12日——法厄同的後裔",
-   "title_orig": "APOD: 2026 December 12 – Phaethon’s Brood",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "直播：亞利安六號發射MetOp-SG-B1衛星",
+   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-12-phaethons-brood/",
-   "date": "2026-12-12"
+   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+   "date": "2026-12-14"
+  },
+  {
+   "title_zh": "水星磁場探測器「隼鳥號」分離結果",
+   "title_orig": "水星磁気圏探査機「みお」の分離結果",
+   "source": "JAXA 日本宇宙航空研究開發機構",
+   "source_id": "jaxa",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.jaxa.jp/press/2026/12/20261214-1_j.html",
+   "date": "2026-12-14"
+  },
+  {
+   "title_zh": "癌症：「在工作中，大量且結構性的暴露」",
+   "title_orig": "Cancer : « Au travail, une exposition massive et structurelle »",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/articles/cancer-au-travail-une-exposition-massive-et-structurelle",
+   "date": "2026-12-14"
   },
   {
    "title_zh": "一頁概念計畫勾勒出奈及利亞微型電網的蓬勃發展",
@@ -94,16 +164,6 @@
    "date": "2026-12-11"
   },
   {
-   "title_zh": "AI「嗅覺生成器」提供客製化氣味",
-   "title_orig": "An AI ‘smellorator’ serves up made-to-order scents",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/ai-smellorator-scents",
-   "date": "2026-12-11"
-  },
-  {
    "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
    "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
    "source": "國立天文台（日本 NAOJ）",
@@ -114,7 +174,7 @@
    "date": "2026-12-11"
   },
   {
-   "title_zh": "小藍企鵝：不捕食即死亡",
+   "title_zh": "小企鵝：不捕食即死亡",
    "title_orig": "Manchot pygmée : pêcher ou mourir",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
@@ -122,26 +182,6 @@
    "lang_label": "法文",
    "url": "https://lejournal.cnrs.fr/videos/manchot-pygmee-pecher-ou-mourir",
    "date": "2026-12-11"
-  },
-  {
-   "title_zh": "抵達：貝皮可倫坡號成為首個在水星執行雙航天器任務的探測計畫",
-   "title_orig": "Arrival: BepiColombo becomes first two-spacecraft mission at Mercury",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
-   "date": "2026-12-10"
-  },
-  {
-   "title_zh": "如何在人工智慧時代為職業未來保值的策略",
-   "title_orig": "How to Future-Proof Careers in the Age of AI",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/future-proof-careers-ai",
-   "date": "2026-12-10"
   },
   {
    "title_zh": "推理系統引導大型語言模型選擇最佳問題解決策略",
@@ -154,17 +194,7 @@
    "date": "2026-12-10"
   },
   {
-   "title_zh": "氣候變遷對健康影響的證據持續增加",
-   "title_orig": "Evidence for climate change’s impact on health continues to mount",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/climate-change-health-endangerment",
-   "date": "2026-12-10"
-  },
-  {
-   "title_zh": "未來我們的窗戶將產生電力？",
+   "title_zh": "我們的窗戶即將發電？",
    "title_orig": "Bientôt de l’électricité dans nos fenêtres ?",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
@@ -174,16 +204,6 @@
    "date": "2026-12-10"
   },
   {
-   "title_zh": "深空首創：赫拉小行星任務學會自主飛行",
-   "title_orig": "Deep space first: Hera asteroid mission learns to fly itself",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/technology-engineering-and-quality/deep-space-first-hera-asteroid-mission-learns-to-fly-itself",
-   "date": "2026-12-09"
-  },
-  {
    "title_zh": "發現包含靜默星系的極遠方星系團",
    "title_orig": "静かな銀河を含む最遠方の銀河群を発見",
    "source": "國立天文台（日本 NAOJ）",
@@ -191,16 +211,6 @@
    "lang": "ja",
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/science/2026/20261208-subaru.html",
-   "date": "2026-12-08"
-  },
-  {
-   "title_zh": "劣幣驅逐良幣，或為何我們選出最無能者？",
-   "title_orig": "La kakistocratie, ou pourquoi élit-on les moins compétents ?",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/articles/la-kakistocratie-ou-pourquoi-elit-les-moins-competents",
    "date": "2026-12-08"
   },
   {
@@ -224,23 +234,13 @@
    "date": "2026-12-03"
   },
   {
-   "title_zh": "成立「NCAMP日本支部」使航空器用複合材料的認證程序可在日本國內實施",
+   "title_zh": "設立「NCAMP日本支部」以實現航空器用複合材料的認證程序在日本國內實施",
    "title_orig": "航空機用複合材料の認証プロセスを日本国内で実施可能とする「NCAMP日本支部」を設立",
    "source": "JAXA 日本宇宙航空研究開發機構",
    "source_id": "jaxa",
    "lang": "ja",
    "lang_label": "日文",
    "url": "https://www.jaxa.jp/press/2026/12/20261201-2_j.html",
-   "date": "2026-12-01"
-  },
-  {
-   "title_zh": null,
-   "title_orig": "イプシロンロケット7号機（イプシロンSロケット実証機）の打上げ",
-   "source": "JAXA 日本宇宙航空研究開發機構",
-   "source_id": "jaxa",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.jaxa.jp/press/2026/12/20261201-1_j.html",
    "date": "2026-12-01"
   },
   {
@@ -279,11 +279,6 @@
    "source": "jaxa",
    "title": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
    "reason": "出現原文沒有的外文字詞「Dejion」"
-  },
-  {
-   "source": "jaxa",
-   "title": "イプシロンロケット7号機（イプシロンSロケット実証機）の打上げ",
-   "reason": "出現原文沒有的外文字詞「Epsilon」"
   },
   {
    "source": "fraunhofer",
