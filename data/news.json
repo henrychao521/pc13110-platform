@@ -1,36 +1,86 @@
 {
- "generated": "2026-12-17T06:30:38+08:00",
+ "generated": "2026-12-18T06:30:35+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "NASA的羅馬太空望遠鏡下周揭開首張影像——你還能領取一個像素！",
-   "title_orig": "NASA’s Roman Space Telescope Unveils Its First Images Next Week – And You Can Claim a Pixel!",
+   "title_zh": "北煤袋星雲",
+   "title_orig": "Northern Coalsack Nebula",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/svs/nasas-roman-space-telescope-unveils-its-first-images-next-week-and-you-can-claim-a-pixel/",
+   "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "NASA更新探索架構以符合太空政策",
+   "title_orig": "NASA Updates Exploration Architecture to Align with Space Policy",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "麻省理工學院神經科學家開發的基因療法對罕見的神經發育障礙展現潛力",
+   "title_orig": "Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "為使AI模型適應小型設備，請保持其訓練註記簡潔",
+   "title_orig": "To adapt an AI model to a small device, keep its training notes concise",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "興奮與職業焦慮交織於大型AI會議中",
+   "title_orig": "Excitement and career anxiety were mixed at a major AI conference",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/ai-conference-report-neurips-anxious",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "APOD：2026年12月17日——冬季胡桃樹間的雙子座流星雨",
+   "title_orig": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
    "date": "2026-12-17"
   },
   {
-   "title_zh": "EIC：BioSCape——利用NASA衛星追蹤生物多樣性",
-   "title_orig": "EIC: BioSCape – Tracking Biodiversity Using NASA Satellites",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "第353次歐洲太空總署理事會會議之主要成果",
+   "title_orig": "Key outcomes of the 353rd ESA Council meeting",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/svs/eic-bioscape-tracking-biodiversity-using-nasa-satellites/",
+   "url": "https://www.esa.int/articles/key-outcomes-of-the-353rd-esa-council-meeting",
    "date": "2026-12-17"
   },
   {
-   "title_zh": "OSIRIS-APEX 從遠處看見地球",
-   "title_orig": "OSIRIS-APEX Sees Earth from a Distance",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "赫拉號接近運動中的世界小行星",
+   "title_orig": "Hera closes in on worldlet in motion",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
    "date": "2026-12-17"
   },
   {
@@ -44,6 +94,26 @@
    "date": "2026-12-17"
   },
   {
+   "title_zh": "從廢棄物到牆壁：利用海藻生長建築",
+   "title_orig": "From waste to walls: Growing buildings out of seaweed",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
+   "date": "2026-12-17"
+  },
+  {
+   "title_zh": "為了進行銀河系度假，建造一座恆星引擎",
+   "title_orig": "For a galactic getaway, build a stellar engine",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/stellar-engine-galactic-getaway-space",
+   "date": "2026-12-17"
+  },
+  {
    "title_zh": "新型超導體在攝氏零度附近運作",
    "title_orig": "A new superconductor works near zero degrees Celsius",
    "source": "Science News",
@@ -54,27 +124,7 @@
    "date": "2026-12-17"
   },
   {
-   "title_zh": "一份幸運的土壤樣本發現強效新型結核病抗生素",
-   "title_orig": "A lucky soil sample yields a potent new antibiotic against TB",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/soil-potent-antibiotic-tuberculosis-tb",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "外星海洋的閃光可能指引我們找到宜居世界",
-   "title_orig": "An alien ocean’s glint could lead us to a habitable world",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/alien-ocean-glint-exoplanet-habitable",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "歐洲太空總署成員國就太空探索的未來做出歷史性決定",
+   "title_zh": "歐洲太空總署會員國就太空探索的未來做出歷史性決定",
    "title_orig": "ESA Member States make historic decision for Europe’s future in space exploration",
    "source": "ESA 歐洲太空總署",
    "source_id": "esa",
@@ -84,7 +134,7 @@
    "date": "2026-12-16"
   },
   {
-   "title_zh": "火星衛星探測器（MMX）搭載超高清攝影機拍攝影像公開",
+   "title_zh": "火星衛星探測器（MMX）搭載的超級高清攝影機拍攝影像公開",
    "title_orig": "火星衛星探査機（MMX）搭載スーパーハイビジョンカメラによる撮影画像の公開",
    "source": "JAXA 日本宇宙航空研究開發機構",
    "source_id": "jaxa",
@@ -144,26 +194,6 @@
    "date": "2026-12-15"
   },
   {
-   "title_zh": "迪莫弗斯小行星遮蔽其雙星系統主星迪德摩斯",
-   "title_orig": "Dimorphos asteroid casts shade on its Didymos parent",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/dimorphos-asteroid-casts-shade-on-its-didymos-parent",
-   "date": "2026-12-14"
-  },
-  {
-   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
-   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
-   "date": "2026-12-14"
-  },
-  {
    "title_zh": null,
    "title_orig": "水星磁気圏探査機「みお」の分離結果",
    "source": "JAXA 日本宇宙航空研究開發機構",
@@ -184,26 +214,6 @@
    "date": "2026-12-14"
   },
   {
-   "title_zh": "從地球看宇宙的新視野",
-   "title_orig": "From Earth, a new view of the universe",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/from-earth-new-view-of-universe-1211",
-   "date": "2026-12-12"
-  },
-  {
-   "title_zh": "Sophia Henneberg 和 Shu-Heng Shao 獲頒能源部早期職業獎",
-   "title_orig": "Sophia Henneberg and Shu-Heng Shao receive Department of Energy Early Career Awards",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/sophia-henneberg-shu-heng-shao-receive-doe-early-career-awards-1210",
-   "date": "2026-12-11"
-  },
-  {
    "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
    "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
    "source": "國立天文台（日本 NAOJ）",
@@ -212,16 +222,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
    "date": "2026-12-11"
-  },
-  {
-   "title_zh": "推理系統引導大型語言模型選擇最佳問題解決策略",
-   "title_orig": "Reasoning system guides LLMs to choose the best problem-solving strategy",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210",
-   "date": "2026-12-10"
   },
   {
    "title_zh": "發現包含靜默星系的極遠方星系團",
