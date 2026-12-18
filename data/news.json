@@ -1,26 +1,86 @@
 {
- "generated": "2026-12-18T06:30:35+08:00",
+ "generated": "2026-12-19T06:30:31+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "北煤袋星雲",
-   "title_orig": "Northern Coalsack Nebula",
+   "title_zh": "NASA支持任務測試低溫推進劑技術",
+   "title_orig": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/northern-coalsack-nebula/",
-   "date": "2026-12-18"
+   "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+   "date": "2026-12-19"
   },
   {
-   "title_zh": "NASA更新探索架構以符合太空政策",
-   "title_orig": "NASA Updates Exploration Architecture to Align with Space Policy",
+   "title_zh": "NASA將量子通訊技術帶入天空",
+   "title_orig": "NASA Takes Quantum Communications to Skies",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+   "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "太空站節慶活動",
+   "title_orig": "Space Station Festivities",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/space-station-festivities/",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "以可再生能源推動進步",
+   "title_orig": "Powering Progress With Renewable Energy",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/wei-jen-lee-renewable-energy",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "量子磁力傳感器實現GPS拒止環境下的導航",
+   "title_orig": "Quantum magnetic sensor enables navigation in GPS-denied environments",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "白尾鹿可能協助魯道夫拉動聖誕老人的雪橇",
+   "title_orig": "White-tailed deer could help Rudolph pull Santa’s sleigh",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/white-tailed-deer-rudolph-santa-uv",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "我們現在真的需要卡爾·薩根",
+   "title_orig": "We could really use Carl Sagan today",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/astronomer-carl-sagan-champion-science",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "為何湯加押注海底火山發電",
+   "title_orig": "Why Tonga Is Betting on Underwater Volcano Power",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/tonga-offshore-geothermal",
    "date": "2026-12-18"
   },
   {
@@ -44,24 +104,34 @@
    "date": "2026-12-18"
   },
   {
-   "title_zh": "興奮與職業焦慮交織於大型AI會議中",
-   "title_orig": "Excitement and career anxiety were mixed at a major AI conference",
+   "title_zh": "能量飲料可能升高兒童血壓。銷售禁令會帶來什麼改變？",
+   "title_orig": "Energy drinks may raise kids’ blood pressure. What would a sales ban change?",
    "source": "Science News",
    "source_id": "science-news",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/ai-conference-report-neurips-anxious",
+   "url": "https://www.sciencenews.org/article/energy-drinks-kids-sales-ban-caffeine",
    "date": "2026-12-18"
   },
   {
-   "title_zh": "APOD：2026年12月17日——冬季胡桃樹間的雙子座流星雨",
-   "title_orig": "APOD: 2026 December 17 – Geminids Between Winter Walnut Trees",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
-   "date": "2026-12-17"
+   "title_zh": "年末年初休業通知",
+   "title_orig": "年末年始休業のお知らせ",
+   "source": "國立天文台（日本 NAOJ）",
+   "source_id": "naoj",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.nao.ac.jp/news/announcement/2026/20261218-new-year-holidays.html",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "南極洲：冰層下的森林",
+   "title_orig": "Antarctique : des forêts sous la glace",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/videos/antarctique-des-forets-sous-la-glace",
+   "date": "2026-12-18"
   },
   {
    "title_zh": "第353次歐洲太空總署理事會會議之主要成果",
@@ -91,36 +161,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://spectrum.ieee.org/2026-ieee-future-tech-explorers",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "從廢棄物到牆壁：利用海藻生長建築",
-   "title_orig": "From waste to walls: Growing buildings out of seaweed",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/waste-walls-growing-buildings-out-seaweed-1217",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "為了進行銀河系度假，建造一座恆星引擎",
-   "title_orig": "For a galactic getaway, build a stellar engine",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/stellar-engine-galactic-getaway-space",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "新型超導體在攝氏零度附近運作",
-   "title_orig": "A new superconductor works near zero degrees Celsius",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius",
    "date": "2026-12-17"
   },
   {
@@ -154,26 +194,6 @@
    "date": "2026-12-16"
   },
   {
-   "title_zh": "TARSBOT如何將具身AI從示範應用推向工廠車間",
-   "title_orig": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
-   "date": "2026-12-15"
-  },
-  {
-   "title_zh": "IEEE TryEngineering 邁入第 20 年持續啟發未來工程師",
-   "title_orig": "IEEE TryEngineering At 20 Continues to Inspire Future Engineers",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/tryengineering-at-20",
-   "date": "2026-12-15"
-  },
-  {
    "title_zh": "智利大學物理科學及數學系與「天文學及天文儀器領域合作備忘錄」簽署",
    "title_orig": "チリ大学物理科学および数学部と『天文学および天文機器分野における協力に関する覚書』を締結",
    "source": "國立天文台（日本 NAOJ）",
@@ -204,16 +224,6 @@
    "date": "2026-12-14"
   },
   {
-   "title_zh": "癌症：「在工作中，暴露於大量且結構性的風險」",
-   "title_orig": "Cancer : « Au travail, une exposition massive et structurelle »",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/articles/cancer-au-travail-une-exposition-massive-et-structurelle",
-   "date": "2026-12-14"
-  },
-  {
    "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
    "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
    "source": "國立天文台（日本 NAOJ）",
@@ -222,16 +232,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
    "date": "2026-12-11"
-  },
-  {
-   "title_zh": "發現包含靜默星系的極遠方星系團",
-   "title_orig": "静かな銀河を含む最遠方の銀河群を発見",
-   "source": "國立天文台（日本 NAOJ）",
-   "source_id": "naoj",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/science/2026/20261208-subaru.html",
-   "date": "2026-12-08"
   },
   {
    "title_zh": null,
