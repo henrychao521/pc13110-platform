@@ -1,36 +1,46 @@
 {
- "generated": "2026-12-19T06:30:31+08:00",
+ "generated": "2026-12-20T06:30:34+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "NASA支持任務測試低溫推進劑技術",
-   "title_orig": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
+   "title_zh": "每日天文圖片：2026年12月19日 - 小孔全景太陽能照片",
+   "title_orig": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
    "date": "2026-12-19"
   },
   {
-   "title_zh": "NASA將量子通訊技術帶入天空",
-   "title_orig": "NASA Takes Quantum Communications to Skies",
+   "title_zh": "傾斜翼測試平台測試一（TWTR1）性能數據",
+   "title_orig": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+   "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
    "date": "2026-12-19"
   },
   {
-   "title_zh": "太空站節慶活動",
-   "title_orig": "Space Station Festivities",
+   "title_zh": "太空技術早期創新小型衛星技術合作關係發布",
+   "title_orig": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/space-station-festivities/",
+   "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
+   "date": "2026-12-19"
+  },
+  {
+   "title_zh": "加州強制大型科技公司標註媒體以揭露深度偽造內容",
+   "title_orig": "California Compels Big Tech to Label Media to Reveal Deepfakes",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/california-deepfake-law",
    "date": "2026-12-19"
   },
   {
@@ -44,7 +54,7 @@
    "date": "2026-12-19"
   },
   {
-   "title_zh": "量子磁力傳感器實現GPS拒止環境下的導航",
+   "title_zh": "量子磁力計感測器實現GPS拒止環境下的導航",
    "title_orig": "Quantum magnetic sensor enables navigation in GPS-denied environments",
    "source": "MIT News 麻省理工學院新聞",
    "source_id": "mit-news",
@@ -54,7 +64,7 @@
    "date": "2026-12-19"
   },
   {
-   "title_zh": "白尾鹿可能協助魯道夫拉動聖誕老人的雪橇",
+   "title_zh": "白尾鹿可能幫助魯道夫拉動聖誕老人的雪橇",
    "title_orig": "White-tailed deer could help Rudolph pull Santa’s sleigh",
    "source": "Science News",
    "source_id": "science-news",
@@ -72,6 +82,26 @@
    "lang_label": "英文",
    "url": "https://www.sciencenews.org/article/astronomer-carl-sagan-champion-science",
    "date": "2026-12-19"
+  },
+  {
+   "title_zh": "證據不斷累積：韋伯詳細揭示首批形成的恆星",
+   "title_orig": "Evidence stacks up: Webb details some of first stars to form",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
+   "date": "2026-12-18"
+  },
+  {
+   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
+   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+   "date": "2026-12-18"
   },
   {
    "title_zh": "為何湯加押注海底火山發電",
@@ -144,36 +174,6 @@
    "date": "2026-12-17"
   },
   {
-   "title_zh": "赫拉號接近運動中的世界小行星",
-   "title_orig": "Hera closes in on worldlet in motion",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "慶祝IEEE未來科技探索者挑戰賽冠軍",
-   "title_orig": "Celebrating the IEEE Future Tech Explorers Challenge Champions",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/2026-ieee-future-tech-explorers",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "歐洲太空總署會員國就太空探索的未來做出歷史性決定",
-   "title_orig": "ESA Member States make historic decision for Europe’s future in space exploration",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration",
-   "date": "2026-12-16"
-  },
-  {
    "title_zh": "火星衛星探測器（MMX）搭載的超級高清攝影機拍攝影像公開",
    "title_orig": "火星衛星探査機（MMX）搭載スーパーハイビジョンカメラによる撮影画像の公開",
    "source": "JAXA 日本宇宙航空研究開發機構",
@@ -214,7 +214,7 @@
    "date": "2026-12-15"
   },
   {
-   "title_zh": null,
+   "title_zh": "水星磁場探測器「隼鳥號」分離結果",
    "title_orig": "水星磁気圏探査機「みお」の分離結果",
    "source": "JAXA 日本宇宙航空研究開發機構",
    "source_id": "jaxa",
@@ -264,7 +264,7 @@
    "date": "2026-12-01"
   },
   {
-   "title_zh": "古方藥典作為建築轉型的藍圖",
+   "title_zh": "古代配方作為建築轉型的藍圖",
    "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
@@ -277,13 +277,8 @@
  "dropped": [
   {
    "source": "jaxa",
-   "title": "水星磁気圏探査機「みお」の分離結果",
-   "reason": "含不允許的字元 'おみ'"
-  },
-  {
-   "source": "jaxa",
    "title": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
-   "reason": "含不允許的字元 'オジ'"
+   "reason": "出現原文沒有的外文字詞「Dejion」"
   },
   {
    "source": "fraunhofer",
