@@ -1,8 +1,28 @@
 {
- "generated": "2026-12-20T06:30:34+08:00",
+ "generated": "2026-12-21T06:30:30+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
+  {
+   "title_zh": "APOD：2026年12月20日——冬至：加州日落的一年",
+   "title_orig": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+   "date": "2026-12-20"
+  },
+  {
+   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
+   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+   "date": "2026-12-20"
+  },
   {
    "title_zh": "每日天文圖片：2026年12月19日 - 小孔全景太陽能照片",
    "title_orig": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
@@ -21,16 +41,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "太空技術早期創新小型衛星技術合作關係發布",
-   "title_orig": "Space Technology Early Stage Innovations Smallsat Technology Partnerships Released",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/directorates/stmd/small-spacecraft-technology-program/early-stage-innovations-smallsat-technology-partnerships/",
    "date": "2026-12-19"
   },
   {
@@ -91,16 +101,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
-   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
    "date": "2026-12-18"
   },
   {
@@ -264,7 +264,7 @@
    "date": "2026-12-01"
   },
   {
-   "title_zh": "古代配方作為建築轉型的藍圖",
+   "title_zh": "古方配方作為建築轉型的藍圖",
    "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
