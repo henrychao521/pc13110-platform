@@ -1,17 +1,157 @@
 {
- "generated": "2026-12-21T06:30:30+08:00",
+ "generated": "2026-12-22T06:30:29+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "APOD：2026年12月20日——冬至：加州日落的一年",
-   "title_orig": "APOD: 2026 December 20 – Solstice: A Year of California Sunsets",
+   "title_zh": "NASA「月球歡樂」展覽與奧蘭多旅客分享阿耳特彌斯二號任務",
+   "title_orig": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
-   "date": "2026-12-20"
+   "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "NASA展望月球基地任務控制中心",
+   "title_orig": "NASA Looks Ahead to Moon Base Mission Control",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "NASA 學會如何僅靠單一燃料箱讓太空船飛行數十年",
+   "title_orig": "NASA Learned How to Fly Spacecraft for Decades on Single Tank of Fuel",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/missions/lro/how-to-fly-moon-spacecraft-for-decades-on-single-tank-of-fuel/",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "IEEE虛擬職業博覽會促成1.1萬名工程師與工作機會接軌",
+   "title_orig": "IEEE Virtual Career Fair Connected 11,000 Engineers With Jobs",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/career",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "麻省理工學院工程師研發的新型奈米粒子或可用於治療肌肉萎縮症",
+   "title_orig": "MIT engineers’ new nanoparticles could be used to treat muscular dystrophy",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/new-nanoparticles-could-be-used-to-treat-muscular-dystrophy-1221",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "遵循這些健康建議每天可能耗時高達22小時，誰有那個時間？",
+   "title_orig": "Following health tips can take up to 22 hours daily. Who has that?",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/follow-health-tips-take-22-hours-daily",
+   "date": "2026-12-22"
+  },
+  {
+   "title_zh": "伽利略衛星的新大腦",
+   "title_orig": "New brain for Galileo",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/resilience-navigation-and-connectivity/new-brain-for-galileo",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "赫拉小行星任務對戰巨石：下一步是什麼？",
+   "title_orig": "Hera asteroid mission versus boulders: what next?",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-asteroid-mission-versus-boulders-what-next",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "中國記憶體晶片製造商將於2027年挑戰全球市場",
+   "title_orig": "China’s Memory-Chip Makers Will Take on the World in 2027",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/chinese-memory-industry",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "企業競相打造無痕式人工耳蝸",
+   "title_orig": "Companies Race to Make Their Cochlear Implants Invisible",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "研究開闢通往更永續氨生產之路",
+   "title_orig": "Study opens a route toward more sustainable ammonia production",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/study-opens-route-toward-more-sustainable-ammonia-production-1221",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "研究發現大腦能感知感官知覺可能出現偏差",
+   "title_orig": "Study finds the brain knows when its sensory perceptions may be off",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "“伽利略”號短暫將科學帶上百老匯舞台",
+   "title_orig": "“Galileo” briefly brought science to Broadway",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/galileo-musical-science-broadway-review",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "小型月球著陸驗證機（SLIM）科學觀測成果刊載於《Science》及《Science Advances》期刊",
+   "title_orig": "小型月着陸実証機（SLIM）の科学観測成果の科学誌「Science」および「Science Advances」論文掲載",
+   "source": "JAXA 日本宇宙航空研究開發機構",
+   "source_id": "jaxa",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.jaxa.jp/press/2026/12/20261221-1_j.html",
+   "date": "2026-12-21"
+  },
+  {
+   "title_zh": "我們的窗戶即將發電？",
+   "title_orig": "Bientôt de l’électricité dans nos fenêtres ?",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/articles/bientot-de-lelectricite-dans-nos-fenetres",
+   "date": "2026-12-21"
   },
   {
    "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
@@ -24,57 +164,7 @@
    "date": "2026-12-20"
   },
   {
-   "title_zh": "每日天文圖片：2026年12月19日 - 小孔全景太陽能照片",
-   "title_orig": "APOD: 2026 December 19 – Pinhole Panorama Solargraph",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-19-pinhole-panorama-solargraph/",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "傾斜翼測試平台測試一（TWTR1）性能數據",
-   "title_orig": "Tilt-Wing Test Rig Test 1 (TWTR1) Performance Data",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/directorates/armd/aavp/armd-aavp-rvlt/tilt-wing-test-rig-test-1-twtr1-performance-data/",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "加州強制大型科技公司標註媒體以揭露深度偽造內容",
-   "title_orig": "California Compels Big Tech to Label Media to Reveal Deepfakes",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/california-deepfake-law",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "以可再生能源推動進步",
-   "title_orig": "Powering Progress With Renewable Energy",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/wei-jen-lee-renewable-energy",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "量子磁力計感測器實現GPS拒止環境下的導航",
-   "title_orig": "Quantum magnetic sensor enables navigation in GPS-denied environments",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "白尾鹿可能幫助魯道夫拉動聖誕老人的雪橇",
+   "title_zh": "白尾鹿可能協助魯道夫拉動聖誕老人的雪橇",
    "title_orig": "White-tailed deer could help Rudolph pull Santa’s sleigh",
    "source": "Science News",
    "source_id": "science-news",
@@ -82,66 +172,6 @@
    "lang_label": "英文",
    "url": "https://www.sciencenews.org/article/white-tailed-deer-rudolph-santa-uv",
    "date": "2026-12-19"
-  },
-  {
-   "title_zh": "我們現在真的需要卡爾·薩根",
-   "title_orig": "We could really use Carl Sagan today",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/astronomer-carl-sagan-champion-science",
-   "date": "2026-12-19"
-  },
-  {
-   "title_zh": "證據不斷累積：韋伯詳細揭示首批形成的恆星",
-   "title_orig": "Evidence stacks up: Webb details some of first stars to form",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "為何湯加押注海底火山發電",
-   "title_orig": "Why Tonga Is Betting on Underwater Volcano Power",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/tonga-offshore-geothermal",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "麻省理工學院神經科學家開發的基因療法對罕見的神經發育障礙展現潛力",
-   "title_orig": "Gene therapy developed by MIT neuroscientists shows promise for rare neurodevelopment disorder",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/gene-therapy-shows-promise-rare-neurodevelopment-disorder-1217",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "為使AI模型適應小型設備，請保持其訓練註記簡潔",
-   "title_orig": "To adapt an AI model to a small device, keep its training notes concise",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "能量飲料可能升高兒童血壓。銷售禁令會帶來什麼改變？",
-   "title_orig": "Energy drinks may raise kids’ blood pressure. What would a sales ban change?",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/energy-drinks-kids-sales-ban-caffeine",
-   "date": "2026-12-18"
   },
   {
    "title_zh": "年末年初休業通知",
@@ -164,17 +194,7 @@
    "date": "2026-12-18"
   },
   {
-   "title_zh": "第353次歐洲太空總署理事會會議之主要成果",
-   "title_orig": "Key outcomes of the 353rd ESA Council meeting",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/key-outcomes-of-the-353rd-esa-council-meeting",
-   "date": "2026-12-17"
-  },
-  {
-   "title_zh": "火星衛星探測器（MMX）搭載的超級高清攝影機拍攝影像公開",
+   "title_zh": "火星衛星探測器（MMX）搭載超高畫質攝影機拍攝影像公開",
    "title_orig": "火星衛星探査機（MMX）搭載スーパーハイビジョンカメラによる撮影画像の公開",
    "source": "JAXA 日本宇宙航空研究開發機構",
    "source_id": "jaxa",
@@ -204,16 +224,6 @@
    "date": "2026-12-15"
   },
   {
-   "title_zh": "科學筆記第21期：對宇宙的新視野",
-   "title_orig": "Carnets de science #21 : Nouveaux regards sur l’Univers",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/articles/carnets-de-science-21-nouveaux-regards-sur-lunivers",
-   "date": "2026-12-15"
-  },
-  {
    "title_zh": "水星磁場探測器「隼鳥號」分離結果",
    "title_orig": "水星磁気圏探査機「みお」の分離結果",
    "source": "JAXA 日本宇宙航空研究開發機構",
@@ -232,16 +242,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
    "date": "2026-12-11"
-  },
-  {
-   "title_zh": null,
-   "title_orig": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
-   "source": "JAXA 日本宇宙航空研究開發機構",
-   "source_id": "jaxa",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.jaxa.jp/press/2026/12/20261203-1_j.html",
-   "date": "2026-12-03"
   },
   {
    "title_zh": "可靠監控橋樑",
@@ -275,11 +275,6 @@
   }
  ],
  "dropped": [
-  {
-   "source": "jaxa",
-   "title": "JAXAと株式会社デジオン、「SAR衛星データ×生成AIによる認知支援サービス事業」に関する共創活動を開始",
-   "reason": "出現原文沒有的外文字詞「Dejion」"
-  },
   {
    "source": "fraunhofer",
    "title": "KI-Modelle zur Krisenbewältigung",
