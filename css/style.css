@@ -262,7 +262,7 @@ body.hub {
 }
 .chapter-card .cc-tag {
   font-size: 11.5px; font-weight: 600;
-  background: var(--bg-soft); color: var(--text-muted);
+  background: var(--bg-soft); color: #475569;
   padding: 4px 10px; border-radius: 999px;
 }
 .chapter-card .cc-foot {
@@ -289,7 +289,7 @@ body.hub {
 .chapter-card.locked { opacity: .62; }
 .chapter-card.locked:hover { transform: none; box-shadow: none; }
 .cc-soon {
-  font-size: 11px; font-weight: 700; color: var(--text-muted);
+  font-size: 11px; font-weight: 700; color: #475569;
   background: var(--bg-soft); padding: 3px 9px; border-radius: 999px;
 }
 
@@ -370,7 +370,7 @@ body.hub {
 .module-card .mc-features { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .module-card .mc-feat {
   font-size: 11px; font-weight: 600; background: var(--bg-soft);
-  color: var(--text-muted); padding: 3px 9px; border-radius: 6px;
+  color: #475569; padding: 3px 9px; border-radius: 6px;
 }
 
 /* ============================================================
@@ -444,7 +444,7 @@ body.hub {
 /* 開源整合標記 */
 .oss-credit {
   display: flex; align-items: center; gap: 8px;
-  font-size: 12px; color: var(--text-muted);
+  font-size: 12px; color: #475569;
   background: var(--bg-soft); border: 1px solid var(--border);
   border-radius: 9px; padding: 9px 13px; margin: 14px 0;
 }
@@ -706,9 +706,9 @@ footer .footer-note {
 .modal-head h3 { font-size: 16px; font-weight: 800; }
 .modal-close {
   background: var(--bg-soft); border: none; width: 30px; height: 30px;
-  border-radius: 8px; cursor: pointer; font-size: 14px; color: var(--text-muted);
+  border-radius: 8px; cursor: pointer; font-size: 14px; color: #475569;
 }
-.modal-close:hover { background: var(--danger-light); color: var(--danger); }
+.modal-close:hover { background: var(--danger-light); color: #B91C1C; }
 .modal-body { padding: 18px 20px 20px; }
 .modal-code, .tb-url, .tb-codes {
   width: 100%; box-sizing: border-box; resize: vertical;
@@ -789,7 +789,7 @@ footer .footer-note {
 
 .tb-table { width: 100%; border-collapse: collapse; background: var(--bg-card); }
 .tb-table th, .tb-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
-.tb-table th { background: var(--bg-soft); font-size: 12px; color: var(--text-muted); font-weight: 700; }
+.tb-table th { background: var(--bg-soft); font-size: 12px; color: #475569; font-weight: 700; }
 .tb-table tr:last-child td { border-bottom: none; }
 .tb-table tbody tr:hover { background: var(--bg-soft); }
 .tb-pill {
@@ -831,7 +831,7 @@ footer .footer-note {
 .tb-check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; padding: 5px 8px; border-radius: 7px; cursor: pointer; }
 .tb-check:hover { background: var(--bg-soft); }
 .tb-check input { accent-color: var(--brand); width: 15px; height: 15px; }
-.tb-empty { color: var(--text-muted); font-size: 13px; text-align: center; padding: 40px 16px; background: var(--bg-soft); border-radius: 10px; }
+.tb-empty { color: #475569; font-size: 13px; text-align: center; padding: 40px 16px; background: var(--bg-soft); border-radius: 10px; }
 
 .tb-assign-out { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .tb-qr { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; line-height: 0; }
@@ -913,3 +913,6 @@ footer .footer-note {
   .tb-tabs { display: grid; grid-template-columns: 1fr 1fr; }
   .tb-tab { min-width: 0; font-size: 13px; padding: 11px 8px; border-radius: 10px; }
 }
+
+/* 2026-12-23 鍵盤操作焦點框 */
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
