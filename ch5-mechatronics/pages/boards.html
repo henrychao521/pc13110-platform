@@ -95,12 +95,12 @@
     <h2>🔭 控制板立體模型(可旋轉,點名稱切換)</h2>
     <p>旋轉觀察三款常見控制板的外形與腳位排列。模型依各板官方尺寸(Arduino A000066、ESP32-DevKitC V4、micro:bit V2)參數化建模,原始檔開源。</p>
     <div id="bd3d-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
-      <button type="button" class="bd3d-btn" data-src="arduino.glb?v=2">Arduino Uno</button>
-      <button type="button" class="bd3d-btn" data-src="microbit.glb?v=2">micro:bit</button>
-      <button type="button" class="bd3d-btn" data-src="esp32.glb?v=2">ESP32</button>
+      <button type="button" class="bd3d-btn" data-src="arduino.glb?v=4">Arduino Uno</button>
+      <button type="button" class="bd3d-btn" data-src="microbit.glb?v=4">micro:bit</button>
+      <button type="button" class="bd3d-btn" data-src="esp32.glb?v=4">ESP32</button>
     </div>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer id="bd3d-viewer" src="../../assets/models/arduino.glb?v=2" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer id="bd3d-viewer" src="../../assets/models/arduino.glb?v=4" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
     </div>
     <p style="font-size:13px;color:#64748b;margin-top:6px">💡 建模原始碼見 livingtech-tools repo 的 <code>models/tool-glb/</code>(microcontroller.py、esp32.py、microbit.py);可列印的簡化 OpenSCAD 版在 <code>models/microcontroller/</code>。</p>
     <script>
@@ -267,5 +267,6 @@
 <script src="../../js/interactions.js?v=r4"></script>
 <script src="../js/boards.js?v=r1"></script>
 <script src="../../js/lesson-videos.js?v=1" data-page="ch5-mechatronics/pages/boards.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=3"></script>
 </body>
 </html>
