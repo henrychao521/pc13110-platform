@@ -40,7 +40,9 @@ async function models(box) {
   box.appendChild(host); box.style.minHeight = '';
   try { await show(0); } catch (e) { console.error('ltb-3d', e); host.textContent = '3D 模型載入失敗，重新整理頁面再試一次。'; }
 }
-const run = e => e.tagName === 'MODEL-VIEWER' ? upgrade(e) : models(e);
+/** 自我測試用：不等捲到畫面就載入（App 會把段落收合，收起來的不會自動載入） */
+window.ltb3dLoad = e => { if (io) io.unobserve(e); if (e.dataset.ltb3dRun) return; run(e); };
+const run = e => { if (e.dataset.ltb3dRun) return; e.dataset.ltb3dRun = '1'; return e.tagName === 'MODEL-VIEWER' ? upgrade(e) : models(e); };
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { rootMargin: '500px' }) : null;
 function scan() { document.querySelectorAll('model-viewer:not([data-ltb3d]):not([data-ltb3d-wait]), [data-ltb3d-model]:not([data-ltb3d-wait])').forEach(m => { m.dataset.ltb3dWait = '1'; if (m.dataset.ltb3dModel) m.style.minHeight = HEIGHT + 'px'; io ? io.observe(m) : run(m); }); }
 scan(); new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
