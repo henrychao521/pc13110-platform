@@ -126,8 +126,11 @@ function renderQuizQ(i, box) {
   function nodeMark(name) {
     const [x, y] = NODE_POS[name];
     const hl = (name === pR || name === pB);
+    const [lx, ly, anchor] = name === 'D' ? [x, y + 23, 'middle']
+      : name === 'B' ? [x + 14, y + 4, 'start']
+      : [x - 12, y + 4, 'end'];
     return `<circle cx="${x}" cy="${y}" r="${hl?7:5}" fill="${hl?'#FCD34D':'#fff'}" stroke="#1F2937" stroke-width="2"/>
-      <text x="${x-12}" y="${y+4}" text-anchor="end" font-size="13" font-weight="800" fill="#1F2937">${name}</text>`;
+      <text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="13" font-weight="800" fill="#1F2937">${name}</text>`;
   }
   function probeMark(node, color, dx, dy) {
     const [x, y] = NODE_POS[node];
@@ -146,7 +149,7 @@ function renderQuizQ(i, box) {
         <line x1="0" y1="5" x2="0" y2="12" stroke="#1F2937" stroke-width="3"/>
         <text x="-18" y="-8" text-anchor="end" font-size="13" font-weight="700" fill="#1F2937">+</text>
         <text x="-18" y="13" text-anchor="end" font-size="13" font-weight="700" fill="#6B7280">−</text>
-        <text x="0" y="38" text-anchor="middle" font-size="11" fill="#6B7280">9V</text>
+        <text x="20" y="4" text-anchor="start" font-size="11" fill="#6B7280">9V</text>
       </g>
       ${noBat ? '<text x="58" y="160" font-size="11" fill="#B45309" font-weight="700">電池已拔除</text>' : ''}
       ${open

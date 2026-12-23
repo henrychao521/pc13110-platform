@@ -98,8 +98,6 @@ Interactions.SequencePuzzle({
     ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(padL, yAvg); ctx.lineTo(w - padR, yAvg); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#F59E0B'; ctx.textAlign = 'left';
-    ctx.fillText('平均 ' + (Math.round(3.3 * duty * 1000) / 1000).toFixed(3) + 'V', padL + 4, yAvg - 5);
 
     /* 方波:4 個週期,高電位比例 = duty */
     const periods = 4, pw = (w - padL - padR) / periods;
@@ -114,6 +112,15 @@ Interactions.SequencePuzzle({
     }
     if (duty >= 1) ctx.lineTo(w - padR, yHi);
     ctx.stroke();
+
+    /* 平均電壓標籤(移到方波後繪製並加底框,避免被波形線條壓住) */
+    const avgLabel = '平均 ' + (Math.round(3.3 * duty * 1000) / 1000).toFixed(3) + 'V';
+    const avgW = ctx.measureText(avgLabel).width;
+    const avgX = padL + 6, avgY = yAvg - 5;
+    ctx.fillStyle = '#0F172A';
+    ctx.fillRect(avgX - 3, avgY - 11, avgW + 6, 14);
+    ctx.fillStyle = '#F59E0B'; ctx.textAlign = 'left';
+    ctx.fillText(avgLabel, avgX, avgY);
 
     /* 週期標註(頻率固定 1kHz → 1ms) */
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;

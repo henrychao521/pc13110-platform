@@ -170,6 +170,17 @@ function renderQuizQ(i, box) {
   function redraw() {
     if (dotGroup) { dotGroup.dots.forEach(d => d.el.remove()); dotGroup = null; }
     dotGroup = SC[cur].draw(step);
+    if (step === 0) {
+      const hint = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      hint.setAttribute('x', '190');
+      hint.setAttribute('y', '120');
+      hint.setAttribute('text-anchor', 'middle');
+      hint.setAttribute('dy', '0.35em');
+      hint.setAttribute('font-size', '15');
+      hint.setAttribute('fill', '#6B7280');
+      hint.textContent = '按下一步，開始加入元件';
+      svg.appendChild(hint);
+    }
     readout.style.display = (cur === 'div' && step >= 6) ? 'block' : (cur === 'div' ? 'none' : 'none');
   }
   function setScenario(c) {

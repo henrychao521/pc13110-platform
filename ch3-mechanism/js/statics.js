@@ -38,9 +38,12 @@ function draw() {
   ctx.moveTo(x1, beamY + 7); ctx.lineTo(x1 - 14, beamY + 30); ctx.lineTo(x1 + 14, beamY + 30);
   ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.arc(x1 - 7, beamY + 36, 5, 0, 7); ctx.arc(x1 + 7, beamY + 36, 5, 0, 7); ctx.fill();
-  ctx.fillStyle = '#334155'; ctx.font = '13px "Noto Sans TC"'; ctx.textAlign = 'center';
-  ctx.fillText('A', x0, beamY + 54);
-  ctx.fillText('B', x1, beamY + 54);
+  ctx.fillStyle = '#334155'; ctx.font = '13px "Noto Sans TC"';
+  ctx.textAlign = 'right';
+  ctx.fillText('A', x0 - 22, beamY + 28);
+  ctx.textAlign = 'left';
+  ctx.fillText('B', x1 + 22, beamY + 28);
+  ctx.textAlign = 'center';
 
   /* 載重 P(向下箭頭) */
   const arrowLen = 30 + P * 0.35;
@@ -54,7 +57,7 @@ function draw() {
   ctx.fillText('P = ' + P + ' N', loadX, beamY - 16 - arrowLen);
 
   /* 反力箭頭(向上,綠) */
-  function reaction(x, val, label) {
+  function reaction(x, val, sub) {
     /* 箭頭長度隨反力加長,超過 150 N 不再加長,標籤基線(beamY+56+al)才會留在畫布內(h=280 時最低 272.5) */
     const al = 24 + Math.min(val, 150) * 0.35;
     ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 3;
@@ -63,11 +66,29 @@ function draw() {
     ctx.beginPath();
     ctx.moveTo(x, beamY + 38); ctx.lineTo(x - 6, beamY + 48); ctx.lineTo(x + 6, beamY + 48);
     ctx.fill();
-    ctx.font = '700 12px "Noto Sans TC"';
-    ctx.fillText(label + '=' + val.toFixed(1) + ' N', x, beamY + 56 + al);  /* 與下方讀數同為一位小數,Rₐ+Rᵦ 才會等於 P */
+    const mainFont = '700 12px "Noto Sans TC"';
+    const subFont = '700 9px "Noto Sans TC"';
+    const tail = '=' + val.toFixed(1) + ' N';  /* 與下方讀數同為一位小數,R_A+R_B 才會等於 P */
+    const labelY = beamY + 56 + al;
+    ctx.textAlign = 'left';
+    ctx.font = mainFont;
+    const wR = ctx.measureText('R').width;
+    const wTail = ctx.measureText(tail).width;
+    ctx.font = subFont;
+    const wSub = ctx.measureText(sub).width;
+    let tx = x - (wR + wSub + wTail) / 2;
+    ctx.font = mainFont;
+    ctx.fillText('R', tx, labelY);
+    tx += wR;
+    ctx.font = subFont;
+    ctx.fillText(sub, tx, labelY + 3);
+    tx += wSub;
+    ctx.font = mainFont;
+    ctx.fillText(tail, tx, labelY);
+    ctx.textAlign = 'center';
   }
-  reaction(x0, RA, 'Rₐ');
-  reaction(x1, RB, 'Rᵦ');
+  reaction(x0, RA, 'A');
+  reaction(x1, RB, 'B');
 }
 
 function refresh() {
@@ -141,12 +162,12 @@ const QUIZ = [
     ] },
   { question: '在反力計算器中,當你把載重從中央往 A 端移動,會觀察到什麼?',
     options: [
-      { text: 'Rₐ 變大、Rᵦ 變小', correct: true,
-        explain: '正確。載重越靠近 A,A 端分擔越多;由力矩平衡 Rᵦ=P·a/L 可推得。' },
+      { text: 'R_A 變大、R_B 變小', correct: true,
+        explain: '正確。載重越靠近 A,A 端分擔越多;由力矩平衡 R_B=P·a/L 可推得。' },
       { text: '兩端反力都不變', correct: false,
         explain: '載重位置一變，對支點的力矩就變，兩端反力的分配一定跟著改變。' },
-      { text: 'Rₐ 變小、Rᵦ 變大', correct: false,
-        explain: '方向相反了：由 Rᵦ = P·a/L，載重往 A 移動時 a 變小，所以 Rᵦ 變小、Rₐ 變大。' },
+      { text: 'R_A 變小、R_B 變大', correct: false,
+        explain: '方向相反了：由 R_B = P·a/L，載重往 A 移動時 a 變小，所以 R_B 變小、R_A 變大。' },
     ] },
 ];
 // 答錯時看完解說後重出題，全部答對才算完成（原本答錯也計入完成，檢核形同虛設）

@@ -34,6 +34,7 @@ const CSS = `
 .ltb3d-parts button[aria-pressed=true] b{color:#fff}
 .ltb3d-desc{min-height:3.2em;padding:0 12px 8px;color:#4a473f}
 .ltb3d-note{padding:6px 12px 10px;font-size:12px;color:#6d6656;border-top:1px dashed #e0d9c8}
+.ltb3d-host .ltb3d{margin:0;border:0;border-radius:0}
 .ltb3d-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .ltb3d-tabs button{min-height:44px;padding:6px 14px;border:1px solid #b9c4cf;border-radius:8px;background:#fff;color:#2b2a27;font:inherit;font-size:14px;cursor:pointer}
 .ltb3d-tabs button[aria-pressed=true]{background:#2f5d8a;border-color:#2f5d8a;color:#fff}

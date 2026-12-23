@@ -161,7 +161,7 @@ function renderQuizQ(i, box) {
     let pins = '';
     for (const [name, p] of Object.entries(PIN)) {
       pins += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" class="wire-pin"/>`;
-      pins += `<text x="${p[0] - 9}" y="${p[1] + 3}" text-anchor="end" class="wire-label">${name}</text>`;
+      pins += `<text x="${p[0] - 14}" y="${p[1] + 3}" text-anchor="end" class="wire-label">${name}</text>`;
     }
     return `<g id="esp32-board">
       <rect x="50" y="30" width="120" height="300" rx="6" fill="#0C4A6E"/>
@@ -191,7 +191,7 @@ function renderQuizQ(i, box) {
           <line x1="540" y1="65" x2="540" y2="85"/>
           <line x1="585" y1="80" x2="575" y2="98"/>
         </g>
-        <text x="540" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">LDR</text>
+        <text x="588" y="120" text-anchor="start" font-size="10" font-weight="700" fill="#374151">LDR</text>
         <rect x="500" y="170" width="80" height="18" rx="3" fill="#FBBF24" stroke="#92400E" stroke-width="1.5"/>
         <line x1="510" y1="179" x2="570" y2="179" stroke="#9A3412" stroke-width="2"/>
         <line x1="540" y1="170" x2="540" y2="155" stroke="#92400E" stroke-width="1.5"/>
@@ -299,7 +299,7 @@ function renderQuizQ(i, box) {
           <path d="M468 130 q-14 -14 -28 0 q-14 14 -28 0" stroke="#FCD34D" fill="none" stroke-width="1.2"/>
         </g>
         <line id="hcWall" x1="380" y1="100" x2="380" y2="160" stroke="#475569" stroke-width="5" opacity="0.6"/>
-        <text id="hcWallT" x="380" y="225" text-anchor="middle" font-size="10" fill="#475569" font-family="JetBrains Mono">物體 ← 50 cm</text>
+        <text id="hcWallT" x="380" y="88" text-anchor="middle" font-size="10" fill="#475569" font-family="JetBrains Mono">物體 ← 50 cm</text>
       </g>`,
       /* 在 ECHO 腳(5V 訊號)旁標出須經分壓電阻,與下方文字警告一致 */
       overlaySvg: () => `<g>

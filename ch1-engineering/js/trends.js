@@ -42,15 +42,28 @@ function lineChart(canvas, { labels, values, yMax, unit, color = THEME, mileston
     }
 
     /* x 標籤 */
+    const xFontSize = w < 460 ? 10 : 11;
+    ctx.font = `${xFontSize}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     const step = plotW / (labels.length - 1);
+    const lastIdx = labels.length - 1;
+    const minGap = 8;
+    const lastW = ctx.measureText(labels[lastIdx]).width;
+    const lastLeft = (w - 2) - lastW;
+    let prevRight = -Infinity;
     labels.forEach((lb, i) => {
-      if (labels.length > 12 && i % 2 !== 0 && i !== labels.length - 1) return;
+      if (labels.length > 12 && i % 2 !== 0 && i !== lastIdx) return;
+      const lw = ctx.measureText(lb).width;
+      const isLast = i === lastIdx;
+      const lx = isLast ? w - 2 : PAD.l + step * i;
+      const left = isLast ? lastLeft : lx - lw / 2;
+      const right = isLast ? w - 2 : lx + lw / 2;
+      if (!isLast && (left < prevRight + minGap || right > lastLeft - minGap)) return;
       ctx.fillStyle = '#94A3B8';
       // 最右邊的標籤改右對齊，避免超出畫布被截掉
-      ctx.textAlign = (i === labels.length - 1) ? 'right' : 'center';
-      const lx = (i === labels.length - 1) ? w - 2 : PAD.l + step * i;
+      ctx.textAlign = isLast ? 'right' : 'center';
       ctx.fillText(lb, lx, h - PAD.b + 8);
+      prevRight = right;
     });
     ctx.textAlign = 'center';
 
@@ -85,13 +98,21 @@ function lineChart(canvas, { labels, values, yMax, unit, color = THEME, mileston
       ctx.strokeStyle = color; ctx.lineWidth = 2;
       ctx.fill(); ctx.stroke();
       if (milestones[i]) {
+        const ms = typeof milestones[i] === 'object' ? milestones[i] : { text: milestones[i] };
         ctx.fillStyle = '#DC2626';
         ctx.font = '700 10px "Noto Sans TC"';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.textAlign = 'center';
         // 夾在繪圖區內，避免第一/最後一點的標籤壓到 Y 軸數字或被截掉
-        const mw = ctx.measureText(milestones[i]).width;
+        const mw = ctx.measureText(ms.text).width;
         const mx = Math.max(PAD.l + mw / 2 + 2, Math.min(px(i), w - PAD.r - mw / 2 - 2));
-        ctx.fillText(milestones[i], mx, py(values[i]) - 10);
+        if (ms.below) {
+          ctx.textBaseline = 'middle';
+          const my = Math.min(py(values[i]) + 14, PAD.t + plotH - 8);
+          ctx.fillText(ms.text, mx, my);
+        } else {
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(ms.text, mx, py(values[i]) - 10);
+        }
       }
     }
 
@@ -272,7 +293,7 @@ function buildChart(key) {
       labels: ['2023.11', '2024.8', '2024.12', '2025.2', '2025.3', '2025.8', '2025.10'],
       values: [100, 200, 300, 400, 500, 700, 800],
       yMax: 900, unit: '百萬（每週活躍）', color: '#2563EB',
-      milestones: { 0: '每週活躍 1 億', 6: '8 億' },
+      milestones: { 0: { text: '每週活躍 1 億', below: true }, 6: '8 億' },
     });
     charts.ai.animate();
   }

@@ -127,7 +127,8 @@ function draw() {
   ctx.fillRect(lgX, lgY, lgW, lgH);
   ctx.fillStyle = '#64748B';
   ctx.font = '11px "Noto Sans TC"';
-  ctx.fillText('相對應力:低 → 高（最紅 = 細梁、最大載重時的固定端）', lgX, lgY + lgH + 13);
+  ctx.fillText('相對應力:低 → 高', lgX, lgY + lgH + 13);
+  ctx.fillText('（最紅 = 細梁、最大載重時的固定端）', lgX, lgY + lgH + 27);
 
   /* 統計 */
   const stat = document.getElementById('beamStat');

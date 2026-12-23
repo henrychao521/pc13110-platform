@@ -36,13 +36,13 @@ export const meta = {
     { key: 'angle', label: '擺臂角度', min: 0, max: 180, step: 1, value: 90, unit: '°' }
   ],
   parts: [
-    { key: 'housing', label: '外殼', desc: '半透明藍色塑膠上下殼與齒輪箱蓋，保護內部齒輪與電路。' },
-    { key: 'tabs', label: '固定耳', desc: '兩側帶螺絲孔的安裝凸耳，用於將伺服馬達鎖固在機構上。' },
-    { key: 'gears', label: '內部齒輪與馬達', desc: '直流馬達、多級減速齒輪組、電位器與控制電路板。' },
-    { key: 'shaft', label: '輸出軸', desc: '帶細齒紋的白色輸出軸心，將扭力傳遞給擺臂。' },
-    { key: 'horn', label: '擺臂', desc: '可拆卸的白色單臂轉盤，帶多孔位以便連接連桿。' },
-    { key: 'cable', label: '三色排線', desc: '棕（地線）、紅（電源）、橙（訊號）三芯扁平控制線。' },
-    { key: 'connector', label: '杜邦接頭', desc: '標準 2.54 mm 間距的三針黑色母頭，用來連接控制板。' }
+    { key: 'housing', ex: [0, 0, 0], label: '外殼', desc: '半透明藍色塑膠上下殼與齒輪箱蓋，保護內部齒輪與電路。' },
+    { key: 'tabs', ex: [0, 0, 0], label: '固定耳', desc: '兩側帶螺絲孔的安裝凸耳，用於將伺服馬達鎖固在機構上。' },
+    { key: 'gears', ex: [0, 30, 0], label: '內部齒輪與馬達', desc: '直流馬達、多級減速齒輪組、電位器與控制電路板。' },
+    { key: 'shaft', ex: [0, 40, 0], label: '輸出軸', desc: '帶細齒紋的白色輸出軸心，將扭力傳遞給擺臂。' },
+    { key: 'horn', ex: [0, 54, 0], label: '擺臂', desc: '可拆卸的白色單臂轉盤，帶多孔位以便連接連桿。' },
+    { key: 'cable', ex: [0, 0, 0], label: '三色排線', desc: '棕（地線）、紅（電源）、橙（訊號）三芯扁平控制線。' },
+    { key: 'connector', ex: [10, 0, 0], label: '杜邦接頭', desc: '標準 2.54 mm 間距的三針黑色母頭，用來連接控制板。' }
   ]
 };
 
