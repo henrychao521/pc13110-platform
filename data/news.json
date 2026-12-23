@@ -1,26 +1,106 @@
 {
- "generated": "2026-12-23T06:30:33+08:00",
+ "generated": "2026-12-24T06:30:33+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "NASA將直播美國太空人進行太空漫步，以修復熱問題並更換泵模組",
-   "title_orig": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+   "title_zh": "NASA的MoonFall月球無人機在JPL成形",
+   "title_orig": "NASA’s MoonFall Lunar Drones Taking Shape at JPL",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "NASA的「好奇號」火星車成為運作時間最長的表面任務",
+   "title_orig": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "物理學家利用光「看見」原子，卻未實際照亮它",
+   "title_orig": "Physicists use light to “see” an atom, without actually illuminating it",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "研究或能解釋成人大腦如何快速學習新資訊",
+   "title_orig": "Study may explain how the adult brain can learn new information quickly",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/study-may-explain-how-adult-brain-can-learn-new-information-quickly-1223",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "我們很喜歡今年認識的這6個物種",
+   "title_orig": "We loved meeting these 6 species this year",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/new-species-discovered-2026-best-2026",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "低地球軌道上的聖誕節",
+   "title_orig": "Christmas in Low Earth Orbit",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
    "date": "2026-12-23"
   },
   {
-   "title_zh": "NASA的黃金時代：從月球到火星的2026年歷史性時刻",
-   "title_orig": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "赫拉號小行星在陽光下清晰可見",
+   "title_orig": "Hera’s asteroids spotlit in sunlight",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
+   "date": "2026-12-23"
+  },
+  {
+   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
+   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+   "date": "2026-12-23"
+  },
+  {
+   "title_zh": "守護地球免受太陽風暴侵襲",
+   "title_orig": "Guarding the Planet from Solar Storms",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/guarding-from-solar-storms",
+   "date": "2026-12-23"
+  },
+  {
+   "title_zh": "微流體技術能否解決數據中心最大的冷卻挑戰？",
+   "title_orig": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
    "date": "2026-12-23"
   },
   {
@@ -34,14 +114,24 @@
    "date": "2026-12-23"
   },
   {
-   "title_zh": "在麥哲倫大雲中神遊",
-   "title_orig": "Space Out in the Large Magellanic Cloud",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
-   "date": "2026-12-22"
+   "title_zh": "以科學為基礎感到驚奇",
+   "title_orig": "S'étonner avec la science",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/setonner-avec-la-science",
+   "date": "2026-12-23"
+  },
+  {
+   "title_zh": "用科學讓你驚嘆的 20 篇文章（4）",
+   "title_orig": "20 articles pour s’étonner avec la science (4)",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-4-1",
+   "date": "2026-12-23"
   },
   {
    "title_zh": "赫拉任務延長將前往未知小行星",
@@ -54,43 +144,13 @@
    "date": "2026-12-22"
   },
   {
-   "title_zh": "阿耳忒彌斯太陽能翼控制器在歐洲進行測試",
-   "title_orig": "Artemis solar wing controller tested in Europe",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
-   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "人工智慧的下一個新事物可能是一個舊觀念",
+   "title_zh": "人工智慧的下一個新事物可能是一個舊概念",
    "title_orig": "AI’s Next New Thing Could Be an Old Idea",
    "source": "IEEE Spectrum",
    "source_id": "ieee-spectrum",
    "lang": "en",
    "lang_label": "英文",
    "url": "https://spectrum.ieee.org/recurrent-neural-network",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "IEEE虛擬職業博覽會促成1.1萬名工程師與工作機會接軌",
-   "title_orig": "IEEE Virtual Career Fair Connected 11,000 Engineers With Jobs",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/career",
    "date": "2026-12-22"
   },
   {
@@ -104,26 +164,6 @@
    "date": "2026-12-22"
   },
   {
-   "title_zh": "麻省理工學院工程師利用人工智慧減少綠氫生產中的磨損",
-   "title_orig": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "研究顯示：提高房東的洪水保險補貼可為政府節省開支",
-   "title_orig": "Study: Raising flood insurance subsidies for homeowners would save the government money",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/raising-flood-insurance-subsidies-homeowners-would-save-government-money-1222",
-   "date": "2026-12-22"
-  },
-  {
    "title_zh": "我們談話變少了，這就是為什麼這很重要",
    "title_orig": "We’re talking less. Here’s why that matters",
    "source": "Science News",
@@ -131,16 +171,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.sciencenews.org/article/talking-less-words-disconnect-podcast",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "遵循這些健康建議每天可能耗時高達22小時，誰有那個時間？",
-   "title_orig": "Following health tips can take up to 22 hours daily. Who has that?",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/follow-health-tips-take-22-hours-daily",
    "date": "2026-12-22"
   },
   {
@@ -152,26 +182,6 @@
    "lang_label": "日文",
    "url": "https://www.jaxa.jp/press/2026/12/20261222-1_j.html",
    "date": "2026-12-22"
-  },
-  {
-   "title_zh": "令人驚嘆的科學文章（4）",
-   "title_orig": "20 articles pour s’étonner avec la science (4)",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-4-1",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "中國記憶體晶片製造商將在全球市場與世界競爭於2027年",
-   "title_orig": "China’s Memory-Chip Makers Will Take on the World in 2027",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/chinese-memory-industry",
-   "date": "2026-12-21"
   },
   {
    "title_zh": "小型月球著陸驗證機（SLIM）科學觀測成果刊載於《Science》及《Science Advances》期刊",
@@ -201,16 +211,6 @@
    "lang": "ja",
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/announcement/2026/20261218-new-year-holidays.html",
-   "date": "2026-12-18"
-  },
-  {
-   "title_zh": "南極洲：冰層下的森林",
-   "title_orig": "Antarctique : des forêts sous la glace",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/videos/antarctique-des-forets-sous-la-glace",
    "date": "2026-12-18"
   },
   {
@@ -264,7 +264,7 @@
    "date": "2026-12-01"
   },
   {
-   "title_zh": "古代配方作為建築轉型的藍圖",
+   "title_zh": "古方配方作為建築轉型的藍圖",
    "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
