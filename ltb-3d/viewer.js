@@ -16,9 +16,9 @@ const CSS = `
 .ltb3d-pins line{stroke:#4a473f;stroke-width:1}
 .ltb3d-pins circle.dot{fill:#4a473f}
 .ltb3d-pins g{pointer-events:auto;cursor:pointer}
-.ltb3d-pins g circle{fill:#fff;stroke:#2b2a27;stroke-width:1.4}
+.ltb3d-pins g circle.pin{fill:#fff;stroke:#2b2a27;stroke-width:1.4}
 .ltb3d-pins g text{font:600 12px/1 system-ui,sans-serif;fill:#2b2a27;text-anchor:middle;dominant-baseline:central}
-.ltb3d-pins g.on circle{fill:#2f5d8a;stroke:#2f5d8a}.ltb3d-pins g.on text{fill:#fff}
+.ltb3d-pins g.on circle.pin{fill:#2f5d8a;stroke:#2f5d8a}.ltb3d-pins g.on text{fill:#fff}
 .ltb3d button{font:inherit;color:inherit;cursor:pointer}
 .ltb3d-reset{position:absolute;right:8px;top:8px;min-height:36px;padding:4px 12px;border:1px solid #c9c1ae;border-radius:8px;background:#fff;font-size:13px}
 .ltb3d-ctl{display:grid;gap:8px;padding:10px 12px;border-top:1px solid #e6e0d2}
@@ -229,7 +229,8 @@ async function stageUp(container, id, meta, h, opts) {
     }
     for (const q of a) { pins.appendChild(sv('line', { x1: q.x, y1: q.y, x2: q.px, y2: q.py })); pins.appendChild(sv('circle', { class: 'dot', cx: q.x, cy: q.y, r: 2 })); }
     for (const q of a) {
-      const g = sv('g', { class: q.k === cur ? 'on' : '' }); g.appendChild(sv('circle', { cx: q.px, cy: q.py, r: R })); const tx = sv('text', { x: q.px, y: q.py }); tx.textContent = single[q.k]; g.appendChild(tx);
+      const g = sv('g', { class: q.k === cur ? 'on' : '', 'data-ltb-hit': '1' });      // data-ltb-hit：App 的放大點擊區程式會略過
+      g.appendChild(sv('circle', { cx: q.px, cy: q.py, r: R + 7, fill: 'transparent' })); g.appendChild(sv('circle', { class: 'pin', cx: q.px, cy: q.py, r: R })); const tx = sv('text', { x: q.px, y: q.py }); tx.textContent = single[q.k]; g.appendChild(tx);
       g.addEventListener('click', () => highlight(cur === q.k ? null : q.k)); pins.appendChild(g);
     }
   }

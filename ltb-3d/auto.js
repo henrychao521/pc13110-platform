@@ -3,7 +3,7 @@
  * glb 沒有零件資料、或裝置不能用 WebGL 時，維持原本的 model-viewer。
  * 程式模型：<div data-ltb3d-model="ball-bearing" data-names="滾珠軸承"></div>；多件用逗號隔開，會出現切換鈕。
  * 選用屬性：data-view="x,y,z"（起始視角）、data-no-parts（這一個不升級）。 */
-import { mount, mountGLB } from './viewer.js';
+import { mount, mountGLB } from './viewer.js?v=7';
 const HEIGHT = 360;
 async function upgrade(mv) {
   if (mv.dataset.ltb3d || mv.hasAttribute('data-no-parts')) return; mv.dataset.ltb3d = '1';
