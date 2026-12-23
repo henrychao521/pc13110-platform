@@ -589,3 +589,6 @@ body.hub .ab-stat {
   color: #1f1d1a !important;
   font-size: 15px !important;
 }
+
+/* 2026-12-23 鍵盤操作焦點框 */
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}

@@ -299,3 +299,6 @@ canvas { image-rendering: pixelated; }
   .cr-main { justify-content: center; }
   .hud-chip { order: 3; width: 100%; text-align: center; }
 }
+
+/* 2026-12-23 鍵盤操作焦點框 */
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
