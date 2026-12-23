@@ -1261,6 +1261,15 @@ const PHASES = [
       'ch1 trends.html;ch2 print3d.js(?v=r7);ch3 mechanism.js(?v=r3);ch4 circuit.html',
     ],
   },
+  {
+    tag: '段落 83',
+    date: '2026-12-23',
+    title: '3D 模型可拆解、新增可動機構與設備模型、圖面修正',
+    verbatim: '檢查一下程式中的圖片、模擬圖等內容是否運作正確？可以加上3D thread.js圖的就加上，有辦法提供爆炸圖、拆解圖的也可以修正加入。完成後也同步修正網頁版內容。',
+    context: '全站逐頁以無頭 WebKit 檢查圖片、畫布、3D 與程式錯誤，並裁出每張圖逐一審圖。3D 檢視器改用共用的 ltb-3d：載入後自動取代原本的檢視器，可以拉滑桿把零件拆開，圖號對照零件表。會動的機構用公式獨立驗算（曲柄滑塊位移、齒輪比、凸輪升程與相切）。',
+    decisions: ['Arduino、micro:bit、ESP32、麵包板、3D 印表機模型改成依零件輸出，尺寸不變', '新增雷射切割機、CNC 雕銑機、曲柄滑塊、凸輪、齒輪組、5 mm LED 程式模型', '伺服馬達角度控制旁加 SG90 3D 模型，和滑桿同步'],
+    outputs: ['ltb-3d/（檢視器、模型）、ltb-kit/pages/peripherals-servo.js', '修正標籤重疊、被裁切、對比不足：simulation、tools、trends、esp32、peripherals、boards、statics、circuit、components 共 9 頁']
+  }
 ];
 
 /* ============================================================

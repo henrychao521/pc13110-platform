@@ -383,7 +383,7 @@ export function build(THREE) {
     return group;
   }
 
-  // 2. 凸輪（cam）：由滾子中心軌跡逐點算法線往內偏移滾子半徑，外緣加 0.35 mm 倒角並內縮補償
+  // 2. 凸輪（cam）：由滾子中心軌跡逐點求法線往內偏移滾子半徑，外緣加 0.35 mm 倒角並內縮補償
   function buildCam() {
     const group = new THREE.Group();
     group.name = 'cam';
