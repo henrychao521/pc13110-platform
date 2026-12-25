@@ -1,8 +1,28 @@
 {
- "generated": "2026-12-25T06:30:33+08:00",
+ "generated": "2026-12-26T06:30:31+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
+  {
+   "title_zh": "APOD：2026年12月25日——恒星形成區S106：天界雪天使",
+   "title_orig": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "IEEE紀念電話問世150週年",
+   "title_orig": "IEEE Commemorates 150 Years of the Telephone",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+   "date": "2026-12-25"
+  },
   {
    "title_zh": "胰臟癌研究在2026年取得重大突破",
    "title_orig": "Pancreatic cancer research leapt forward in 2026",
@@ -11,6 +31,16 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.sciencenews.org/article/pancreatic-cancer-research-vaccine-daraxonrasib",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "研究聯結主幹獨斷選擇的2026年國立天文臺注目研究成果",
+   "title_orig": "研究連携主幹が独断で選んだ2026年注目の国立天文台の研究成果",
+   "source": "國立天文台（日本 NAOJ）",
+   "source_id": "naoj",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.nao.ac.jp/news/blog/2026/20261225-releases.html",
    "date": "2026-12-25"
   },
   {
@@ -34,17 +64,7 @@
    "date": "2026-12-24"
   },
   {
-   "title_zh": "好奇號部落格，第5111至5124個火星日：好奇號在火星度過愉快的假期",
-   "title_orig": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
-   "date": "2026-12-24"
-  },
-  {
-   "title_zh": "人形機器人將焦點從腿部轉向其他領域",
+   "title_zh": "人形機器人將焦點從腿部移開",
    "title_orig": "Humanoid Robots Take a Step Back From Legs",
    "source": "IEEE Spectrum",
    "source_id": "ieee-spectrum",
@@ -111,16 +131,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://spectrum.ieee.org/guarding-from-solar-storms",
-   "date": "2026-12-23"
-  },
-  {
-   "title_zh": "微流體技術能否解決數據中心最大的冷卻挑戰？",
-   "title_orig": "Can Microfluidics Solve the Biggest Data Center Cooling Challenges?",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/ai-data-center-microfluidics-cooling",
    "date": "2026-12-23"
   },
   {
@@ -232,16 +242,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/topics/2026/20261215-chile.html",
    "date": "2026-12-15"
-  },
-  {
-   "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
-   "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
-   "source": "國立天文台（日本 NAOJ）",
-   "source_id": "naoj",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
-   "date": "2026-12-11"
   },
   {
    "title_zh": "可靠監控橋樑",
