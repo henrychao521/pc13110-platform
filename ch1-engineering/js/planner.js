@@ -53,6 +53,13 @@ document.addEventListener('focusin', e => {
     const top = r.top + shift, bottom = r.bottom + shift;
     // 上緣留給頂端列、下緣留給 App 的卡片列；已經在中段就不動。直接到位，不用平滑捲動（還在動就再算一次會來回跑）
     if (top < 90 || bottom > vv.height - 110) window.scrollBy({ top: (top + bottom) / 2 - vv.height * .4, behavior: 'instant' });
+    // 靠左右邊的節點：編輯框會被圖框切掉一截，把圖也橫向捲過來
+    const pane = box.closest('.jsmind-inner');
+    if (pane) {
+      const p = pane.getBoundingClientRect(), b = box.getBoundingClientRect();
+      if (b.left < p.left + 8) pane.scrollLeft -= p.left + 8 - b.left;
+      else if (b.right > p.right - 8) pane.scrollLeft += Math.min(b.right - p.right + 8, b.left - p.left - 8);
+    }
   };
   let t = [];
   // 鍵盤第一次叫出來可能要兩三秒，所以從「可見範圍改變」起算；iPhone 自己也會捲一次，之後再確認兩次
@@ -85,6 +92,9 @@ function initMind() {
     view: { engine: 'svg', hmargin: 60, vmargin: 40, line_width: 2, line_color: '#94A3B8' },
   });
   jm.show(data);
+  // 編輯結束時 jsMind 會把焦點放回整張圖，瀏覽器跟著把圖捲到頂端、上面的按鈕被捲走 → 放焦點但不捲頁
+  const panel = document.querySelector('#jsmindBox .jsmind-inner');
+  if (panel) panel.focus = opt => HTMLElement.prototype.focus.call(panel, { ...opt, preventScroll: true });
   jm.add_event_listener((type) => {
     /* type 3 = edit：節點新增/刪除/改名 */
     if (type === 3 || type === jsMind.event_type.edit) {
