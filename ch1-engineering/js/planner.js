@@ -48,22 +48,25 @@ document.addEventListener('focusin', e => {
   const vv = window.visualViewport;
   const center = () => {
     if (!box.isConnected) return;
-    const r = box.getBoundingClientRect(), top = vv.offsetTop, bottom = top + vv.height;
-    // 上緣留給頂端列、下緣留給 App 的卡片列；已經在中段就不動
-    if (r.top < top + 90 || r.bottom > bottom - 110) window.scrollBy(0, (r.top + r.bottom) / 2 - (top + vv.height * .4));
+    // 換成「離可見範圍上緣多遠」。不能直接減 vv.offsetTop：iPhone App 的網頁元件把它和頁面捲動量重複計算，會把看得到的框推走
+    const r = box.getBoundingClientRect(), shift = window.scrollY - vv.pageTop;
+    const top = r.top + shift, bottom = r.bottom + shift;
+    // 上緣留給頂端列、下緣留給 App 的卡片列；已經在中段就不動。直接到位，不用平滑捲動（還在動就再算一次會來回跑）
+    if (top < 90 || bottom > vv.height - 110) window.scrollBy({ top: (top + bottom) / 2 - vv.height * .4, behavior: 'instant' });
   };
-  let t = 0;
-  const later = () => { clearTimeout(t); t = setTimeout(center, 120); };
+  let t = [];
+  // 鍵盤第一次叫出來可能要兩三秒，所以從「可見範圍改變」起算；iPhone 自己也會捲一次，之後再確認兩次
+  const later = () => { t.forEach(clearTimeout); t = [120, 500, 1000].map(ms => setTimeout(center, ms)); };
   vv.addEventListener('resize', later);
   const room = document.body.style.paddingBottom, again = [];
   if (matchMedia('(pointer: coarse)').matches) {
     // 心智圖在頁面最下面，不先墊高就捲不上去；離開編輯框再還原
     document.body.style.paddingBottom = '60vh';
-    // 鍵盤動畫有快有慢，升起途中 iPhone 自己也會捲一次；只看一次會時好時壞，所以多看幾次（已經看得到就不動）
-    for (const ms of [350, 700, 1100, 1600]) again.push(setTimeout(center, ms));
+    // 鍵盤本來就開著時不會有「可見範圍改變」，所以也從進入編輯起算看幾次
+    for (const ms of [350, 700, 1100]) again.push(setTimeout(center, ms));
   }
   box.addEventListener('blur', () => {
-    clearTimeout(t); again.forEach(clearTimeout); vv.removeEventListener('resize', later);
+    t.forEach(clearTimeout); again.forEach(clearTimeout); vv.removeEventListener('resize', later);
     document.body.style.paddingBottom = room;
   }, { once: true });
 });
