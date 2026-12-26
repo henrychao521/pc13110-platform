@@ -102,8 +102,8 @@ function chapterDoneToast(ch) {
   const ids = CHAPTER_MAP[ch] || [];
   const left = ids.filter(id => !Progress.isDone(id)).length;
   const n = ch.replace('ch', '');
-  if (left === 0) showToast(`🎉 恭喜!你已完成第 ${n} 章所有模組`, 'success');
-  else showToast(`✓ 本模組完成!第 ${n} 章還有 ${left} 個模組沒完成,回章節首頁看看`, 'success');
+  if (left === 0) showToast(`🎉 恭喜！你已完成第 ${n} 章所有模組`, 'success');
+  else showToast(`✓ 本模組完成！第 ${n} 章還有 ${left} 個模組沒完成，回章節首頁看看`, 'success');
 }
 
 /* ---- 完成模組的共用慶祝流程 ---- */
@@ -132,7 +132,7 @@ const MODULES = [
   { id:'ch1-thinking',   ch:'ch1', tag:'1-2',     icon:'💡', title:'創意思考工具箱',       link:'ch1-engineering/pages/thinking.html',    hours:2, obj:'運用六頂思考帽、SCAMPER、曼陀羅法產生並收斂設計構想' },
   { id:'ch1-planner',    ch:'ch1', tag:'1-3',     icon:'🗂️', title:'專題規劃器',           link:'ch1-engineering/pages/planner.html',     hours:1, obj:'用心智圖梳理專題架構、用甘特圖排定時程' },
   { id:'ch1-career',     ch:'ch1', tag:'1-3/1-4', icon:'🏆', title:'競賽與職涯倫理',       link:'ch1-engineering/pages/career.html',      hours:1, obj:'認識科技競賽管道，並思辨工程倫理情境' },
-  { id:'ch2-cad',        ch:'ch2', tag:'2-1',     icon:'🖥️', title:'為什麼需要 CAD?',      link:'ch2-fabrication/pages/cad-intro.html',   hours:1, obj:'比較手繪與 CAD，理解參數化設計的優勢' },
+  { id:'ch2-cad',        ch:'ch2', tag:'2-1',     icon:'🖥️', title:'為什麼需要 CAD？',     link:'ch2-fabrication/pages/cad-intro.html',   hours:1, obj:'比較手繪與 CAD，理解參數化設計的優勢' },
   { id:'ch2-prototype',  ch:'ch2', tag:'2-2',     icon:'🧱', title:'實體建模與原型製作',   link:'ch2-fabrication/pages/prototype.html',   hours:1, obj:'認識原型材料與快速原型在設計流程中的角色' },
   { id:'ch2-modeling',   ch:'ch2', tag:'2-3',     icon:'📐', title:'程式化 CAD 建模器',    link:'ch2-fabrication/pages/modeling.html',    hours:1, obj:'以程式參數驅動三維模型的建立' },
   { id:'ch2-ortho',      ch:'ch2', tag:'2-3',     icon:'📊', title:'三視圖與立體模型',     link:'ch2-fabrication/pages/orthographic.html',hours:1, obj:'在立體模型與前／上／側三視圖間相互轉換判讀' },
@@ -219,5 +219,5 @@ function parseProgressCode(code) {
     const m = MODULES[+i];
     if (m) scores[m.id] = sc;
   });
-  return { name: payload.n || '(未命名)', done: doneIds, scores };
+  return { name: payload.n || '（未命名）', done: doneIds, scores };
 }

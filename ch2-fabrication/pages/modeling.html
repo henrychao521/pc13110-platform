@@ -22,7 +22,7 @@
   #viewport:active { cursor:grabbing; }
   .ex-btns { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
   .model-msg { font-size:12.5px; min-height:20px; margin-top:6px; }
-  @media(max-width:680px){ .modeler{grid-template-columns:1fr;} }
+  @media(max-width:680px){ .modeler{grid-template-columns:minmax(0,1fr);} }
 </style>
 </head>
 <body class="ch2">
@@ -51,28 +51,28 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 2-3・從平面草圖到立體模型</div>
     <h1>程式化 CAD 建模器</h1>
-    <p>3D 模型不一定要用滑鼠慢慢拉。有一種建模方式是「寫程式」——用文字指令精準描述物體,電腦就幫你建出立體模型。</p>
+    <p>3D 模型不一定要用滑鼠慢慢拉。有一種建模方式是「寫程式」——用文字指令精準描述物體，電腦就幫你建出立體模型。</p>
   </div>
 
   <section class="content-section">
     <h2>3D 建模軟體的四種類型</h2>
-    <p>課本將 3D 建模軟體分為四大類,各有擅長的場景:</p>
+    <p>課本將 3D 建模軟體分為四大類，各有擅長的場景：</p>
     <table class="data">
       <thead><tr><th>類型</th><th>特色</th><th>代表軟體</th></tr></thead>
       <tbody>
-        <tr><td><strong>CAD</strong><br>電腦輔助設計</td><td>最基本的 3D 繪圖,擅長精準的機械零件。通常先畫平面草圖,再轉成 3D。</td><td>Onshape、SolidWorks、Creo、Inventor、AutoCAD 3D</td></tr>
-        <tr><td><strong>CAID</strong><br>電腦輔助工業設計</td><td>CAD 的進化,自由度更高,能繪製特殊曲面、用參數做出特殊造型。</td><td>Rhino、Alias</td></tr>
-        <tr><td><strong>Polygon</strong><br>多邊形建模</td><td>把物體切成許多三角形,愈細愈平滑,適合有機物體（人體、動物)。</td><td>Blender、3ds Max、Maya</td></tr>
-        <tr><td><strong>其他</strong></td><td>教學入門用的 Tinkercad;以及用<strong>數學方程式／程式碼</strong>繪製物體的 OpenSCAD。</td><td>Tinkercad、OpenSCAD</td></tr>
+        <tr><td><strong>CAD</strong><br>電腦輔助設計</td><td>最基本的 3D 繪圖，擅長精準的機械零件。通常先畫平面草圖，再轉成 3D。</td><td>Onshape、SolidWorks、Creo、Inventor、AutoCAD 3D</td></tr>
+        <tr><td><strong>CAID</strong><br>電腦輔助工業設計</td><td>CAD 的進化，自由度更高，能繪製特殊曲面、用參數做出特殊造型。</td><td>Rhino、Alias</td></tr>
+        <tr><td><strong>Polygon</strong><br>多邊形建模</td><td>把物體切成許多三角形，愈細愈平滑，適合有機物體（人體、動物）。</td><td>Blender、3ds Max、Maya</td></tr>
+        <tr><td><strong>其他</strong></td><td>教學入門用的 Tinkercad；以及用<strong>數學方程式／程式碼</strong>繪製物體的 OpenSCAD。</td><td>Tinkercad、OpenSCAD</td></tr>
       </tbody>
     </table>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
-      <h4>什麼是「程式化建模」?</h4>
+      <h4>什麼是「程式化建模」？</h4>
       <p>
-        像 <strong>OpenSCAD</strong> 這類軟體,不用滑鼠拖拉,而是<strong>寫程式碼</strong>來描述物體——
-        例如「在原點放一個邊長 40 的方塊」。它的好處是<strong>精準、可重複、容易修改</strong>:
-        想改尺寸,只要改一個數字。下方的建模器就是這種概念的簡化版,動手試試看!
+        像 <strong>OpenSCAD</strong> 這類軟體，不用滑鼠拖拉，而是<strong>寫程式碼</strong>來描述物體——
+        例如「在原點放一個邊長 40 的方塊」。它的好處是<strong>精準、可重複、容易修改</strong>：
+        想改尺寸，只要改一個數字。下方的建模器就是這種概念的簡化版，動手試試看！
       </p>
     </div>
   </section>
@@ -82,16 +82,16 @@
     <span class="ab-label">🧠 動動腦 動動手</span>
     <h3 style="margin-bottom:4px">程式化建模器</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:6px">
-      每一行寫一個零件:先寫零件類型,再用「<code>參數=值</code>」設定。改完按「執行建模」,
-      在 3D 畫面上拖曳可旋轉檢視。<strong>挑戰:做出一個含 3 個以上零件的作品</strong>。
+      每一行寫一個零件：先寫零件類型，再用「<code>參數=值</code>」設定。改完按「執行建模」，
+      在 3D 畫面上拖曳可旋轉檢視。<strong>挑戰：做出一個含 3 個以上零件的作品</strong>。
     </p>
-    <div class="panel-soft" style="font-size:12px;margin-bottom:10px">
-      <strong>可用零件:</strong>
+    <div class="panel-soft" style="font-size:12px;margin-bottom:10px;overflow-wrap:anywhere">
+      <strong>可用零件：</strong>
       <code>box w= d= h=</code>（方塊）、
       <code>cylinder r= h=</code>（圓柱）、
       <code>sphere r=</code>（球）、
       <code>cone r= h=</code>（圓錐）<br>
-      <strong>共用參數:</strong><code>x= y=</code>（中心位置）、<code>z=</code>（底部離地高度）、<code>color=</code>（顏色:red/blue/green/orange/silver/gray/yellow/purple)
+      <strong>共用參數：</strong><code>x= y=</code>（中心位置）、<code>z=</code>（底部離地高度）、<code>color=</code>（顏色：red/blue/green/orange/silver/gray/yellow/purple）
     </div>
     <div class="ex-btns" id="exBtns"></div>
     <div class="modeler">
@@ -102,45 +102,45 @@
       </div>
       <div>
         <canvas id="viewport"></canvas>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">🖱️ 在畫面上拖曳可旋轉視角・滾輪縮放</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">🖱️ 拖曳旋轉・按住 Ctrl（Mac 為 Command）滾輪或雙指縮放</div>
       </div>
     </div>
   </div>
 
   <section class="content-section">
     <h2>Onshape 的工作流程</h2>
-    <p>課本實作採用的雲端 CAD 軟體 Onshape,把設計流程整合成四個核心環節:</p>
+    <p>課本實作採用的雲端 CAD 軟體 Onshape，把設計流程整合成四個核心環節：</p>
     <div class="timeline">
       <div class="tl-item"><div class="tl-year">① 草圖繪製</div>
-        <div class="tl-text">Sketching — 在平面上畫出零件的輪廓線條,並標註尺寸。</div></div>
+        <div class="tl-text">Sketching — 在平面上畫出零件的輪廓線條，並標註尺寸。</div></div>
       <div class="tl-item"><div class="tl-year">② 零件設計</div>
-        <div class="tl-text">Part Studio — 把平面草圖「擠出」「迴轉」(Onshape 介面稱「旋轉 Revolve」)成立體零件。</div></div>
+        <div class="tl-text">Part Studio — 把平面草圖「擠出」「迴轉」（Onshape 介面稱「旋轉 Revolve」）成立體零件。</div></div>
       <div class="tl-item"><div class="tl-year">③ 組立件</div>
-        <div class="tl-text">Assembly(Onshape 介面顯示為「組合件」)— 把多個零件組裝起來,設定它們之間的「結合」(Mate)關係。</div></div>
+        <div class="tl-text">Assembly（Onshape 介面顯示為「組合件」）— 把多個零件組裝起來，設定它們之間的「結合」（Mate）關係。</div></div>
       <div class="tl-item"><div class="tl-year">④ 工程圖</div>
-        <div class="tl-text">Drawing — 產生標註尺寸的 2D 工程圖,供製造與溝通使用。</div></div>
+        <div class="tl-text">Drawing — 產生標註尺寸的 2D 工程圖，供製造與溝通使用。</div></div>
     </div>
     <div class="oss-credit">
       <span class="oss-icon">🧩</span>
       <span>本建模器的 3D 顯示由開源 3D 函式庫
-        <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>（MIT 授權)驅動。</span>
+        <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a>（MIT 授權）驅動。</span>
     </div>
 
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
       <h4>連 AI 都把 CAD 當成「一串指令」</h4>
       <p>
-        2025 年有一項 AI 研究 <strong>GenCAD</strong>:給它一張物體的圖,它會自動生成那個物體的
-        3D 模型。特別的是——它產出的<strong>不是</strong>一堆三角形網格,而是一連串
-        <strong>「草圖 → 擠出」的建模指令</strong>,和你在上面建模器、在 Onshape 裡做的事情一模一樣。
+        2025 年有一項 AI 研究 <strong>GenCAD</strong>：給它一張物體的圖，它會自動生成那個物體的
+        3D 模型。特別的是——它產出的<strong>不是</strong>一堆三角形網格，而是一連串
+        <strong>「草圖 → 擠出」的建模指令</strong>，和你在上面建模器、在 Onshape 裡做的事情一模一樣。
       </p>
       <p>
-        研究團隊解釋為什麼這樣做:用「指令序列」表示 CAD,才能<strong>保留真實 CAD 的精準與可修改性</strong>
-        ——生成出來的模型還能再改尺寸、再編輯。這正好印證了本節的重點:把 3D 模型理解成
-        <strong>一段可讀、可改的「建模程式」</strong>,是 CAD 的核心思維,連最前沿的 AI 也採用同一套邏輯。
+        研究團隊解釋為什麼這樣做：用「指令序列」表示 CAD，才能<strong>保留真實 CAD 的精準與可修改性</strong>
+        ——生成出來的模型還能再改尺寸、再編輯。這正好印證了本節的重點：把 3D 模型理解成
+        <strong>一段可讀、可改的「建模程式」</strong>，是 CAD 的核心思維，連最前沿的 AI 也採用同一套邏輯。
       </p>
       <p style="font-size:12px;color:var(--text-muted);margin-top:6px">
-        資料來源:Alam &amp; Ahmed,<em>GenCAD</em>,TMLR 2025（arXiv:2409.16294）。
+        資料來源：Alam &amp; Ahmed，<em>GenCAD</em>，TMLR 2025（arXiv:2409.16294）。
       </p>
     </div>
   </section>
@@ -151,7 +151,7 @@
       <span class="rc-icon">📜</span>
       <span><span class="rc-title">OpenSCAD</span>
       <span class="rc-src">openscad.org</span>
-      <span class="rc-desc">免費開源的程式化 CAD 軟體,用程式碼描述 3D 模型。</span></span>
+      <span class="rc-desc">免費開源的程式化 CAD 軟體，用程式碼描述 3D 模型。</span></span>
     </a>
     <a class="resource-card" href="https://learn.onshape.com" target="_blank" rel="noopener">
       <span class="rc-icon">🎓</span>
@@ -175,7 +175,7 @@
       <span class="rc-icon">🤖</span>
       <span><span class="rc-title">GenCAD</span>
       <span class="rc-src">gencad.github.io</span>
-      <span class="rc-desc">AI 研究專案:從一張圖生成可編輯的 CAD 建模指令序列。</span></span>
+      <span class="rc-desc">AI 研究專案：從一張圖生成可編輯的 CAD 建模指令序列。</span></span>
     </a>
   </div>
 
@@ -187,7 +187,7 @@
 
 <script src="../../js/main.js"></script>
 <script src="../../js/audio.js"></script>
-<script type="module" src="../js/modeling.js?v=r5"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch2-fabrication/pages/modeling.html"></script>
+<script type="module" src="../js/modeling.js?v=r6"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch2-fabrication/pages/modeling.html"></script>
 </body>
 </html>

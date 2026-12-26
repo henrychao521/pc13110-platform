@@ -208,7 +208,7 @@ function drawStatic(s) {
   }
   ctx.fillStyle = 'rgba(255,255,255,.5)';
   ctx.font = '12px "Noto Sans TC"';
-  ctx.fillText('切片預覽（按「開始列印」逐層堆疊)', ox, oy - 6);
+  ctx.fillText('切片預覽（按「開始列印」逐層堆疊）', ox, oy - 6);
 }
 
 /* ---- 逐層列印動畫 ---- */
@@ -256,23 +256,23 @@ function finishPrint(failed, s) {
   if (failed) {
     if (typeof SoundFX !== 'undefined') SoundFX.error();
     res.innerHTML = `<div style="background:var(--danger-light);color:#a72d2d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--danger)">
-      ✗ <strong>列印失敗</strong>:模型有<strong>懸空</strong>部位,卻沒有開啟支撐,材料憑空下垂(紅色處)。
+      ✗ <strong>列印失敗</strong>：模型有<strong>懸空</strong>部位，卻沒有開啟支撐，材料憑空下垂（紅色處）。
       請開啟「支撐結構」再印一次。</div>`;
   } else {
     if (typeof SoundFX !== 'undefined') SoundFX.win();
     let extra = '';
     if (PARAMS.support && s.overhangN === 0) {
-      extra = '<br>💡 提示:這個模型沒有懸空,切片軟體不會產生支撐,所以這次<strong>沒有多花料</strong>;平常可以直接關閉支撐。';
+      extra = '<br>💡 提示：這個模型沒有懸空，切片軟體不會產生支撐，所以這次<strong>沒有多花料</strong>；平常可以直接關閉支撐。';
     }
     if (PARAMS.model === '拱橋' && PARAMS.orient === '翻轉' && !PARAMS.support) {
-      extra += '<br>💡 <strong>DFM 實戰:</strong>你讓拱橋翻轉 90° 側躺,懸空消失,不開支撐也一次印成——比直立開支撐更省料省時。';
+      extra += '<br>💡 <strong>DFM 實戰：</strong>你讓拱橋翻轉 90° 側躺，懸空消失，不開支撐也一次印成——比直立開支撐更省料省時。';
     }
     res.innerHTML = `<div style="background:var(--success-light);color:#15803d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--success)">
-      ✓ <strong>列印成功!</strong>共 ${s.layers} 層,耗時約 ${fmtTime(s.time)}、用料約 ${s.material.toFixed(1)} 公克。${extra}</div>`;
+      ✓ <strong>列印成功！</strong>共 ${s.layers} 層，耗時約 ${fmtTime(s.time)}、用料約 ${s.material.toFixed(1)} 公克。${extra}</div>`;
     if (PARAMS.model === '拱橋' && !Progress.isDone('ch2-print3d')) {
       celebrateModule('ch2-print3d', '3D 列印操作');
       document.getElementById('nextBtn').classList.add('pop-in');
-      res.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰:成功印出拱橋模型!</div>';
+      res.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰：成功印出拱橋模型！</div>';
     }
   }
 }

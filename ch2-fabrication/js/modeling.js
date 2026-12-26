@@ -16,7 +16,7 @@ cylinder r=5 h=40 x=-32 y=-32 color=silver
 cylinder r=5 h=40 x=32 y=-32 color=silver
 cylinder r=5 h=40 x=-32 y=32 color=silver
 cylinder r=5 h=40 x=32 y=32 color=silver`,
-  '⛄ 雪人': `# 雪人 — 三顆球疊起來,頭頂戴一頂圓錐帽
+  '⛄ 雪人': `# 雪人 — 三顆球疊起來，頭頂戴一頂圓錐帽
 sphere r=24 z=0 color=silver
 sphere r=17 z=44 color=silver
 sphere r=11 z=74 color=silver
@@ -118,6 +118,7 @@ window.addEventListener('pointermove', e => {
   updateCam();
 });
 canvas.addEventListener('wheel', e => {
+  if (e.isTrusted && !e.ctrlKey && !e.metaKey) return;   /* 一般滾輪留給捲頁，按住 Ctrl 或 Command 再滾才縮放（程式送出的滾輪＝App 的雙指縮放，照收） */
   e.preventDefault();
   rad = Math.min(500, Math.max(70, rad * (1 + e.deltaY * 0.0012)));
   updateCam();
@@ -180,14 +181,14 @@ function buildModel(fromUser = false) {
     let geo;
     /* 尺寸參數有寫就必須是大於 0 的數字（原本 h=0、r=abc、負數會被 || 靜默換成預設值）；位置必須是數字 */
     const bad = badParam(shape, p);
-    if (bad) { errors.push(`第 ${idx + 1} 行:${bad}`); return; }
+    if (bad) { errors.push(`第 ${idx + 1} 行：${bad}`); return; }
     try {
       if (shape === 'box') geo = new THREE.BoxGeometry(p.w || 20, p.h || 20, p.d || 20);
       else if (shape === 'cylinder') geo = new THREE.CylinderGeometry(p.r || 10, p.r || 10, p.h || 20, 40);
       else if (shape === 'sphere') geo = new THREE.SphereGeometry(p.r || 12, 36, 24);
       else if (shape === 'cone') geo = new THREE.ConeGeometry(p.r || 12, p.h || 24, 40);
-      else { errors.push(`第 ${idx + 1} 行:不認識的零件「${shape}」`); return; }
-    } catch (e) { errors.push(`第 ${idx + 1} 行:參數有誤`); return; }
+      else { errors.push(`第 ${idx + 1} 行：不認識的零件「${shape}」`); return; }
+    } catch (e) { errors.push(`第 ${idx + 1} 行：參數有誤`); return; }
 
     const colHex = COLORS[p.color] || COLORS.blue;
     const mat = new THREE.MeshLambertMaterial({ color: colHex });
@@ -215,9 +216,9 @@ function buildModel(fromUser = false) {
     msg.innerHTML = `<span style="color:var(--danger)">⚠ ${escHtml(errors.join('；'))}</span>`;
     if (typeof SoundFX !== 'undefined') SoundFX.error();
   } else if (count === 0) {
-    msg.innerHTML = `<span style="color:var(--text-muted)">沒有偵測到零件,請至少寫一行。</span>`;
+    msg.innerHTML = `<span style="color:var(--text-muted)">沒有偵測到零件，請至少寫一行。</span>`;
   } else {
-    msg.innerHTML = `<span style="color:var(--success);font-weight:700">✓ 建模成功!共 ${count} 個零件。</span>`;
+    msg.innerHTML = `<span style="color:var(--success);font-weight:700">✓ 建模成功！共 ${count} 個零件。</span>`;
     if (typeof SoundFX !== 'undefined') SoundFX.success();
   }
   if (count >= 3 && !Progress.isDone('ch2-modeling')) {
@@ -228,7 +229,7 @@ function buildModel(fromUser = false) {
     }
     celebrateModule('ch2-modeling', '程式化 CAD 建模器');
     document.getElementById('nextBtn').classList.add('pop-in');
-    msg.innerHTML += ' 🎉 完成挑戰（3 個以上零件）!';
+    msg.innerHTML += ' 🎉 完成挑戰（3 個以上零件）！';
   }
   return count;
 }

@@ -61,6 +61,14 @@ canvas { image-rendering: pixelated; }
 .px-navbtn:hover { background: var(--px-line); }
 .px-navbtn:active { transform: translate(3px,3px); box-shadow: 0 0 0 var(--px-ink); }
 
+/* 音效開關（js/audio.js 加在每一頁最後）：這幾頁沒有載入 style.css，原本是一顆 20×15 px 的預設按鈕 */
+.sound-toggle {
+  position: fixed; right: 14px; bottom: 14px; z-index: 90; width: 44px; height: 44px; padding: 0;
+  font-size: 18px; line-height: 1; cursor: pointer;
+  background: var(--px-panel2); border: 3px solid var(--px-ink); box-shadow: 3px 3px 0 var(--px-ink);
+}
+.sound-toggle:hover { background: var(--px-line); }
+
 /* ============================================================
  * 角色建立
  * ============================================================ */

@@ -48,37 +48,37 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 2-3・虛擬模擬與分析</div>
     <h1>虛擬模擬與分析入門</h1>
-    <p>在花時間與材料把東西做出來之前,能不能先在電腦裡「預演」一次,看看它會不會壞掉?這就是虛擬模擬。</p>
+    <p>在花時間與材料把東西做出來之前，能不能先在電腦裡「預演」一次，看看它會不會壞掉？這就是虛擬模擬。</p>
   </div>
 
   <section class="content-section">
-    <h2>為什麼要先模擬?</h2>
+    <h2>為什麼要先模擬？</h2>
     <p>
-      上一節學到的數位加工,能把設計快速變成實物。但<strong>萬一設計本身有問題呢?</strong>
-      做出來才發現橋會塌、零件會斷,不僅浪費材料與時間,更可能造成危險。
+      上一節學到的數位加工，能把設計快速變成實物。但<strong>萬一設計本身有問題呢？</strong>
+      做出來才發現橋會塌、零件會斷，不僅浪費材料與時間，更可能造成危險。
     </p>
     <p>
-      因此工程師會在製造前,先用電腦軟體進行<strong>虛擬模擬與分析</strong>:把設計的物件放進電腦,
+      因此工程師會在製造前，先用電腦軟體進行<strong>虛擬模擬與分析</strong>：把設計的物件放進電腦，
       用數學公式計算它在真實世界可能發生的狀況——受力會不會變形、結構夠不夠強、
-      空氣流過會不會產生阻力。這能在投入製造前,<strong>預先找出問題</strong>。
+      空氣流過會不會產生阻力。這能在投入製造前，<strong>預先找出問題</strong>。
     </p>
     <div class="verify-box">
-      <span class="vb-label">🔍 觀念釐清:CAD 與 CAE</span>
+      <span class="vb-label">🔍 觀念釐清：CAD 與 CAE</span>
       <ul>
         <li><strong>CAD</strong> 確認設計「長什麼樣子」——幾何外型對不對、零件組起來會不會干涉。</li>
         <li><strong>CAE</strong> 確認設計「撐不撐得住」——受力、變形、散熱、流體等物理表現。</li>
-        <li>一個成熟的設計,不能只看外觀,更要通過 CAE 的「預測分析」。</li>
+        <li>一個成熟的設計，不能只看外觀，更要通過 CAE 的「預測分析」。</li>
       </ul>
     </div>
   </section>
 
   <!-- 互動：懸臂梁受力小實驗 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:懸臂梁受力小實驗</span>
-    <h3 style="margin-bottom:4px">先模擬一次:這根梁撐得住嗎?</h3>
+    <span class="ab-label">🧪 動手操作：懸臂梁受力小實驗</span>
+    <h3 style="margin-bottom:4px">先模擬一次：這根梁撐得住嗎？</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      下方是一根固定在牆上的「懸臂梁」。拖動滑桿施加載重,觀察它如何變形;
-      顏色越紅代表該處<strong>應力越大</strong>（相對值:載重愈大愈紅、梁愈粗愈藍、愈靠近固定端愈紅）。再切換梁的粗細,看看差別。
+      下方是一根固定在牆上的「懸臂梁」。拖動滑桿施加載重，觀察它如何變形；
+      顏色越紅代表該處<strong>應力越大</strong>（相對值：載重愈大愈紅、梁愈粗愈藍、愈靠近固定端愈紅）。再切換梁的粗細，看看差別。
     </p>
     <canvas id="beamCanvas"></canvas>
     <div class="beam-ctrl">
@@ -90,24 +90,24 @@
   </div>
 
   <section class="content-section">
-    <h2>可以模擬什麼?</h2>
+    <h2>可以模擬什麼？</h2>
     <table class="data">
       <thead><tr><th>分析類型</th><th>回答的問題</th><th>常見工具</th></tr></thead>
       <tbody>
-        <tr><td><strong>結構分析</strong></td><td>受力後會變形多少?哪裡最脆弱?會不會斷?</td><td>Bridge Designer、Onshape CAEplex、Fusion</td></tr>
-        <tr><td><strong>流體模擬（CFD）</strong></td><td>空氣／水流過物體,阻力與流場如何?</td><td>Autodesk CFD</td></tr>
-        <tr><td><strong>運動模擬</strong></td><td>機構運轉時會不會卡死?運動軌跡對不對?</td><td>Onshape Assembly、Fusion</td></tr>
+        <tr><td><strong>結構分析</strong></td><td>受力後會變形多少？哪裡最脆弱？會不會斷？</td><td>Bridge Designer、Onshape CAEplex、Fusion</td></tr>
+        <tr><td><strong>流體模擬（CFD）</strong></td><td>空氣／水流過物體，阻力與流場如何？</td><td>Autodesk CFD</td></tr>
+        <tr><td><strong>運動模擬</strong></td><td>機構運轉時會不會卡死？運動軌跡對不對？</td><td>Onshape Assembly、Fusion</td></tr>
         <tr><td><strong>程式化模擬</strong></td><td>自訂的物理或數值問題。</td><td>Python、Matlab</td></tr>
       </tbody>
     </table>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
-      <h4>課本牛刀小試:Onshape 橋梁 CAE 分析</h4>
+      <h4>課本牛刀小試：Onshape 橋梁 CAE 分析</h4>
       <p>
-        課本的實作以 Onshape 搭配 <strong>CAEplex</strong> 外掛,對橋梁桁架進行結構模擬:
-        比較華倫式（Warren）與普拉特式（Pratt）桁架在相同負載下的<strong>應力分布與變形量</strong>,
-        並據此「改進設計」,追求材料最少、強度足夠的<strong>最佳化（Optimization）</strong>。
-        這套「模擬 → 分析 → 改進」的循環,正是第 3 章的核心。
+        課本的實作以 Onshape 搭配 <strong>CAEplex</strong> 外掛，對橋梁桁架進行結構模擬：
+        比較華倫式（Warren）與普拉特式（Pratt）桁架在相同負載下的<strong>應力分布與變形量</strong>，
+        並據此「改進設計」，追求材料最少、強度足夠的<strong>最佳化（Optimization）</strong>。
+        這套「模擬 → 分析 → 改進」的循環，正是第 3 章的核心。
       </p>
     </div>
   </section>
@@ -118,7 +118,7 @@
       本模組只是「虛擬模擬」的入門體驗。真正的深入——自由體圖、桁架受力解算、
       有限元素分析（FEA）的應力雲圖、機構運動模擬——將在
       <strong>第 3 章「機構與結構的深化探究」</strong>完整展開。
-      本章你已學會「怎麼把東西做出來」,第 3 章將學會「怎麼確保它做出來不會壞」。
+      本章你已學會「怎麼把東西做出來」，第 3 章將學會「怎麼確保它做出來不會壞」。
     </p>
   </section>
 
@@ -128,7 +128,7 @@
       <span class="rc-icon">🌊</span>
       <span><span class="rc-title">SimScale</span>
       <span class="rc-src">simscale.com</span>
-      <span class="rc-desc">雲端工程模擬平台,提供結構與流體模擬,有教育方案。</span></span>
+      <span class="rc-desc">雲端工程模擬平台，提供結構與流體模擬，有教育方案。</span></span>
     </a>
     <a class="resource-card" href="https://www.ansys.com/zh-tw" target="_blank" rel="noopener">
       <span class="rc-icon">📐</span>
@@ -149,8 +149,8 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/simulation.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch2-fabrication/pages/simulation.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/simulation.js?v=r2"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch2-fabrication/pages/simulation.html"></script>
 </body>
 </html>

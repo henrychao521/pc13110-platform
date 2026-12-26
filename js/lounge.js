@@ -92,30 +92,30 @@ overlay.addEventListener('click', e => { if (e.target === overlay) closeGuest();
  * 占卜師
  * ============================================================ */
 const FORTUNES = [
-  { e: '⚡', t: '今天你的靈感會像電流一樣源源不絕,很適合動手做點新東西!' },
-  { e: '🔧', t: '幸運物是「螺絲起子」—— 今天遇到的小難題,你都能輕鬆轉開。' },
-  { e: '🌟', t: '今天踏出的一小步,會變成日後回頭看時的一大步,放心去做。' },
-  { e: '🧩', t: '一直卡住的問題,今天會冒出意想不到的解法,保持好奇心。' },
-  { e: '🤝', t: '今天適合與人合作,一句請教會幫你省下很多時間。' },
-  { e: '🚀', t: '幸運方向是「往前」—— 想嘗試的事,今天就是好日子。' },
-  { e: '💡', t: '把昨天的失誤當資料,今天的你會升級成更強的版本。' },
-  { e: '🛠️', t: '今天做事會特別順手,完成度會超出你自己的預期。' },
-  { e: '📐', t: '幸運數字是 3 —— 量三次再下刀,今天的成果會很精準。' },
-  { e: '🔋', t: '你的能量是滿格的,記得也留一點電給休息與睡眠。' },
-  { e: '🌈', t: '今天會收到一個小小的好消息,留意身邊的訊息。' },
-  { e: '🧠', t: '今天記性特別好,適合學新東西、記新概念。' },
-  { e: '🎯', t: '專注力是你今天的超能力,先做最重要的那件事就對了。' },
-  { e: '😊', t: '你的好心情會感染別人,今天很適合幫助同學。' },
-  { e: '⭐', t: '占卜師看見:你最近的努力,很快會被看見並得到回應。' },
-  { e: '🔮', t: '今天的選擇題,跟著直覺走通常不會錯。' },
-  { e: '🌱', t: '一個小習慣正在你身上發芽,持續下去會長成大本事。' },
+  { e: '⚡', t: '今天你的靈感會像電流一樣源源不絕，很適合動手做點新東西！' },
+  { e: '🔧', t: '幸運物是「螺絲起子」—— 今天遇到的小難題，你都能輕鬆轉開。' },
+  { e: '🌟', t: '今天踏出的一小步，會變成日後回頭看時的一大步，放心去做。' },
+  { e: '🧩', t: '一直卡住的問題，今天會冒出意想不到的解法，保持好奇心。' },
+  { e: '🤝', t: '今天適合與人合作，一句請教會幫你省下很多時間。' },
+  { e: '🚀', t: '幸運方向是「往前」—— 想嘗試的事，今天就是好日子。' },
+  { e: '💡', t: '把昨天的失誤當資料，今天的你會升級成更強的版本。' },
+  { e: '🛠️', t: '今天做事會特別順手，完成度會超出你自己的預期。' },
+  { e: '📐', t: '幸運數字是 3 —— 量三次再下刀，今天的成果會很精準。' },
+  { e: '🔋', t: '你的能量是滿格的，記得也留一點電給休息與睡眠。' },
+  { e: '🌈', t: '今天會收到一個小小的好消息，留意身邊的訊息。' },
+  { e: '🧠', t: '今天記性特別好，適合學新東西、記新概念。' },
+  { e: '🎯', t: '專注力是你今天的超能力，先做最重要的那件事就對了。' },
+  { e: '😊', t: '你的好心情會感染別人，今天很適合幫助同學。' },
+  { e: '⭐', t: '占卜師看見：你最近的努力，很快會被看見並得到回應。' },
+  { e: '🔮', t: '今天的選擇題，跟著直覺走通常不會錯。' },
+  { e: '🌱', t: '一個小習慣正在你身上發芽，持續下去會長成大本事。' },
   { e: '🏆', t: '今天適合挑戰一個你以為做不到的小目標 —— 你會驚訝。' },
 ];
 function openFortune() {
   loBody.innerHTML = `
     <button class="lo-act" id="drawFortune">🔮 抽一張今日占卜</button>
     <div class="lo-result" id="fortuneResult">
-      占卜師微笑著洗牌 —— 點上面的按鈕,為你抽一張今日好運牌。
+      占卜師微笑著洗牌 —— 點上面的按鈕，為你抽一張今日好運牌。
     </div>`;
   document.getElementById('drawFortune').addEventListener('click', () => {
     const f = FORTUNES[(Math.random() * FORTUNES.length) | 0];
@@ -131,14 +131,14 @@ function openFortune() {
  *   每天由本機模型翻成繁體中文);檔案缺失或讀取失敗則用內建科技新知。
  * ============================================================ */
 const NEWS_FALLBACK = [
-  '全球首座 3D 列印混凝土橋已在荷蘭啟用,顯示積層製造正走進土木工程。',
-  '工程師用「生成式設計」讓 AI 提出人類想不到的輕量結構,常見於航太零件。',
-  '半導體製程持續微縮,讓同樣面積的晶片能塞進更多電晶體。',
-  '再生能源發電成本逐年下降,太陽能在許多地區已比化石燃料便宜。',
-  'ESP32 等低價無線微控制器,讓校園專題也能輕鬆做出物聯網裝置。',
-  '雷射切割與 3D 列印普及,讓「快速原型」從工廠走進教室。',
-  '電動車與儲能電池需求大增,帶動鋰電池與回收技術的發展。',
-  'AI 影像辨識被應用在製造業檢測,協助找出人眼難察覺的瑕疵。',
+  '全球首座 3D 列印混凝土橋已在荷蘭啟用，顯示積層製造正走進土木工程。',
+  '工程師用「生成式設計」讓 AI 提出人類想不到的輕量結構，常見於航太零件。',
+  '半導體製程持續微縮，讓同樣面積的晶片能塞進更多電晶體。',
+  '再生能源發電成本逐年下降，太陽能在許多地區已比化石燃料便宜。',
+  'ESP32 等低價無線微控制器，讓校園專題也能輕鬆做出物聯網裝置。',
+  '雷射切割與 3D 列印普及，讓「快速原型」從工廠走進教室。',
+  '電動車與儲能電池需求大增，帶動鋰電池與回收技術的發展。',
+  'AI 影像辨識被應用在製造業檢測，協助找出人眼難察覺的瑕疵。',
 ];
 const NEWS_PER_BATCH = 5;
 let newsPool = null;      // data/news.json 的 items
@@ -187,7 +187,7 @@ function showNewsBatch() {
         <div class="ni-meta">📰 ${esc(i.source || '')}・${tag}${i.date ? '・' + esc(i.date) : ''}</div>
       </div>`;
     }).join('') +
-    '<div class="lo-hint">※ 標題由本機 AI 模型自動翻譯,可能有誤,請以原文為準;點標題會開啟原文網站。</div>';
+    '<div class="lo-hint">※ 標題由本機 AI 模型自動翻譯，可能有誤，請以原文為準；點標題會開啟原文網站。</div>';
   if (btn) btn.disabled = newsPool.length <= NEWS_PER_BATCH;
 }
 function showNewsFallback() {
@@ -196,7 +196,7 @@ function showNewsFallback() {
   if (!area) return;
   newsPool = null;
   const pick = shuffle(NEWS_FALLBACK).slice(0, 4);
-  area.innerHTML = '<div class="ni-head">📚 科技新知快報(目前讀不到最新新聞)</div>' +
+  area.innerHTML = '<div class="ni-head">📚 科技新知快報（目前讀不到最新新聞）</div>' +
     pick.map(t => `<div class="lo-news-item">${t}</div>`).join('');
   if (btn) { btn.disabled = false; btn.onclick = null; }
 }
@@ -216,7 +216,7 @@ function esc(s) {
 const WMO = {
   0: ['☀️', '晴朗'], 1: ['🌤️', '大致晴朗'], 2: ['⛅', '局部多雲'], 3: ['☁️', '陰天'],
   45: ['🌫️', '有霧'], 48: ['🌫️', '凍霧'],
-  51: ['🌦️', '毛毛雨'], 53: ['🌦️', '毛毛雨'], 55: ['🌧️', '毛毛雨(密)'],
+  51: ['🌦️', '毛毛雨'], 53: ['🌦️', '毛毛雨'], 55: ['🌧️', '毛毛雨（密）'],
   61: ['🌧️', '小雨'], 63: ['🌧️', '中雨'], 65: ['🌧️', '大雨'],
   66: ['🌧️', '凍雨'], 67: ['🌧️', '凍雨'],
   71: ['🌨️', '小雪'], 73: ['🌨️', '中雪'], 75: ['❄️', '大雪'], 77: ['🌨️', '雪粒'],
@@ -228,8 +228,8 @@ function openWeather() {
   loBody.innerHTML = `
     <button class="lo-act" id="getWeather">📍 看我這裡的即時天氣</button>
     <div class="lo-result" id="weatherArea">
-      按上面的按鈕,氣象記者會用你的所在位置查詢即時天氣。
-      <div class="lo-hint">※ 瀏覽器會詢問定位權限,允許後才能查到你所在地的天氣。
+      按上面的按鈕，氣象記者會用你的所在位置查詢即時天氣。
+      <div class="lo-hint">※ 瀏覽器會詢問定位權限，允許後才能查到你所在地的天氣。
       位置只用於當下查詢、不會儲存或上傳。</div>
     </div>`;
   document.getElementById('getWeather').addEventListener('click', locateWeather);
@@ -237,20 +237,20 @@ function openWeather() {
 function locateWeather() {
   const area = document.getElementById('weatherArea');
   area.innerHTML = '📡 正在取得你的位置…';
-  if (!navigator.geolocation) { showWeather(25.033, 121.565, '台北(預設)'); return; }
+  if (!navigator.geolocation) { showWeather(25.033, 121.565, '台北（預設）'); return; }
   navigator.geolocation.getCurrentPosition(
     pos => showWeather(pos.coords.latitude, pos.coords.longitude, null),
     () => {
-      area.innerHTML = '🙅 無法取得你的位置(可能未允許定位權限)。<br>先為你報告<b>台北</b>的天氣:' +
-        '<div class="lo-hint">提示:在瀏覽器網址列旁的定位圖示可重新允許權限。</div>';
-      showWeather(25.033, 121.565, '台北(預設)', true);
+      area.innerHTML = '🙅 無法取得你的位置（可能未允許定位權限）。<br>先為你報告<b>台北</b>的天氣：' +
+        '<div class="lo-hint">提示：在瀏覽器網址列旁的定位圖示可重新允許權限。</div>';
+      showWeather(25.033, 121.565, '台北（預設）', true);
     },
     { timeout: 9000 }
   );
 }
 function showWeather(lat, lon, placeName, append) {
   const area = document.getElementById('weatherArea');
-  if (!append) area.innerHTML = '📡 已取得位置,氣象記者正在查詢天氣…';
+  if (!append) area.innerHTML = '📡 已取得位置，氣象記者正在查詢天氣…';
   const wxUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
   const placeP = placeName ? Promise.resolve(placeName) :
@@ -269,11 +269,11 @@ function showWeather(lat, lon, placeName, append) {
         <div class="lo-w-row"><span>體感溫度</span><span>${Math.round(c.apparent_temperature)}°C</span></div>
         <div class="lo-w-row"><span>相對濕度</span><span>${c.relative_humidity_2m}%</span></div>
         <div class="lo-w-row"><span>風速</span><span>${c.wind_speed_10m} km/h</span></div>
-        <div class="lo-hint">資料來源:Open-Meteo・更新於 ${new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })}</div>`;
+        <div class="lo-hint">資料來源：Open-Meteo・更新於 ${new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })}</div>`;
       if (append) area.innerHTML += '<div style="margin-top:10px">' + block + '</div>';
       else area.innerHTML = block;
     })
     .catch(() => {
-      area.innerHTML = '🙇 氣象記者連線失敗,請稍後再試一次。';
+      area.innerHTML = '🙇 氣象記者連線失敗，請稍後再試一次。';
     });
 }

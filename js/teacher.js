@@ -6,33 +6,33 @@
 
 /* ---- 各模組備課重點(教學目標取自 MODULES.obj,建議節數取自 MODULES.hours) ---- */
 const TEACH_NOTES = {
-  'ch1-trends':     { mis:'學生易把「科技新聞標題」當成趨勢本身,忽略背後的數據與時間尺度。', dis:'四大趨勢中,哪一項最可能影響你十年後的工作?為什麼?', as:'能用圖表數據(而非印象)說明一項趨勢的變化方向。' },
-  'ch1-process':    { mis:'誤以為工程設計流程是「一條直線」,忽略「測試→改進」的回饋迴圈。', dis:'若原型測試失敗,應該回到哪一個階段?有沒有標準答案?', as:'能說出九步驟順序,並指出流程的迭代特性。' },
-  'ch1-thinking':   { mis:'把腦力激盪當成「想到什麼說什麼」,忽略 SCAMPER 等工具的系統性。', dis:'六頂思考帽中,你最不習慣戴哪一頂?團隊為何需要每頂帽子?', as:'能針對同一題目,分別用兩種思考法產出不同面向的構想。' },
-  'ch1-planner':    { mis:'把甘特圖當成「把事情列出來」,忽略任務之間的先後相依與要徑。', dis:'專題時程被壓縮時,哪些任務可以平行進行、哪些不行?', as:'能畫出含相依關係的甘特圖,並標出關鍵路徑。' },
-  'ch1-career':     { mis:'認為工程倫理只是「不要違法」,忽略合法但有爭議的灰色地帶。', dis:'情境題中,若你是工程師,會如何在期限壓力與安全之間取捨?', as:'能對倫理情境提出立場並說明理由,而非只給對／錯。' },
-  'ch2-cad':        { mis:'以為 CAD 只是「畫得比較漂亮」,忽略參數化修改與可重用的價值。', dis:'哪些情況下手繪反而比 CAD 更適合?', as:'能舉例說明參數化設計如何縮短修改時間。' },
-  'ch2-prototype':  { mis:'認為原型一定要做得很精緻,忽略「低擬真原型」快速驗證的目的。', dis:'紙板原型和 3D 列印原型,分別適合驗證哪一種問題?', as:'能依驗證目的選擇合適的原型材料與精度。' },
-  'ch2-modeling':   { mis:'把程式化建模當成寫程式作業,忽略它本質是「用參數描述幾何」。', dis:'改一個參數就能改變整個模型,這對量產設計有什麼好處?', as:'能用參數產生指定尺寸的模型。' },
-  'ch2-ortho':      { mis:'看三視圖時只比對輪廓,忽略「高度」資訊只能從前／側視圖得知。', dis:'為什麼「前視圖＋側視圖」無法唯一決定上視圖?', as:'能在立體模型與三視圖之間正確互換。' },
-  'ch2-print3d':    { mis:'以為列印速度越快越好,忽略層高、填充率對強度與品質的取捨。', dis:'懸空結構為什麼需要支撐?如何用擺放方向減少支撐?', as:'能依需求設定層高與填充率並說明理由。' },
-  'ch2-laser':      { mis:'認為雷射功率越大越好,忽略功率／速度需依材料與厚度搭配。', dis:'切割與雕刻所用的雷射參數有何不同?', as:'能為指定材料與厚度選出合理的功率與速度。' },
-  'ch2-cnc':        { mis:'忽略進給速度過快會斷刀、過慢會燒料,兩者需要平衡。', dis:'順銑與逆銑的差別會如何影響加工面品質?', as:'能規劃刀具路徑並判斷斷刀風險。' },
-  'ch2-emerging':   { mis:'以為新設備一定比舊設備好,忽略成本、材料與適用情境。', dis:'金屬列印昂貴,哪些產品才值得用它來製造?', as:'能比較兩種新興設備的適用時機。' },
-  'ch2-sim':        { mis:'把模擬結果當成「絕對正確」,忽略邊界條件與簡化假設的影響。', dis:'懸臂梁模擬中,改變施力位置會如何改變最大應力?', as:'能解讀模擬結果並指出其假設限制。' },
-  'ch3-statics':    { mis:'畫自由體圖時漏掉反力或方向標錯,導致力平衡算錯。', dis:'移動載重位置,兩端反力會怎麼變?反力總和為何不變?', as:'能正確繪製自由體圖並算出支承反力。' },
-  'ch3-truss':      { mis:'分不清桿件受張力或壓力,或誤判桁架是否靜定。', dis:'同樣載重下,三角形桁架為何比四邊形穩定?', as:'能判斷靜定並解出桿件內力的張／壓。' },
-  'ch3-fea':        { mis:'以為應力雲圖「紅色就是會壞」,忽略需與材料許可應力比較。', dis:'L 型支架的內轉角為何容易應力集中?如何改善?', as:'能從雲圖找出應力集中位置並提出改善方向。' },
-  'ch3-mechanism':  { mis:'混淆「機構」與「結構」——機構是為傳遞運動,結構是為承載。', dis:'曲柄滑塊把旋轉變成往復,生活中哪些產品用到它?', as:'能辨識四種機構並說明其運動轉換方式。' },
-  'ch3-ai':         { mis:'以為生成式設計會「自動給最佳解」,忽略需由人設定目標與限制。', dis:'AI 生成的造型很奇特,工程師該如何驗證它真的能用?', as:'能說明生成式設計的輸入(目標、限制)與人的角色。' },
-  'ch4-components': { mis:'背電阻色碼卻不理解色環順序與誤差環的意義。', dis:'電容和電阻在電路中扮演的角色有何不同?', as:'能讀出電阻色碼並辨識常見電子元件。' },
-  'ch4-tools':      { mis:'麵包板接線時搞錯「同排相通」的規則,造成短路或斷路。', dis:'三用電表量電壓和量電流,接法為何不同?', as:'能正確在麵包板佈線並選對量測檔位。' },
-  'ch4-circuit':    { mis:'分壓電路中,誤以為輸出電壓與負載大小無關。', dis:'分壓電阻的比例改變,輸出電壓會如何變化?', as:'能設計分壓電路並用模擬驗證電壓值。' },
-  'ch4-logic':      { mis:'混淆 AND 與 OR 的真值表,或忽略感測器需要的偏壓電路。', dis:'光感應路燈為什麼要用「比較」而不是直接接燈?', as:'能設計指定邏輯並接出可動作的感應電路。' },
-  'ch5-boards':     { mis:'以為控制板「越貴越好」,忽略專案需求(腳位、無線、功耗)的差異。', dis:'要做一台藍牙遙控車,你會選哪一塊控制板?為什麼?', as:'能依專案需求比較並選擇控制板。' },
-  'ch5-peripherals':{ mis:'混淆感測器(輸入)與致動器(輸出),或忽略伺服馬達的訊號需求。', dis:'序列埠監控視窗對於程式除錯有什麼幫助?', as:'能區分輸入／輸出元件並讀懂序列埠輸出。' },
-  'ch5-esp32':      { mis:'以為任何腳位都能隨意使用,忽略部分腳位有特殊用途或開機限制。', dis:'ESP32 內建 Wi-Fi／藍牙,這為專題設計帶來什麼可能?', as:'能對照腳位圖完成接線並燒錄程式。' },
-  'ch5-project':    { mis:'專題只想著「做出酷東西」,忽略「感測—控制—致動」的完整迴路。', dis:'你的專題若少了感測器,整個系統會變成什麼樣?', as:'能規劃一個含感測、控制、致動三要素的完整系統。' },
+  'ch1-trends':     { mis:'學生易把「科技新聞標題」當成趨勢本身，忽略背後的數據與時間尺度。', dis:'四大趨勢中，哪一項最可能影響你十年後的工作？為什麼？', as:'能用圖表數據（而非印象）說明一項趨勢的變化方向。' },
+  'ch1-process':    { mis:'誤以為工程設計流程是「一條直線」，忽略「測試→改進」的回饋迴圈。', dis:'若原型測試失敗，應該回到哪一個階段？有沒有標準答案？', as:'能說出九步驟順序，並指出流程的迭代特性。' },
+  'ch1-thinking':   { mis:'把腦力激盪當成「想到什麼說什麼」，忽略 SCAMPER 等工具的系統性。', dis:'六頂思考帽中，你最不習慣戴哪一頂？團隊為何需要每頂帽子？', as:'能針對同一題目，分別用兩種思考法產出不同面向的構想。' },
+  'ch1-planner':    { mis:'把甘特圖當成「把事情列出來」，忽略任務之間的先後相依與要徑。', dis:'專題時程被壓縮時，哪些任務可以平行進行、哪些不行？', as:'能畫出含相依關係的甘特圖，並標出關鍵路徑。' },
+  'ch1-career':     { mis:'認為工程倫理只是「不要違法」，忽略合法但有爭議的灰色地帶。', dis:'情境題中，若你是工程師，會如何在期限壓力與安全之間取捨？', as:'能對倫理情境提出立場並說明理由，而非只給對／錯。' },
+  'ch2-cad':        { mis:'以為 CAD 只是「畫得比較漂亮」，忽略參數化修改與可重用的價值。', dis:'哪些情況下手繪反而比 CAD 更適合？', as:'能舉例說明參數化設計如何縮短修改時間。' },
+  'ch2-prototype':  { mis:'認為原型一定要做得很精緻，忽略「低擬真原型」快速驗證的目的。', dis:'紙板原型和 3D 列印原型，分別適合驗證哪一種問題？', as:'能依驗證目的選擇合適的原型材料與精度。' },
+  'ch2-modeling':   { mis:'把程式化建模當成寫程式作業，忽略它本質是「用參數描述幾何」。', dis:'改一個參數就能改變整個模型，這對量產設計有什麼好處？', as:'能用參數產生指定尺寸的模型。' },
+  'ch2-ortho':      { mis:'看三視圖時只比對輪廓，忽略「高度」資訊只能從前／側視圖得知。', dis:'為什麼「前視圖＋側視圖」無法唯一決定上視圖？', as:'能在立體模型與三視圖之間正確互換。' },
+  'ch2-print3d':    { mis:'以為列印速度越快越好，忽略層高、填充率對強度與品質的取捨。', dis:'懸空結構為什麼需要支撐？如何用擺放方向減少支撐？', as:'能依需求設定層高與填充率並說明理由。' },
+  'ch2-laser':      { mis:'認為雷射功率越大越好，忽略功率／速度需依材料與厚度搭配。', dis:'切割與雕刻所用的雷射參數有何不同？', as:'能為指定材料與厚度選出合理的功率與速度。' },
+  'ch2-cnc':        { mis:'忽略進給速度過快會斷刀、過慢會燒料，兩者需要平衡。', dis:'順銑與逆銑的差別會如何影響加工面品質？', as:'能規劃刀具路徑並判斷斷刀風險。' },
+  'ch2-emerging':   { mis:'以為新設備一定比舊設備好，忽略成本、材料與適用情境。', dis:'金屬列印昂貴，哪些產品才值得用它來製造？', as:'能比較兩種新興設備的適用時機。' },
+  'ch2-sim':        { mis:'把模擬結果當成「絕對正確」，忽略邊界條件與簡化假設的影響。', dis:'懸臂梁模擬中，改變施力位置會如何改變最大應力？', as:'能解讀模擬結果並指出其假設限制。' },
+  'ch3-statics':    { mis:'畫自由體圖時漏掉反力或方向標錯，導致力平衡算錯。', dis:'移動載重位置，兩端反力會怎麼變？反力總和為何不變？', as:'能正確繪製自由體圖並算出支承反力。' },
+  'ch3-truss':      { mis:'分不清桿件受張力或壓力，或誤判桁架是否靜定。', dis:'同樣載重下，三角形桁架為何比四邊形穩定？', as:'能判斷靜定並解出桿件內力的張／壓。' },
+  'ch3-fea':        { mis:'以為應力雲圖「紅色就是會壞」，忽略需與材料許可應力比較。', dis:'L 型支架的內轉角為何容易應力集中？如何改善？', as:'能從雲圖找出應力集中位置並提出改善方向。' },
+  'ch3-mechanism':  { mis:'混淆「機構」與「結構」——機構是為傳遞運動，結構是為承載。', dis:'曲柄滑塊把旋轉變成往復，生活中哪些產品用到它？', as:'能辨識四種機構並說明其運動轉換方式。' },
+  'ch3-ai':         { mis:'以為生成式設計會「自動給最佳解」，忽略需由人設定目標與限制。', dis:'AI 生成的造型很奇特，工程師該如何驗證它真的能用？', as:'能說明生成式設計的輸入（目標、限制）與人的角色。' },
+  'ch4-components': { mis:'背電阻色碼卻不理解色環順序與誤差環的意義。', dis:'電容和電阻在電路中扮演的角色有何不同？', as:'能讀出電阻色碼並辨識常見電子元件。' },
+  'ch4-tools':      { mis:'麵包板接線時搞錯「同排相通」的規則，造成短路或斷路。', dis:'三用電表量電壓和量電流，接法為何不同？', as:'能正確在麵包板佈線並選對量測檔位。' },
+  'ch4-circuit':    { mis:'分壓電路中，誤以為輸出電壓與負載大小無關。', dis:'分壓電阻的比例改變，輸出電壓會如何變化？', as:'能設計分壓電路並用模擬驗證電壓值。' },
+  'ch4-logic':      { mis:'混淆 AND 與 OR 的真值表，或忽略感測器需要的偏壓電路。', dis:'光感應路燈為什麼要用「比較」而不是直接接燈？', as:'能設計指定邏輯並接出可動作的感應電路。' },
+  'ch5-boards':     { mis:'以為控制板「越貴越好」，忽略專案需求（腳位、無線、功耗）的差異。', dis:'要做一台藍牙遙控車，你會選哪一塊控制板？為什麼？', as:'能依專案需求比較並選擇控制板。' },
+  'ch5-peripherals':{ mis:'混淆感測器（輸入）與致動器（輸出），或忽略伺服馬達的訊號需求。', dis:'序列埠監控視窗對於程式除錯有什麼幫助？', as:'能區分輸入／輸出元件並讀懂序列埠輸出。' },
+  'ch5-esp32':      { mis:'以為任何腳位都能隨意使用，忽略部分腳位有特殊用途或開機限制。', dis:'ESP32 內建 Wi-Fi／藍牙，這為專題設計帶來什麼可能？', as:'能對照腳位圖完成接線並燒錄程式。' },
+  'ch5-project':    { mis:'專題只想著「做出酷東西」，忽略「感測—控制—致動」的完整迴路。', dis:'你的專題若少了感測器，整個系統會變成什麼樣？', as:'能規劃一個含感測、控制、致動三要素的完整系統。' },
 };
 
 const $ = sel => document.querySelector(sel);
@@ -69,8 +69,8 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       <div class="tb-stat"><div class="tb-stat-n">2</div><div class="tb-stat-l">學分・一學期</div></div>
     </div>
     <p class="tb-note">
-      下表為各模組對應的課本節次、學習重點與建議節數,供學期授課進度規劃參考。
-      建議節數為單節 50 分鐘的概估,實際可依班級狀況與設備調整。
+      下表為各模組對應的課本節次、學習重點與建議節數，供學期授課進度規劃參考。
+      建議節數為單節 50 分鐘的概估，實際可依班級狀況與設備調整。
     </p>`;
 
   CH_ORDER.forEach(ch => {
@@ -118,7 +118,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       </div>
       <div class="tb-card">
         <h3>② 產生作業連結與 QR Code</h3>
-        <div id="aResult" class="tb-empty">勾選左側模組後,連結與 QR Code 會顯示在這裡。</div>
+        <div id="aResult" class="tb-empty">勾選左側模組後，連結與 QR Code 會顯示在這裡。</div>
       </div>
     </div>`;
   $('#panel-assign').innerHTML = html;
@@ -154,7 +154,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
     const box = $('#aResult');
     if (!ids.length) {
       box.className = 'tb-empty';
-      box.textContent = '勾選左側模組後,連結與 QR Code 會顯示在這裡。';
+      box.textContent = '勾選左側模組後，連結與 QR Code 會顯示在這裡。';
       return;
     }
     const code = encodeAssign(ids);
@@ -170,7 +170,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       qr.make();
       qrSvg = qr.createSvgTag(4, 8);
     } catch (e) {
-      qrSvg = '<p style="color:var(--danger);font-size:12px">QR 產生失敗(連結過長)</p>';
+      qrSvg = '<p style="color:var(--danger);font-size:12px">QR 產生失敗（連結過長）</p>';
     }
 
     box.className = '';
@@ -194,7 +194,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       <ul class="tb-assign-mods">
         ${ids.map(id => { const m = moduleById(id); return `<li><span class="tb-pill">${m.tag}</span>${m.icon} ${esc(m.title)}</li>`; }).join('')}
       </ul>
-      <p class="tb-tip">學生掃描 QR Code 或開啟連結後,首頁會出現「老師指派的作業」橫幅,點選即可逐一完成。</p>`;
+      <p class="tb-tip">學生掃描 QR Code 或開啟連結後，首頁會出現「老師指派的作業」橫幅，點選即可逐一完成。</p>`;
 
     $('#aCopy').addEventListener('click', () => {
       const ta = box.querySelector('.tb-url');
@@ -246,11 +246,11 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       <div class="qr">${qrSvg}</div>
       <h1>${esc(title || 'PC13110 工程設計學習平台 — 學習作業單')}</h1>
       <div class="sub">普通型高中生活科技 PC13110・趙珩宇 編</div>
-      <div class="meta"><div>繳交期限:<b>${esc(due || '________')}</b></div><div>指派模組:<b>${ids.length} 個</b></div></div>
-      <p style="font-size:13px;color:#334155">請以手機掃描右上 QR Code,或開啟下方連結進入平台,完成下列模組後在最右欄打勾。</p>
+      <div class="meta"><div>繳交期限：<b>${esc(due || '________')}</b></div><div>指派模組：<b>${ids.length} 個</b></div></div>
+      <p style="font-size:13px;color:#334155">請以手機掃描右上 QR Code，或開啟下方連結進入平台，完成下列模組後在最右欄打勾。</p>
       <table><thead><tr><th>#</th><th>課本</th><th>模組名稱</th><th>學習重點</th><th>完成</th></tr></thead><tbody>${rows}</tbody></table>
-      <div class="link">連結:${esc(url)}</div>
-      <div class="name">學生姓名／座號:<span></span>　　完成日期:<span></span></div>
+      <div class="link">連結：${esc(url)}</div>
+      <div class="name">學生姓名／座號：<span></span>　　完成日期：<span></span></div>
       </body></html>`);
     w.document.close();
     /* 動態寫入的視窗不一定觸發 onload,改由這裡在寫完後呼叫列印 */
@@ -267,8 +267,8 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
     <div class="tb-card">
       <h3>① 貼入學生的學習紀錄代碼</h3>
       <p class="tb-note" style="margin:0 0 10px">
-        請學生在平台首頁點「📤 匯出學習紀錄」,把代碼(<code>PC13110~</code> 開頭)交給你。
-        每位學生一行,可一次貼入多位。
+        請學生在平台首頁點「📤 匯出學習紀錄」，把代碼（<code>PC13110~</code> 開頭）交給你。
+        每位學生一行，可一次貼入多位。
       </p>
       <textarea id="pInput" class="tb-codes" rows="6" placeholder="PC13110~eyJ2Ijox...&#10;PC13110~eyJ2Ijox..."></textarea>
       <div class="tb-out-btns">
@@ -282,7 +282,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
   const input = $('#pInput');
 
   $('#pLoadLocal').addEventListener('click', () => {
-    const code = exportProgressCode('(本機示範)');
+    const code = exportProgressCode('（本機示範）');
     input.value = (input.value.trim() ? input.value.trim() + '\n' : '') + code;
     showToast('已加入本機進度', 'success');
   });
@@ -300,7 +300,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
     });
     if (!students.length) {
       $('#pResult').innerHTML = `<div class="tb-card" style="border-color:var(--danger)">
-        <p style="color:var(--danger);margin:0">無法解析任何代碼,請確認是否完整複製(以 <code>PC13110~</code> 開頭)。</p></div>`;
+        <p style="color:var(--danger);margin:0">無法解析任何代碼，請確認是否完整複製（以 <code>PC13110~</code> 開頭）。</p></div>`;
       return;
     }
     if (typeof SoundFX !== 'undefined') SoundFX.success();
@@ -325,7 +325,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
         <div class="tb-stat"><div class="tb-stat-n">${fullCount}</div><div class="tb-stat-l">全部完成人數</div></div>
         <div class="tb-stat"><div class="tb-stat-n">${total}</div><div class="tb-stat-l">模組總數</div></div>
       </div>
-      ${bad ? `<p class="tb-tip" style="color:var(--danger)">⚠ 有 ${bad} 筆代碼無法解析,已略過。</p>` : ''}`;
+      ${bad ? `<p class="tb-tip" style="color:var(--danger)">⚠ 有 ${bad} 筆代碼無法解析，已略過。</p>` : ''}`;
 
     /* 學生表 */
     html += `<div class="tb-card"><h3>② 各學生完成情形</h3>
@@ -358,7 +358,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
 
     /* 模組完成熱度 */
     html += `<div class="tb-card"><h3>③ 各模組完成熱度</h3>
-      <p class="tb-note" style="margin:0 0 12px">顏色越深表示完成人數越多;偏淺的模組可在課堂多加引導。</p>`;
+      <p class="tb-note" style="margin:0 0 12px">顏色越深表示完成人數越多；偏淺的模組可在課堂多加引導。</p>`;
     CH_ORDER.forEach(ch => {
       html += `<div class="tb-heat-row">
         <div class="tb-heat-ch" style="color:${chColor(ch)}">${ch.toUpperCase()}</div>
@@ -385,7 +385,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
  * ============================================================ */
 (function renderNotes() {
   let html = `<p class="tb-note">
-    每個模組的備課重點:教學目標、建議節數、學生常見迷思、課堂討論題與評量觀察點。點章節標題可展開／收合。
+    每個模組的備課重點：教學目標、建議節數、學生常見迷思、課堂討論題與評量觀察點。點章節標題可展開／收合。
   </p>`;
   CH_ORDER.forEach((ch, ci) => {
     const info = CHAPTER_INFO[ch];
@@ -445,25 +445,25 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
         <label>班級代碼<input type="text" id="clRoom" placeholder="例:101" maxlength="12"></label>
         <button class="btn btn-ghost btn-sm" id="clGen" style="align-self:flex-end">🎲 隨機產生</button>
       </div>
-      <div id="clJoin" class="tb-empty">輸入班級代碼後,這裡會出現給學生的連結與 QR Code。</div>
+      <div id="clJoin" class="tb-empty">輸入班級代碼後，這裡會出現給學生的連結與 QR Code。</div>
     </div>
     <div class="tb-card">
       <h3>② 連線監看與控制</h3>
       ${isHttps
         ? `<p class="tb-note" style="color:var(--danger);margin:0">
-            這是線上版(GitHub Pages),無法連到本機伺服器。請改用老師電腦的本機網址開啟此頁
-            (例:<code>http://localhost:8080/teacher.html</code>),並先在終端機啟動
+            這是線上版（GitHub Pages），無法連到本機伺服器。請改用老師電腦的本機網址開啟此頁
+            （例：<code>http://localhost:8080/teacher.html</code>），並先在終端機啟動
             <code>node server/server.js</code>。</p>`
         : `<p class="tb-note" style="margin:0 0 10px">
-            連線需要<b>教師 PIN</b>(啟動伺服器前用 <code>node server/set-teacher-pin.js</code> 設定,
-            或以環境變數 <code>TEACHER_PIN</code> 啟動)。學生端不需要 PIN。</p>
+            連線需要<b>教師 PIN</b>（啟動伺服器前用 <code>node server/set-teacher-pin.js</code> 設定，
+            或以環境變數 <code>TEACHER_PIN</code> 啟動）。學生端不需要 PIN。</p>
           <div class="tb-out-btns" style="margin-bottom:12px">
             <input type="password" id="clPin" placeholder="教師 PIN" autocomplete="current-password" maxlength="64"
               style="width:140px;font-family:var(--font-sans);font-size:13px;padding:8px 11px;border:1.5px solid var(--border);border-radius:9px">
             <button class="btn btn-primary btn-sm" id="clConnect">▶ 連線監看</button>
             <span id="clStatus" class="tb-out-label">尚未連線</span>
           </div>
-          <div id="clRoster" class="tb-empty">連線後,這裡會即時顯示班上學生與所在位置。</div>
+          <div id="clRoster" class="tb-empty">連線後，這裡會即時顯示班上學生與所在位置。</div>
           <div id="clControls" style="display:none;margin-top:12px">
             <div class="tb-out-btns">
               <input type="text" id="clMsg" placeholder="輸入要廣播給全班的訊息" maxlength="80"
@@ -488,7 +488,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
     const box = $('#clJoin');
     if (!code) {
       box.className = 'tb-empty';
-      box.textContent = '輸入班級代碼後,這裡會出現給學生的連結與 QR Code。';
+      box.textContent = '輸入班級代碼後，這裡會出現給學生的連結與 QR Code。';
       return;
     }
     const url = new URL('lobby.html?room=' + code, location.href).href;
@@ -504,7 +504,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
           <div class="tb-out-btns"><button class="btn btn-ghost btn-sm" id="clCopy">📋 複製連結</button></div>
         </div>
       </div>
-      <p class="tb-tip">學生可掃 QR、開連結,或在實驗室入口自行輸入代碼「${esc(code)}」加入。</p>`;
+      <p class="tb-tip">學生可掃 QR、開連結，或在實驗室入口自行輸入代碼「${esc(code)}」加入。</p>`;
     $('#clCopy').addEventListener('click', () => {
       const ta = box.querySelector('.tb-url'); ta.select();
       navigator.clipboard.writeText(url).then(
@@ -569,8 +569,8 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       } else if (m.t === 'auth' && !m.ok) {
         authFail = {
           'bad-pin': '教師 PIN 不正確',
-          'locked': '錯誤次數過多,請 1 分鐘後再試',
-          'not-configured': '伺服器尚未設定教師 PIN(請執行 node server/set-teacher-pin.js)',
+          'locked': '錯誤次數過多，請 1 分鐘後再試',
+          'not-configured': '伺服器尚未設定教師 PIN（請執行 node server/set-teacher-pin.js）',
         }[m.reason] || '教師驗證失敗';
         showToast(authFail, 'warning');
       } else if (m.t === 'roster') renderRoster(m.players || []);
@@ -582,7 +582,7 @@ const CH_ORDER = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
       $('#clControls').style.display = 'none';
       const box = $('#clRoster');
       box.className = 'tb-empty';
-      box.textContent = '連線後,這裡會即時顯示班上學生與所在位置。';
+      box.textContent = '連線後，這裡會即時顯示班上學生與所在位置。';
     });
     ws.addEventListener('error', () => { /* close 會接著觸發 */ });
   });

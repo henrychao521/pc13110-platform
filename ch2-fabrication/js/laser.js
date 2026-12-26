@@ -148,7 +148,7 @@ function drawPreview() {
     s.ctx.stroke();
   });
   s.ctx.fillStyle = 'rgba(255,255,255,.5)'; s.ctx.font = '12px "Noto Sans TC"';
-  s.ctx.fillText(`圖案預覽：${P.design}（${P.mode}模式)`, s.ox, s.oy - 6);
+  s.ctx.fillText(`圖案預覽：${P.design}（${P.mode}模式）`, s.ox, s.oy - 6);
   return s;
 }
 
@@ -162,7 +162,7 @@ function run() {
   if (outcome === 'danger') {
     if (typeof SoundFX !== 'undefined') SoundFX.error();
     resEl.innerHTML = `<div style="background:var(--danger-light);color:#a72d2d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--danger)">
-      ☠️ <strong>危險!立即停止!</strong>PVC 含氯,雷射切割會產生<strong>有毒的氯化氫（HCl）氣體</strong>,
+      ☠️ <strong>危險！立即停止！</strong>PVC 含氯，雷射切割會產生<strong>有毒的氯化氫（HCl）氣體</strong>，
       會傷害人體並腐蝕機器。請更換為安全材料。</div>`;
     return;
   }
@@ -230,21 +230,21 @@ function finish(outcome) {
     if (typeof SoundFX !== 'undefined') SoundFX.win();
     if (P.mode === '切割') didCut = true; else didEngrave = true;
     resEl.innerHTML = `<div style="background:var(--success-light);color:#15803d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--success)">
-      ✓ <strong>${P.mode}完美!</strong>功率與速度搭配得宜,${P.mat}的${P.mode}乾淨俐落。</div>`;
+      ✓ <strong>${P.mode}完美！</strong>功率與速度搭配得宜，${P.mat}的${P.mode}乾淨俐落。</div>`;
     if (didCut && didEngrave && !Progress.isDone('ch2-laser')) {
       celebrateModule('ch2-laser', '雷射切割與割字操作');
       document.getElementById('nextBtn').classList.add('pop-in');
-      resEl.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰:成功完成切割與雕刻!</div>';
+      resEl.innerHTML += '<div style="margin-top:6px;font-weight:700;color:var(--theme-dark)">🎉 完成挑戰：成功完成切割與雕刻！</div>';
     }
   } else if (outcome === 'undercut') {
     if (typeof SoundFX !== 'undefined') SoundFX.error();
     resEl.innerHTML = `<div style="background:#FFFBEB;color:#92400E;padding:10px 12px;border-radius:8px;border-left:3px solid #FBBF24">
-      ⚠ <strong>能量不足:切不斷／刻不出。</strong>對 ${P.mat} 而言,
+      ⚠ <strong>能量不足：切不斷／刻不出。</strong>對 ${P.mat} 而言，
       目前的功率太低、或速度太快。試試<strong>提高功率</strong>或<strong>放慢速度</strong>。</div>`;
   } else {
     if (typeof SoundFX !== 'undefined') SoundFX.error();
     resEl.innerHTML = `<div style="background:#FEF2F2;color:#a72d2d;padding:10px 12px;border-radius:8px;border-left:3px solid var(--danger)">
-      🔥 <strong>能量過高:材料燒焦了。</strong>對 ${P.mat} 而言,功率太高、或速度太慢,
+      🔥 <strong>能量過高：材料燒焦了。</strong>對 ${P.mat} 而言，功率太高、或速度太慢，
       邊緣焦黑。試試<strong>降低功率</strong>或<strong>加快速度</strong>。</div>`;
   }
 }
@@ -273,7 +273,7 @@ drawPreview();
     const comp = t - kv;
     $('kerfNaive').textContent = t.toFixed(2) + ' mm';
     $('kerfActual').textContent = naiveActual.toFixed(2) + ' mm';
-    $('kerfVerdict1').textContent = `鬆動(大了 ${kv.toFixed(2)} mm)`;
+    $('kerfVerdict1').textContent = `鬆動（大了 ${kv.toFixed(2)} mm）`;
     $('kerfVerdict1').style.color = '#DC2626';
     $('kerfComp').textContent = comp.toFixed(2) + ' mm';
     $('kerfCompActual').textContent = t.toFixed(2) + ' mm';

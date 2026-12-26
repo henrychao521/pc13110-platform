@@ -118,8 +118,8 @@
 </main>
 
 <p class="ar-note">
-  本區收錄本平台原創的像素小遊戲,以及第三方開源授權作品(2048、Hextris);
-  開源作品著作權屬原作者,平台合法嵌入並保留各自授權聲明(見各遊戲資料夾的 LICENSE)。
+  本區收錄本平台原創的像素小遊戲，以及第三方開源授權作品（2048、Hextris）；
+  開源作品著作權屬原作者，平台合法嵌入並保留各自授權聲明（見各遊戲資料夾的 LICENSE）。
 </p>
 
 <footer class="px-footer">
@@ -133,28 +133,28 @@
 const GAMES = [
   { id: 'snake', name: '像素貪食蛇', ch: '休閒', icon: '🐍', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/snake/index.html',
-    how: ['用方向鍵 / WASD、滑動,或下方按鈕控制方向。', '吃到方塊就得分、身體變長。',
+    how: ['用方向鍵 / WASD、滑動，或下方按鈕控制方向。', '吃到方塊就得分、身體變長。',
           '撞到牆壁或咬到自己就結束。', '按空白鍵開始 / 重來。'] },
   { id: 'breakout', name: '像素打磚塊', ch: '休閒', icon: '🧱', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/breakout/index.html',
-    how: ['移動滑鼠 / 手指,或 ← → 鍵控制底板。', '把球接住、打掉上方所有磚塊。',
-          '球掉出底部會少一條命,共 3 條。', '點畫面 / 空白鍵發射球。'] },
+    how: ['移動滑鼠 / 手指，或 ← → 鍵控制底板。', '把球接住、打掉上方所有磚塊。',
+          '球掉出底部會少一條命，共 3 條。', '點畫面 / 空白鍵發射球。'] },
   { id: 'shooter', name: '像素太空射擊', ch: '休閒', icon: '🚀', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/shooter/index.html',
-    how: ['← → / A D 鍵,或滑鼠 / 手指拖動太空船。', '太空船會自動發射,擊落外星方塊得分。',
-          '被外星方塊撞到、或讓它衝到底,會少一條命。', '點畫面 / 空白鍵開始。'] },
+    how: ['← → / A D 鍵，或滑鼠 / 手指拖動太空船。', '太空船會自動發射，擊落外星方塊得分。',
+          '被外星方塊撞到、或讓它衝到底，會少一條命。', '點畫面 / 空白鍵開始。'] },
   { id: 'memory', name: '工程記憶配對', ch: '綜合', icon: '🧠', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/memory/index.html',
     how: ['點兩張卡片把它們翻開。', '兩張圖示相同 → 配對成功並固定。',
-          '不同 → 自動蓋回,再試一次。', '配對的是齒輪、燈泡、機器人等貫穿全書的工程圖示。'] },
+          '不同 → 自動蓋回，再試一次。', '配對的是齒輪、燈泡、機器人等貫穿全書的工程圖示。'] },
   { id: 'circuit', name: '接電路', ch: '第 4 章', icon: '🔌', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/circuit/index.html',
-    how: ['點任一格子,讓電線旋轉 90°。', '把 🔋 電池接到 💡 燈泡形成通路。',
-          '接通的電線會亮起來,燈泡點亮即過關。', '呼應第 4 章「日常生活中的電」。'] },
+    how: ['點任一格子，讓電線旋轉 90°。', '把 🔋 電池接到 💡 燈泡形成通路。',
+          '接通的電線會亮起來，燈泡點亮即過關。', '呼應第 4 章「日常生活中的電」。'] },
   { id: 'geoguess', name: '街景定位挑戰', ch: '綜合', icon: '🗺️', lic: '本平台原創', author: 'PC13110 平台',
     url: 'arcade/games/geoguess/index.html',
-    how: ['看照片,在右側台灣地圖上點出你猜的位置。', '按「確認猜測」—— 離正解越近,得分越高。',
-          '三種模式:工程地景(預設,每局隨機 10 題,Mapillary 實景或 Esri 衛星圖)。', '精選名勝(5 題,CC 授權照片)／Mapillary 即時。'] },
+    how: ['看照片，在右側台灣地圖上點出你猜的位置。', '按「確認猜測」—— 離正解越近，得分越高。',
+          '三種模式：工程地景（預設，每局隨機 10 題，Mapillary 實景或 Esri 衛星圖）。', '精選名勝（5 題，CC 授權照片）／Mapillary 即時。'] },
   { id: '2048', name: '2048', ch: '休閒', icon: '🔢', lic: 'MIT 授權', author: 'Gabriele Cirulli',
     url: 'arcade/games/2048/index.html',
     how: ['用方向鍵 / 滑動移動所有方塊。', '兩個相同數字相撞會合併成兩倍。',
@@ -183,7 +183,7 @@ function select(g) {
   document.getElementById('infoName').innerHTML = g.name + chTag(g);
   document.getElementById('infoHow').innerHTML = g.how.map(h => `<li>${h}</li>`).join('');
   document.getElementById('infoLic').innerHTML =
-    `授權:${g.lic}<br>作者:${g.author}`;
+    `授權：${g.lic}<br>作者：${g.author}`;
   document.querySelectorAll('.ar-game').forEach(el => {
     el.classList.toggle('on', el.dataset.id === g.id);
   });

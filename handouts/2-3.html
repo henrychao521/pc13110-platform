@@ -2,6 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2-3 電腦建模工具與虛擬組裝|PC13110 教學講義</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <style>
 :root { --blue:#0E3A66; --blue2:#0B3157; --deep:#081F38; --line:#EAF2FB; --aux:#9FC3E8; --amber:#F0A22E; --dashc:rgba(234,242,251,.5); }
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -10,6 +11,7 @@ body { font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
   background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
   background-size:100px 100px,100px 100px,20px 20px,20px 20px; }
 .mono { font-family:"Courier New",monospace; }
+html { scroll-padding-top:4rem; }   /* 目錄黏在上方，跳到段落時標題不被蓋住 */
 nav { position:sticky; top:0; z-index:50; background:var(--deep); border-bottom:1.5px solid var(--dashc); padding:.55rem 1.2rem; display:flex; gap:1rem; align-items:center; overflow-x:auto; white-space:nowrap; }
 nav b { color:var(--amber); font-size:.95rem; font-family:"Courier New",monospace; letter-spacing:.06em; }
 nav a { color:var(--aux); text-decoration:none; font-size:.85rem; }
@@ -90,7 +92,22 @@ ul.obj li::marker { color:var(--amber); }
 
 /* 2026-12-23 鍵盤操作焦點框 */
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-</style></head><body>
+</style><style>
+/* 手機螢幕：表格在自己的框裡左右滑、資源卡改直排，不把整頁撐寬；只管螢幕，不影響列印 */
+@media screen and (max-width:780px){
+  .rescard{grid-template-columns:minmax(0,1fr)!important}
+  .rescard>*,.stats>*,.twoside>*,.grid2>*,.grid3>*,.g2>*,.g3>*,.g4>*,.mgrid>*{min-width:0}
+  main{overflow-wrap:anywhere}
+  .tscroll,.tw{overflow-x:auto;overflow-wrap:normal}
+  .tscroll :is(td,th),.tw :is(td,th){min-width:5.2em;padding-left:.5rem;padding-right:.5rem}
+  .tscroll td:first-child,.tw td:first-child{white-space:normal}
+  .tscroll :is(td,th):nth-child(n+4):last-child,.tw :is(td,th):nth-child(n+4):last-child{min-width:9em}
+}
+@media screen and (max-width:560px){   /* 四欄以上的表格在手機一定比螢幕寬，先說可以滑 */
+  .tscroll:has(tr>:nth-child(4))::before,.tw:has(tr>:nth-child(4))::before{content:"← 表格可以左右滑 →";display:block;position:sticky;left:0;padding:0 0 6px;font-size:12px;text-align:center;opacity:.75}
+}
+</style>
+</head><body>
 <nav><b>DWG 2-3</b>
 <a href="#goal">目標</a><a href="#matrix">四分類</a><a href="#cad">CAD</a><a href="#caid">CAID/Polygon</a><a href="#others">其他類</a><a href="#analysis">分析工具</a><a href="#fab">2D/3D加工</a><a href="#laser">雷切流程</a><a href="#slicer">切層與G-code</a><a href="#truss">實作①桁架</a><a href="#vonmises">讀圖法</a><a href="#cam">實作②凸輪</a><a href="#mates">Mates</a><a href="#platform">互動平台</a><a href="#disc">討論</a><a href="#exam">考點</a><a href="#res">延伸資源</a></nav>
 
@@ -124,13 +141,13 @@ ul.obj li::marker { color:var(--amber); }
 
 <section id="matrix" data-sheet="SHEET 03"><h2><span class="pill">地圖</span>3D 建模軟體四分類矩陣</h2>
 <div class="src">本節記憶錨點——之後每一段都回扣這張表</div>
-<table>
+<div class="tscroll"><table>
 <tr><th>類別</th><th class="amber">怎麼建模</th><th>代表軟體</th></tr>
 <tr><td><b style="color:var(--amber)">CAD</b><br><span style="color:var(--aux);font-size:.85rem">電腦輔助設計</span></td><td class="hl">先畫平面草圖再轉 3D,最基本的一類</td><td>PRO-E(Creo)、Solidworks、Catia、UG、Inventor、AutoCAD 3D、<b>Onshape</b></td></tr>
 <tr><td><b style="color:var(--amber)">CAID</b><br><span style="color:var(--aux);font-size:.85rem">電腦輔助工業設計</span></td><td class="hl">CAD 的進化,更多自由度:特殊曲面、參數化拓撲圖案</td><td>Rhino、Alias</td></tr>
 <tr><td><b style="color:var(--amber)">Polygon</b><br><span style="color:var(--aux);font-size:.85rem">多邊形建模</span></td><td class="hl">把物體細切成三角形,愈細愈平滑;適合有機物與動畫</td><td>3ds Max、Maya、Blender</td></tr>
 <tr><td><b style="color:var(--amber)">其他</b></td><td class="hl">教學上好上手、以數學方程式寫程式建模</td><td>Tinkercad(積木式)、OpenSCAD(方程式)</td></tr>
-</table>
+</table></div>
 <div class="dim" data-tag="口訣|考點 多選 17">工程 CAD、造型 CAID、動畫 Polygon、入門其他——多選 17 要「類型＋軟體名」全對應。<br>
 <span style="color:var(--aux)">最常見誤答:把 Blender 歸成 CAD。它是 Polygon 類、動畫取向。</span></div></section>
 
@@ -208,11 +225,11 @@ ul.obj li::marker { color:var(--amber); }
 
 <section id="fab" data-sheet="SHEET 08"><h2><span class="pill">超綱</span>數位加工的 2D 與 3D 分類</h2>
 <div class="dim amber" data-tag="超綱提醒">課本把設備一台一台介紹,沒有整理成 2D/3D 兩類——但習題三題都考這個分類。<b style="color:var(--amber)">段考失分熱區,本段補齊。</b></div>
-<table>
+<div class="tscroll"><table>
 <tr><th>類別</th><th class="amber">怎麼加工</th><th>代表設備(課本出現過)</th></tr>
 <tr><td><b style="color:var(--amber)">2D 數位加工</b></td><td class="hl">只在 X-Y 平面移動,處理板材、薄片</td><td>雷射切割機(雷雕機)、電腦割字/割圖機</td></tr>
 <tr><td><b style="color:var(--amber)">3D 數位加工</b></td><td class="hl">層層堆疊(加法)或逐層去除(減法),做出立體</td><td>熔融沉積 FDM 3D 印表機、桌上型 3 軸 CNC 雕銑機</td></tr>
-</table>
+</table></div>
 <div class="src">CNC 雕銑機是「旋轉刀具從固體材料切削出形狀」——減法製造;FDM 3D 列印則是把材料一層一層加上去——加法製造。</div>
 <div class="dim" data-tag="考點|單選 4、5＋多選 12">單選 4:2D＝雷射切割。單選 5:3D＝FDM。多選 12:雷切/3D 列印/CNC 都算數位加工,誘答「傳統手繪」不是。</div></section>
 
@@ -241,7 +258,7 @@ ul.obj li::marker { color:var(--amber); }
 <div class="step" data-tag="STEP 1">3D 建模軟體<br><span class="mono" style="font-weight:400;color:var(--aux);font-size:.75rem">.stl</span></div>
 <div class="step" data-tag="STEP 2"><span style="color:var(--amber)">切層軟體 Slicer(也常稱切片軟體)</span><br><span class="mono" style="font-weight:400;color:var(--aux);font-size:.75rem">層高/填充/支撐</span></div>
 <div class="step" data-tag="STEP 3">G-code<br><span class="mono" style="font-weight:400;color:var(--aux);font-size:.75rem">機器看得懂的指令</span></div>
-<div class="step" data-tag="STEP 4">列印機控制軟體<br><span class="mono" style="font-weight:400;color:var(--aux);font-size:.75rem">執行列印</span></div>
+<div class="step" data-tag="STEP 4">印表機控制軟體<br><span class="mono" style="font-weight:400;color:var(--aux);font-size:.75rem">執行列印</span></div>
 </div>
 <p>切層軟體負責設定層高、填充密度與支撐結構,並把 3D 模型轉成一行行的 G-code 指令。</p>
 <div class="dim amber" data-tag="電路軟體|考點 多選 16">
@@ -395,7 +412,7 @@ Q3:材料不均、接點膠合品質、模擬假設(理想接點、均質材料)
 
 <section id="exam" data-sheet="SHEET 17"><h2><span class="pill">評量</span>考點聚焦:課後習題對應</h2>
 <div class="src">本節是全章題庫主力——超綱項目已標示</div>
-<table>
+<div class="tscroll"><table>
 <tr><th>考點</th><th>習題</th><th>本節段落</th></tr>
 <tr><td>軟體四分類與軟體名</td><td style="color:var(--amber);font-weight:700">單選 9、多選 17</td><td>四分類 → 其他類</td></tr>
 <tr><td>Onshape:雲端/共編/參數化/教育版/四大功能</td><td style="color:var(--amber);font-weight:700">單選 7、多選 14、15</td><td>CAD</td></tr>
@@ -404,7 +421,7 @@ Q3:材料不均、接點膠合品質、模擬假設(理想接點、均質材料)
 <tr><td>電路軟體 Tinkercad Circuits/Fritzing/Eagle(超綱)</td><td style="color:var(--amber);font-weight:700">多選 16</td><td>切層與 G-code</td></tr>
 <tr><td>分析軟體(結構/流體/程式)</td><td style="color:var(--amber);font-weight:700">多選 19</td><td>分析工具</td></tr>
 <tr><td>Mates 三類型(超綱整理)</td><td style="color:var(--amber);font-weight:700">多選 18</td><td>Mates 決策樹</td></tr>
-</table>
+</table></div>
 <div class="dim" data-tag="NOTE|自評表提醒">課本章末自評表偏重 3D 列印,與凸輪實作略錯位——教學時說明自評表對應的是「實作挑戰」而非凸輪虛擬組裝。</div></section>
 
 <section id="res" data-sheet="SHEET 18"><h2><span class="pill">資源</span>延伸學習資源(附連結+QR code)</h2>

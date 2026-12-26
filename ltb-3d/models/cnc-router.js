@@ -40,9 +40,7 @@ const FRONT_PLATE_T = 10;
 const FRONT_PLATE_Z0 = MACHINE_D / 2 - FRONT_PLATE_T; // +230 mm（前緣 +240 mm）
 const REAR_PLATE_T = 10;
 const REAR_STEPPER_LEN = 32;
-const REAR_PLATE_Z1 = -MACHINE_D / 2 + REAR_STEPPER_LEN; // -208 mm
-const REAR_PLATE_Z0 = REAR_PLATE_Z1 - REAR_PLATE_T;       // -218 mm? Wait: motor sits -240..-208
-// 修正：後馬達占 z = -240 ~ -208，後端板位於 z = -208 ~ -198
+// 後馬達占 z = -240 ~ -208，後端板位於 z = -208 ~ -198
 const REAR_WALL_Z0 = -MACHINE_D / 2 + REAR_STEPPER_LEN; // -208 mm
 const REAR_WALL_Z1 = REAR_WALL_Z0 + REAR_PLATE_T;       // -198 mm
 
@@ -72,7 +70,7 @@ const SPINDLE_Z_OFFSET = 58; // 主軸中心相對於龍門架基準 Z 的前移
 const Z_RAIL_Z_OFFSET = 20;  // Z 軸導桿與螺桿相對於龍門架基準 Z 的偏移
 
 const X_TRAVEL = 276;  // px: 0 ~ 1 對應 -138 ~ +138 mm
-const Y_TRAVEL = 292;  // py: 0 ~ 1 對應 -146 ~ +146 mm
+const Y_TRAVEL = 292;  // py: 0 ~ 1 對應 +146 ~ -146 mm（數值變大往機台後方，和 X、Z 合成右手座標）
 const Z_TRAVEL = 60;   // pz: 0 ~ 1 對應下降 0 ~ 60 mm
 
 const CUTTER_TIP_TOP_Y = 136; // pz = 0 時刀尖高度（pz = 1 時為 76 mm > 平台 74 mm）
@@ -96,61 +94,66 @@ export const meta = {
       key: 'base',
       label: '底座',
       desc: '鋁擠型框架與雙Y軸導軌，負責支撐機台並引導龍門架前後滑動。',
-      ex: [0, 0, 0]
+      ex: [0, 0, 0],
+      pin: [100, 26, 246],   // 指前端板；底座中央被工作平台蓋住
+      sub: { rearEnd: [0, 0, -300] } // 後端板先往後退，龍門架才能沿導軌滑出來；Y 軸推到最後面再拆開也要放得下
     },
     {
       key: 'bed',
       label: '工作平台',
       desc: '帶有T型槽的鋁合金平台，用來固定加工材料並維持平面度。',
-      ex: [0, 125, 0]
+      ex: [0, 40, 0], pin: [114, 66.7, -55]
     },
     {
       key: 'stock',
       label: '工件與壓板',
       desc: '待雕刻的木料與四組T槽壓板，夾緊工件避免切削時移動。',
-      ex: [0, 235, 0]
+      ex: [0, 100, 0]
     },
     {
       key: 'gantry',
       label: '龍門架',
       desc: '跨在平台兩側的移動橋架，沿底座導軌前後移動負責Y軸行程。',
-      ex: [0, 80, -300]
+      ex: [0, 0, -250]
     },
     {
       key: 'carriage',
       label: 'X 軸滑座',
       desc: '沿龍門架左右滑動的Z軸滑台，內含中空主軸夾環帶動刀具升降。',
-      ex: [0, 240, 320]
+      ex: [0, 390, 320], pin: [25.5, 254.7, 13.3] // 刀具組（滑座、主軸、夾頭、銑刀）都要升得比工件快，從後方往前移時才不會掃過木料
     },
     {
       key: 'spindle',
       label: '主軸馬達',
       desc: '高速旋轉的圓筒形電動馬達，提供端銑刀切削材料所需的轉速。',
-      ex: [0, 90, 320]
+      ex: [0, 245, 320]
     },
     {
       key: 'collet',
       label: '夾頭',
       desc: '裝在主軸底端的ER11螺帽與彈性筒夾，負責同軸夾緊銑刀柄。',
-      ex: [0, 20, 320]
+      ex: [0, 175, 320]
     },
     {
       key: 'cutter',
       label: '端銑刀',
       desc: '兩刃螺旋碳化鎢銑刀，旋轉時側面與底刃可同時向下或橫向切削。',
-      ex: [0, -55, 320]
+      ex: [0, 110, 320]
     },
     {
       key: 'screws',
       label: '導螺桿',
       desc: 'X、Y、Z三軸螺紋鋼桿，將馬達的旋轉運動轉換成精準直線進給。',
-      ex: [-400, 0, 0]
+      ex: [0, 0, 0], // Y 軸螺桿留在底座，X 軸的往左抽出，Z 軸的跟著滑座
+      inside: ['base', 'carriage'],
+      sub: { xScrew: [-380, 0, -250], zScrew: [0, 390, 320] }
     },
     {
       key: 'steppers',
       label: '步進馬達',
       desc: '分別驅動三軸導螺桿的數位馬達，依脈衝訊號精確控制移動距離。',
-      ex: [260, 0, 0]
+      ex: [0, 0, 0], // 三顆馬達各沿自己的軸退開
+      sub: { xStepper: [200, 0, -250], yStepper: [0, 0, -390], zStepper: [0, 500, 320] }
     }
   ]
 };
@@ -395,10 +398,10 @@ export function build(THREE) {
       group.add(washer);
     }
 
-    // 兩側 30×40 mm T 槽鋁擠型主樑（x = ±180 ~ ±210，y = 10 ~ 50，z = -240 ~ +240）
+    // 兩側 30×40 mm T 槽鋁擠型主樑（x = ±180 ~ ±210，y = 10 ~ 50，z = -240 ~ +230，前端頂著前板）
     const sideRailShape = createTSlotProfileShape(RAIL_W, RAIL_H, 8, 4.5);
     const sideRailGeo = new THREE.ExtrudeGeometry(sideRailShape, {
-      depth: MACHINE_D,
+      depth: MACHINE_D - FRONT_PLATE_T,
       bevelEnabled: false
     });
     for (const side of [-1, 1]) {
@@ -413,18 +416,33 @@ export function build(THREE) {
     frontPlate.position.set(0, 36, FRONT_PLATE_Z0 + FRONT_PLATE_T / 2);
     group.add(frontPlate);
 
+    // 後端：馬達安裝橫板、加強橫桿、兩個光軸座，拆開時整組往後退
+    const rearEnd = new THREE.Group();
+    rearEnd.name = 'rearEnd';
+    group.add(rearEnd);
+
     // 後側馬達安裝橫板（x = -180 ~ +180，y = 10 ~ 62，z = -208 ~ -198）
-    const rearPlateGeo = new THREE.BoxGeometry(MACHINE_W - RAIL_W * 2, 52, REAR_PLATE_T);
+    const rearW = MACHINE_W - RAIL_W * 2;
+    const rearShape = new THREE.Shape();
+    rearShape.moveTo(-rearW / 2, -26);
+    rearShape.lineTo(rearW / 2, -26);
+    rearShape.lineTo(rearW / 2, 26);
+    rearShape.lineTo(-rearW / 2, 26);
+    rearShape.closePath();
+    const motorHole = new THREE.Path(); // 馬達的定位凸台（半徑 11）和聯軸器從這個孔穿過
+    motorHole.absarc(0, Y_SCREW_Y - 36, 11.5, 0, Math.PI * 2, true);
+    rearShape.holes.push(motorHole);
+    const rearPlateGeo = new THREE.ExtrudeGeometry(rearShape, { depth: REAR_PLATE_T, bevelEnabled: false, curveSegments: 32 });
     const rearPlate = new THREE.Mesh(rearPlateGeo, mats.darkAlu);
-    rearPlate.position.set(0, 36, REAR_WALL_Z0 + REAR_PLATE_T / 2);
-    group.add(rearPlate);
+    rearPlate.position.set(0, 36, REAR_WALL_Z0);
+    rearEnd.add(rearPlate);
 
     // 後端底部加強橫桿（位於 z = -240 ~ -228，避開 Y 軸馬達，保持底座後緣完整）
     const rearBraceGeo = new THREE.BoxGeometry(140, 14, 12);
     for (const side of [-1, 1]) {
       const brace = new THREE.Mesh(rearBraceGeo, mats.darkAlu);
       brace.position.set(side * 110, 17, -MACHINE_D / 2 + 6);
-      group.add(brace);
+      rearEnd.add(brace);
     }
 
     // 前後面板角落固定螺絲
@@ -456,11 +474,11 @@ export function build(THREE) {
 
       // 前後支撐角碼
       const fBracket = new THREE.Mesh(bracketGeo, mats.darkAlu);
-      fBracket.position.set(side * 100, 46, FRONT_PLATE_Z0 - 5);
+      fBracket.position.set(side * 100, 45, FRONT_PLATE_Z0 - 5); // 頂面比鋁擠型低 1 mm，不搶同一個平面
       group.add(fBracket);
 
       const rBracket = new THREE.Mesh(bracketGeo, mats.darkAlu);
-      rBracket.position.set(side * 100, 46, REAR_WALL_Z1 + 5);
+      rBracket.position.set(side * 100, 45, REAR_WALL_Z1 + 5.5); // 後端板退開後看得到端面，比鋁擠型端面縮 0.5 mm
       group.add(rBracket);
     }
 
@@ -479,7 +497,7 @@ export function build(THREE) {
 
       const rearHolder = new THREE.Mesh(holderGeo, mats.bearing);
       rearHolder.position.set(side * Y_SHAFT_X, Y_SHAFT_Y, REAR_WALL_Z1 + 6);
-      group.add(rearHolder);
+      rearEnd.add(rearHolder);
     }
 
     // Y 軸螺桿前端軸承座（KP08 帶座軸承）
@@ -648,7 +666,7 @@ export function build(THREE) {
     // 四顆 Y 軸中空直線軸承座（前後各兩顆包覆 x = ±152, y = 26 光軸）
     for (const side of [-1, 1]) {
       for (const bz of [28, 56]) {
-        const block = createLinearBlock(26, 26, 20, 6.2);
+        const block = createLinearBlock(24, 26, 20, 6.2);
         block.position.set(side * Y_SHAFT_X, Y_SHAFT_Y, bz);
         group.add(block);
       }
@@ -688,6 +706,11 @@ export function build(THREE) {
     cutout.closePath();
     uprightShape.holes.push(cutout);
 
+    // X 軸螺桿穿過立柱的孔：右側要讓聯軸器通過，左側外面有軸承端蓋蓋住
+    const screwHole = new THREE.Path();
+    screwHole.absarc(X_DRIVE_Z, X_SCREW_Y, 11.5, 0, Math.PI * 2, true);
+    uprightShape.holes.push(screwHole);
+
     const uprightGeo = new THREE.ExtrudeGeometry(uprightShape, {
       depth: GANTRY_UPRIGHT_T,
       bevelEnabled: false
@@ -703,19 +726,19 @@ export function build(THREE) {
 
     // X 軸後方鋁合金橋樑背板（連接左右立柱）
     const xSpan = GANTRY_UPRIGHT_INNER_X * 2; // 328 mm
-    const bridgeGeo = new THREE.BoxGeometry(xSpan, 88, 12);
+    const bridgeGeo = new THREE.BoxGeometry(xSpan, 88, 4);
     const bridge = new THREE.Mesh(bridgeGeo, mats.extrusion);
-    bridge.position.set(0, 240, -8);
+    bridge.position.set(0, 240, -12); // 前面留給光軸和軸承座
     group.add(bridge);
 
     // 橋樑上下強化肋條
-    const ribGeo = new THREE.BoxGeometry(xSpan, 10, 18);
+    const ribGeo = new THREE.BoxGeometry(xSpan, 10, 19); // 背面比橋樑背板凸出 1 mm
     const topRib = new THREE.Mesh(ribGeo, mats.darkAlu);
-    topRib.position.set(0, 281, -5);
+    topRib.position.set(0, 281, -5.5);
     group.add(topRib);
 
     const botRib = new THREE.Mesh(ribGeo, mats.darkAlu);
-    botRib.position.set(0, 199, -5);
+    botRib.position.set(0, 199, -5.5);
     group.add(botRib);
 
     // 雙 X 軸硬化光軸導軌（Ø12 mm，x = -164 ~ +164，z = +2）
@@ -728,7 +751,7 @@ export function build(THREE) {
     }
 
     // 左側（-X）X 軸螺桿末端軸承端蓋
-    const endCapGeo = new THREE.CylinderGeometry(11, 11, 8, 32);
+    const endCapGeo = new THREE.CylinderGeometry(13.5, 13.5, 8, 32);
     endCapGeo.rotateZ(Math.PI / 2);
     const endCap = new THREE.Mesh(endCapGeo, mats.bearing);
     endCap.position.set(-GANTRY_UPRIGHT_OUTER_X - 4, X_SCREW_Y, X_DRIVE_Z);
@@ -742,16 +765,16 @@ export function build(THREE) {
     const group = new THREE.Group();
     group.name = 'carriage';
 
-    // X 軸背板（52 × 88 × 8 mm，z = +10 ~ +18）
-    const xPlateGeo = new THREE.BoxGeometry(52, 88, 8);
+    // X 軸背板（51 × 88 × 5 mm，z = +10 ~ +15）：比 Z 軸背板窄 1 mm，側面不搶同一個平面
+    const xPlateGeo = new THREE.BoxGeometry(51, 88, 5);
     const xPlate = new THREE.Mesh(xPlateGeo, mats.darkAlu);
-    xPlate.position.set(0, 240, 14);
+    xPlate.position.set(0, 240, 12.5);
     group.add(xPlate);
 
     // 四顆 X 軸直線軸承座（z = +2，包覆上下 X 光軸）
     for (const bx of [-16, 16]) {
       for (const by of [X_SHAFT_Y1, X_SHAFT_Y2]) {
-        const block = createLinearBlock(20, 22, 18, 6.2);
+        const block = createLinearBlock(20, 15, 18, 6.2);
         block.rotation.y = Math.PI / 2;
         block.position.set(bx, by, X_DRIVE_Z);
         group.add(block);
@@ -766,19 +789,31 @@ export function build(THREE) {
     group.add(xNut);
 
     // Z 軸垂直框架（頂板 y = 352~360、底板 y = 144~152、背板 y = 152~352）
-    const zTopPlateGeo = new THREE.BoxGeometry(52, 8, 42);
+    // 頂板中間開孔讓 Z 軸馬達的聯軸器穿下來
+    const zTopShape = new THREE.Shape();
+    zTopShape.moveTo(-26, -47); zTopShape.lineTo(26, -47); zTopShape.lineTo(26, -5); zTopShape.lineTo(-26, -5); zTopShape.closePath();
+    const zTopHole = new THREE.Path();
+    zTopHole.absarc(0, -Z_RAIL_Z_OFFSET, 11.5, 0, Math.PI * 2, true);
+    zTopShape.holes.push(zTopHole);
+    const zTopPlateGeo = new THREE.ExtrudeGeometry(zTopShape, { depth: 8, bevelEnabled: false, curveSegments: 32 });
+    zTopPlateGeo.rotateX(-Math.PI / 2);
     const zTopPlate = new THREE.Mesh(zTopPlateGeo, mats.darkAlu);
-    zTopPlate.position.set(0, 356, 26);
+    zTopPlate.position.set(0, 352, 0);
     group.add(zTopPlate);
 
-    const zBotPlateGeo = new THREE.BoxGeometry(52, 8, 30);
+    // 底板前緣停在 z = 25.5，主軸和夾環上下移動時從它前面通過
+    const zBotPlateGeo = new THREE.BoxGeometry(52, 8, 18.5);
     const zBotPlate = new THREE.Mesh(zBotPlateGeo, mats.darkAlu);
-    zBotPlate.position.set(0, 148, 22);
+    zBotPlate.position.set(0, 148, 16.25);
     group.add(zBotPlate);
 
-    const zSpineGeo = new THREE.BoxGeometry(52, 200, 6);
+    // 背板上緣中間缺一塊，讓聯軸器有地方轉
+    const zSpineShape = new THREE.Shape();
+    for (const [i, [x, y]] of [[-26, 152], [26, 152], [26, 352], [11, 352], [11, 335], [-11, 335], [-11, 352], [-26, 352]].entries()) i ? zSpineShape.lineTo(x, y) : zSpineShape.moveTo(x, y);
+    zSpineShape.closePath();
+    const zSpineGeo = new THREE.ExtrudeGeometry(zSpineShape, { depth: 6, bevelEnabled: false });
     const zSpine = new THREE.Mesh(zSpineGeo, mats.extrusion);
-    zSpine.position.set(0, 252, 11);
+    zSpine.position.set(0, 0, 8);
     group.add(zSpine);
 
     // 兩支 Z 軸硬化光軸導軌（Ø10 mm，x = ±18，y = 152 ~ 352，z = +20）
@@ -800,7 +835,7 @@ export function build(THREE) {
 
     // Z 軸導軌滑動軸承套與 Z 軸黃銅螺帽
     for (const side of [-1, 1]) {
-      const zBlock = createLinearBlock(16, 36, 16, 5.2);
+      const zBlock = createLinearBlock(14, 12, 16, 5.2);
       zBlock.rotation.x = Math.PI / 2;
       zBlock.position.set(side * 18, 220, Z_RAIL_Z_OFFSET);
       zSlide.add(zBlock);
@@ -872,7 +907,9 @@ export function build(THREE) {
     // 主軸馬達旋轉剖面（基準位置為 pz = 0 時，以利統一由 zDrop 下移）
     // pz = 0 時刀尖在 y = 136（比 pz = 0.3 高 18 mm），故本體 y 範圍為 190 ~ 300
     const bodyProfile = [
-      new THREE.Vector2(0, 178),
+      new THREE.Vector2(0, 186), // 下端是空心的，筒夾從這裡塞進去
+      new THREE.Vector2(5.6, 186),
+      new THREE.Vector2(5.6, 178),
       new THREE.Vector2(7.0, 178),
       new THREE.Vector2(7.0, 184),
       new THREE.Vector2(11.5, 184),
@@ -889,9 +926,9 @@ export function build(THREE) {
     group.add(bodyMesh);
 
     // 主軸下端螺牙軸頸（供鎖緊 ER11 夾頭螺帽）
-    const threadNeckGeo = new THREE.CylinderGeometry(7.5, 7.5, 12, 32);
+    const threadNeckGeo = new THREE.LatheGeometry([[5.6, 168], [7.5, 168], [7.5, 180], [5.6, 180], [5.6, 168]].map(([r, y]) => new THREE.Vector2(r, y)), 32);
     const threadNeck = new THREE.Mesh(threadNeckGeo, mats.steelShaft);
-    threadNeck.position.set(0, 174, SPINDLE_Z_OFFSET);
+    threadNeck.position.set(0, 0, SPINDLE_Z_OFFSET);
     group.add(threadNeck);
 
     // 頂部黑色風扇散熱護罩
@@ -923,7 +960,7 @@ export function build(THREE) {
 
     // pz = 0 時夾頭範圍 y = 158 ~ 184 mm
     // 中空六角鎖緊螺帽外圈（y = 162 ~ 174）
-    const hexShape = createHexagonShape(11.0, 4.8);
+    const hexShape = createHexagonShape(11.0, 7.6); // 內孔比主軸螺牙（半徑 7.5）大一點
     const hexGeo = new THREE.ExtrudeGeometry(hexShape, {
       depth: 12,
       bevelEnabled: false,
@@ -949,11 +986,11 @@ export function build(THREE) {
     group.add(botCollar);
 
     const topCollarProfile = [
-      new THREE.Vector2(5.4, 174),
+      new THREE.Vector2(7.6, 174),
       new THREE.Vector2(10.2, 174),
       new THREE.Vector2(8.8, 179),
-      new THREE.Vector2(5.4, 179),
-      new THREE.Vector2(5.4, 174)
+      new THREE.Vector2(7.6, 179),
+      new THREE.Vector2(7.6, 174)
     ];
     const topCollarGeo = new THREE.LatheGeometry(topCollarProfile, 36);
     const topCollar = new THREE.Mesh(topCollarGeo, mats.colletNut);
@@ -1080,11 +1117,13 @@ export function build(THREE) {
     // X 軸導螺桿（沿 X 跨越龍門架，隨龍門架前後移動）
     const xScrew = createLeadscrewMesh(344, 'x');
     xScrew.position.set(0, X_SCREW_Y, X_DRIVE_Z);
+    xScrew.name = 'xScrew';
     group.add(xScrew);
 
     // Z 軸導螺桿（沿 Y 垂直裝於滑座內，隨 X/Y 軸移動）
     const zScrew = createLeadscrewMesh(202, 'y');
     zScrew.position.set(0, 253, Z_RAIL_Z_OFFSET);
+    zScrew.name = 'zScrew';
     group.add(zScrew);
 
     return { group, xScrew, zScrew };
@@ -1172,18 +1211,21 @@ export function build(THREE) {
     // Y 軸步進馬達（裝於後端板外側 z = -240 ~ -208，軸朝 +Z）
     const yStepper = createNema17Motor(REAR_STEPPER_LEN);
     yStepper.position.set(0, Y_SCREW_Y, REAR_WALL_Z0);
+    yStepper.name = 'yStepper';
     group.add(yStepper);
 
     // X 軸步進馬達（裝於右側龍門立柱外側 x = +176 ~ +210，軸朝 -X）
     const xStepper = createNema17Motor(34);
     xStepper.rotation.y = -Math.PI / 2;
     xStepper.position.set(GANTRY_UPRIGHT_OUTER_X, X_SCREW_Y, X_DRIVE_Z);
+    xStepper.name = 'xStepper';
     group.add(xStepper);
 
     // Z 軸步進馬達（立於滑座頂板上方 y = 360 ~ 400，軸朝 -Y）
     const zStepper = createNema17Motor(40);
     zStepper.rotation.x = Math.PI / 2;
     zStepper.position.set(0, 360, Z_RAIL_Z_OFFSET);
+    zStepper.name = 'zStepper';
     group.add(zStepper);
 
     return { group, xStepper, zStepper };
@@ -1239,7 +1281,7 @@ export function build(THREE) {
   // 依三軸控制值同步更新所有相關直接子物件與內部螺桿、馬達位置
   function updateKinematics() {
     const xPos = (state.px - 0.5) * X_TRAVEL;
-    const cutterZ = (state.py - 0.5) * Y_TRAVEL;
+    const cutterZ = (0.5 - state.py) * Y_TRAVEL;
     const gantryZ = cutterZ - SPINDLE_Z_OFFSET;
     const zDrop = state.pz * Z_TRAVEL;
 

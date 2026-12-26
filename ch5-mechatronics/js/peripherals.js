@@ -20,11 +20,11 @@ function draw() {
   ctx.fillRect(cx - 46, cy - 6, 92, 64);
   ctx.fillStyle = '#1E3A8A';
   ctx.fillRect(cx - 60, cy + 6, 14, 30); ctx.fillRect(cx + 46, cy + 6, 14, 30);
-  /* 角度刻度弧(0°在左、180°在右,上半圈) */
+  /* 角度刻度弧(由輸出軸上方往下看:0°在右、180°在左,角度增加＝逆時針) */
   ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(cx, cy, 74, Math.PI, 0); ctx.stroke();
   for (let a = 0; a <= 180; a += 30) {
-    const rad = Math.PI - a / 180 * Math.PI;
+    const rad = a / 180 * Math.PI;
     const x1 = cx + Math.cos(rad) * 68, y1 = cy + Math.sin(rad) * -68;
     const x2 = cx + Math.cos(rad) * 80, y2 = cy + Math.sin(rad) * -80;
     ctx.strokeStyle = '#475569';
@@ -34,7 +34,7 @@ function draw() {
     ctx.fillText(a + '°', cx + Math.cos(rad) * 94, cy + Math.sin(rad) * -94 + 4);
   }
   /* 伺服臂(轉到 displayAngle) */
-  const rad = Math.PI - displayAngle / 180 * Math.PI;
+  const rad = displayAngle / 180 * Math.PI;
   const armLen = 66;
   ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 11; ctx.lineCap = 'round';
   ctx.beginPath();
@@ -76,35 +76,35 @@ logSerial(90);
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '機電整合系統「感知 → 處理 → 動作」中,負責「處理」的是?',
+  { question: '機電整合系統「感知 → 處理 → 動作」中，負責「處理」的是？',
     options: [
       { text: '感測器', correct: false },
-      { text: '控制板(執行程式做判斷)', correct: true,
+      { text: '控制板（執行程式做判斷）', correct: true,
         explain: '正確。感測器負責感知、控制板負責處理運算、致動器負責動作。' },
       { text: '伺服馬達', correct: false },
     ] },
-  { question: '伺服馬達(Servo)和一般馬達最大的不同是什麼?',
+  { question: '伺服馬達（Servo）和一般馬達最大的不同是什麼？',
     options: [
       { text: '伺服馬達能「精準轉到指定的角度」', correct: true,
-        explain: '正確。伺服馬達可由程式控制轉到特定角度(常見 0°～180°),一般馬達只能持續轉動。' },
+        explain: '正確。伺服馬達可由程式控制轉到特定角度（常見 0°～180°），一般馬達只能持續轉動。' },
       { text: '伺服馬達不需要電', correct: false },
       { text: '伺服馬達只能逆時針轉', correct: false },
     ] },
-  { question: '機械開關切換瞬間會快速彈跳數次,微處理器可能誤判成多次按壓。這個問題的解法稱為?',
+  { question: '機械開關切換瞬間會快速彈跳數次，微處理器可能誤判成多次按壓。這個問題的解法稱為？',
     options: [
-      { text: '去彈跳(Debounce)', correct: true,
-        explain: '正確。加延遲或等待接點穩定後再讀取,稱為「去彈跳」。' },
+      { text: '去彈跳（Debounce）', correct: true,
+        explain: '正確。加延遲或等待接點穩定後再讀取，稱為「去彈跳」。' },
       { text: '加大電壓', correct: false },
       { text: '把開關拆掉', correct: false },
     ] },
-  { question: '馬達已改用外部電源供電,但 ESP32 一下指令,馬達動作就亂跳、感測讀值也不穩。最可能的原因是?',
+  { question: '馬達已改用外部電源供電，但 ESP32 一下指令，馬達動作就亂跳、感測讀值也不穩。最可能的原因是？',
     options: [
-      { text: '外部電源的 GND 沒有和 ESP32 的 GND 接在一起(沒有共地)', correct: true,
-        explain: '正確。兩個電源沒有共地,訊號就沒有共同參考點,高低電位無從判斷,控制與讀值自然亂跳。' },
-      { text: '馬達的線顏色接反了,紅線一定要接紅色腳位', correct: false,
-        explain: '線的顏色只是慣例標示,真正的關鍵是電路的參考點——沒有共地,訊號就沒有基準。' },
+      { text: '外部電源的 GND 沒有和 ESP32 的 GND 接在一起（沒有共地）', correct: true,
+        explain: '正確。兩個電源沒有共地，訊號就沒有共同參考點，高低電位無從判斷，控制與讀值自然亂跳。' },
+      { text: '馬達的線顏色接反了，紅線一定要接紅色腳位', correct: false,
+        explain: '線的顏色只是慣例標示，真正的關鍵是電路的參考點——沒有共地，訊號就沒有基準。' },
       { text: 'ESP32 要先連上 WiFi 才能穩定控制馬達', correct: false,
-        explain: '馬達控制走的是 GPIO 訊號,與 WiFi 無關。訊號亂跳的典型原因是「沒有共地」。' },
+        explain: '馬達控制走的是 GPIO 訊號，與 WiFi 無關。訊號亂跳的典型原因是「沒有共地」。' },
     ] },
 ];
 // 答錯時看完解說後重出題，全部答對才算完成（原本答錯也計入完成，檢核形同虛設）
@@ -248,14 +248,14 @@ function renderQuizQ(i, box) {
         <text x="500" y="245" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#475569">Pin A</text>
         <text x="580" y="245" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#475569">Pin B</text>
         <text x="540" y="280" text-anchor="middle" font-size="11" fill="#6B7280">ESP32 用 INPUT_PULLUP 模式內建上拉</text>
-        <text x="540" y="296" text-anchor="middle" font-size="11" fill="#6B7280">(放開=讀到 HIGH;按下短路到 GND=LOW)</text>
+        <text x="540" y="296" text-anchor="middle" font-size="11" fill="#6B7280">（放開=讀到 HIGH；按下短路到 GND=LOW）</text>
       </g>`,
       wires: [
         { d: curve(170, 195, 500, 225), c: COL.yellow },
         { d: curve(170, 120, 580, 225), c: COL.black },
       ],
       ctrl: `<div class="wire-ctrl-row"><span class="wcl">👆 按鈕狀態</span>
-        <button type="button" id="btnToggle" class="wire-btn-toggle">放開(未按)</button>
+        <button type="button" id="btnToggle" class="wire-btn-toggle">放開（未按）</button>
         <span class="wcv" id="btnRead">digitalRead = 1</span></div>`,
       init() {
         const toggle = document.getElementById('btnToggle');
@@ -265,7 +265,7 @@ function renderQuizQ(i, box) {
         let listener = null;
         toggle.addEventListener('click', () => {
           pressed = !pressed;
-          toggle.textContent = pressed ? '按下' : '放開(未按)';
+          toggle.textContent = pressed ? '按下' : '放開（未按）';
           toggle.classList.toggle('on', pressed);
           if (cap) cap.setAttribute('transform', pressed ? 'translate(0,3)' : '');
           if (listener) listener();
@@ -275,7 +275,7 @@ function renderQuizQ(i, box) {
           read() {
             const v = pressed ? 0 : 1;
             out.textContent = `digitalRead = ${v}`;
-            return `按鈕狀態:${pressed ? '按下' : '放開'} | digitalRead(GPIO 25)=${v} | 電壓≈${pressed ? '0V (LOW)' : '3.3V (HIGH)'}`;
+            return `按鈕狀態：${pressed ? '按下' : '放開'} | digitalRead(GPIO 25)=${v} | 電壓≈${pressed ? '0V (LOW)' : '3.3V (HIGH)'}`;
           },
         };
       },
@@ -316,7 +316,7 @@ function renderQuizQ(i, box) {
         <input type="range" id="hcDist" min="2" max="400" value="50" step="1">
         <span class="wcv" id="hcDistV">50 cm</span></div>
         <div style="font-size:12px;color:#B45309;margin-top:6px;line-height:1.6">
-          ⚠ HC-SR04 的 ECHO 為 5V 訊號,ESP32 腳位僅耐 3.3V——實作時 ECHO 須經分壓電阻(如 1kΩ/2kΩ)降壓,或改用 3.3V 相容模組。
+          ⚠ HC-SR04 的 ECHO 為 5V 訊號，ESP32 腳位僅耐 3.3V——實作時 ECHO 須經分壓電阻（如 1kΩ/2kΩ）降壓，或改用 3.3V 相容模組。
         </div>`,
       init() {
         const slider = document.getElementById('hcDist');
@@ -357,7 +357,7 @@ function renderQuizQ(i, box) {
     goBtn.disabled = false;
     goBtn.textContent = '▶ 接線通電';
     ctrlEl.innerHTML = '';
-    wmon.innerHTML = '<div style="color:#94A3B8">(尚未接線 — 點上方按鈕開始接線)</div>';
+    wmon.innerHTML = '<div style="color:#94A3B8">（尚未接線 — 點上方按鈕開始接線）</div>';
     const sc = S[s];
     const wiresSvg = sc.wires.map((w, i) =>
       `<path d="${w.d}" class="wire-wire" stroke="${w.c}"/>`).join('');

@@ -2,10 +2,12 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3-2 機構的類型、分析與模擬|PC13110 教學講義</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <style>
 :root { --bg:#0A0A0F; --card:#15161E; --edge:#23242E; --txt:#F2F3F7; --sub:#7C8092; --teal:#5EEAD4; --amber:#FBBF24; --purp:#C084FC; --pink:#F472B6; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:"Helvetica Neue",Arial,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; color:var(--txt); background:var(--bg); line-height:1.75; }
+html { scroll-padding-top:4rem; }   /* 目錄黏在上方，跳到段落時標題不被蓋住 */
 nav { position:sticky; top:0; z-index:50; background:rgba(10,10,15,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--edge); color:#fff; padding:.55rem 1.2rem; display:flex; gap:1rem; align-items:center; overflow-x:auto; white-space:nowrap; }
 nav b { background:linear-gradient(90deg,var(--purp),var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:.95rem; }
 nav a { color:var(--sub); text-decoration:none; font-size:.85rem; }
@@ -81,7 +83,22 @@ ul.plain { padding-left:1.4rem; }
 
 /* 2026-12-23 鍵盤操作焦點框 */
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-</style></head><body>
+</style><style>
+/* 手機螢幕：表格在自己的框裡左右滑、資源卡改直排，不把整頁撐寬；只管螢幕，不影響列印 */
+@media screen and (max-width:780px){
+  .rescard{grid-template-columns:minmax(0,1fr)!important}
+  .rescard>*,.stats>*,.twoside>*,.grid2>*,.grid3>*,.g2>*,.g3>*,.g4>*,.mgrid>*{min-width:0}
+  main{overflow-wrap:anywhere}
+  .tscroll,.tw{overflow-x:auto;overflow-wrap:normal}
+  .tscroll :is(td,th),.tw :is(td,th){min-width:5.2em;padding-left:.5rem;padding-right:.5rem}
+  .tscroll td:first-child,.tw td:first-child{white-space:normal}
+  .tscroll :is(td,th):nth-child(n+4):last-child,.tw :is(td,th):nth-child(n+4):last-child{min-width:9em}
+}
+@media screen and (max-width:560px){   /* 四欄以上的表格在手機一定比螢幕寬，先說可以滑 */
+  .tscroll:has(tr>:nth-child(4))::before,.tw:has(tr>:nth-child(4))::before{content:"← 表格可以左右滑 →";display:block;position:sticky;left:0;padding:0 0 6px;font-size:12px;text-align:center;opacity:.75}
+}
+</style>
+</head><body>
 <nav><b>3-2 機構的類型、分析與模擬</b>
 <a href="#frc">FRC 情境</a><a href="#map">分類地圖</a><a href="#crank">曲柄滑塊</a><a href="#screw">導螺桿</a><a href="#rack">齒輪齒條</a><a href="#cam">凸輪</a><a href="#gear">齒輪系</a><a href="#belt">鏈條皮帶・萬向</a><a href="#fourbar">四連桿</a><a href="#grashof">Grashof</a><a href="#special">特殊運動</a><a href="#mates">Mates 速查</a><a href="#hands">動手探索</a><a href="#disc">討論</a><a href="#exam">考點</a><a href="#res">延伸資源</a></nav>
 
@@ -230,8 +247,8 @@ ul.plain { padding-left:1.4rem; }
 
 <section id="mates"><h2><span class="pill amber">超綱補充</span>Mates 配合名詞速查表</h2>
 <div class="src">課本把各種「配合」散落在各機構的模擬要點裡,這裡彙整成一頁速查——做 CAD 模擬時照表對號入座</div>
-<table class="mates"><tr><th>配合名稱</th><th>英文</th><th>它限制/允許什麼</th><th>本節用在哪</th></tr>
-<tr><td>旋轉配合</td><td>Revolute mate</td><td>只保留繞單一軸的轉動</td><td>曲柄-機架、齒輪-機架、四連桿四個樞紐</td></tr><tr><td>滑動配合</td><td>Slider mate</td><td>只保留沿單一方向的直線移動</td><td>滑塊-導軌、齒條-機架、凸輪從動件-機架</td></tr><tr><td>圓柱配合</td><td>Cylindrical mate</td><td>同時可轉動與沿軸滑動</td><td>螺帽-螺桿的簡化做法(需另加螺旋關係)</td></tr><tr><td>螺紋配合</td><td>Thread / Screw mate</td><td>轉動與位移依導程連動</td><td>導螺桿與螺帽的正規做法</td></tr><tr><td>齒輪配合</td><td>Gear mate</td><td>兩軸轉速依齒輪比連動</td><td>齒輪系、齒輪箱、行星齒輪系</td></tr><tr><td>齒輪齒條配合</td><td>Rack and pinion mate</td><td>旋轉與直線依節圓連動</td><td>齒輪帶動齒條</td></tr><tr><td>接觸配合</td><td>Contact mate</td><td>以幾何面接觸推擠(不預設路徑)</td><td>凸輪與從動件、日內瓦驅動銷與槽</td></tr><tr><td>凸輪配合</td><td>Cam mate</td><td>從動件沿凸輪輪廓運動</td><td>凸輪機構的專用做法</td></tr><tr><td>路徑配合</td><td>Path mate</td><td>指定點沿指定曲線移動</td><td>日內瓦銷-槽、連桿末端軌跡追蹤</td></tr></table>
+<div class="tscroll"><table class="mates"><tr><th>配合名稱</th><th>英文</th><th>它限制/允許什麼</th><th>本節用在哪</th></tr>
+<tr><td>旋轉配合</td><td>Revolute mate</td><td>只保留繞單一軸的轉動</td><td>曲柄-機架、齒輪-機架、四連桿四個樞紐</td></tr><tr><td>滑動配合</td><td>Slider mate</td><td>只保留沿單一方向的直線移動</td><td>滑塊-導軌、齒條-機架、凸輪從動件-機架</td></tr><tr><td>圓柱配合</td><td>Cylindrical mate</td><td>同時可轉動與沿軸滑動</td><td>螺帽-螺桿的簡化做法(需另加螺旋關係)</td></tr><tr><td>螺紋配合</td><td>Thread / Screw mate</td><td>轉動與位移依導程連動</td><td>導螺桿與螺帽的正規做法</td></tr><tr><td>齒輪配合</td><td>Gear mate</td><td>兩軸轉速依齒輪比連動</td><td>齒輪系、齒輪箱、行星齒輪系</td></tr><tr><td>齒輪齒條配合</td><td>Rack and pinion mate</td><td>旋轉與直線依節圓連動</td><td>齒輪帶動齒條</td></tr><tr><td>接觸配合</td><td>Contact mate</td><td>以幾何面接觸推擠(不預設路徑)</td><td>凸輪與從動件、日內瓦驅動銷與槽</td></tr><tr><td>凸輪配合</td><td>Cam mate</td><td>從動件沿凸輪輪廓運動</td><td>凸輪機構的專用做法</td></tr><tr><td>路徑配合</td><td>Path mate</td><td>指定點沿指定曲線移動</td><td>日內瓦銷-槽、連桿末端軌跡追蹤</td></tr></table></div>
 <div class="note"><b>另外兩則超綱:</b>①<b>棘輪機構</b>——課本只以一詞帶過,它和日內瓦一樣做「間歇」,但棘輪是<b>單向</b>止逆(只能往一個方向走,反向被爪卡住),常見於扳手與捲揚機。②<b>阿克曼轉向幾何</b>——雙搖桿的實用版:轉彎時內側輪比外側輪轉更大的角度,四個輪子的軸線才會交於同一圓心,輪胎才不會被拖著磨。</div></section>
 
 <section id="hands"><h2><span class="pill">實作</span>動動腦動動手 + 動手探索</h2>
@@ -259,14 +276,14 @@ ul.plain { padding-left:1.4rem; }
 <p style="color:var(--sub);font-size:.9rem">建議:Q1 全班快答/Q2、Q3 兩兩討論後回到分類地圖驗證。</p></section>
 
 <section id="exam"><h2><span class="pill amber">評量</span>考點聚焦:課後習題對應</h2>
-<table><tr><th>題號</th><th>考點</th><th>本講義段落</th></tr>
+<div class="tscroll"><table><tr><th>題號</th><th>考點</th><th>本講義段落</th></tr>
 <tr><td>單 8</td><td>自鎖性 + 精確大推力=導螺桿</td><td>螺旋機構/導螺桿</td></tr>
 <tr><td>單 9</td><td>連續旋轉 → 間歇旋轉=日內瓦機構</td><td>特殊運動機構</td></tr>
 <tr><td>多 15</td><td>旋轉→直線的四種機構(全選)</td><td>曲柄滑塊・導螺桿・齒輪齒條・凸輪</td></tr>
 <tr><td>多 16</td><td>旋轉→旋轉=齒輪系 + 鏈條/皮帶(誘答:曲柄搖桿、日內瓦)</td><td>齒輪系・鏈條皮帶與萬向接頭</td></tr>
 <tr><td>多 17</td><td>導螺桿應用=C、D(誘答 A 快速撥動、B 砲塔微調)</td><td>螺旋機構/導螺桿</td></tr>
 <tr><td>多 18</td><td>齒輪系應用=A、C、D(誘答 B=鏈條/皮帶)</td><td>齒輪系</td></tr>
-<tr><td>多 19</td><td>近似直線=瓦特連桿 + 切比雪夫連桿</td><td>特殊運動機構</td></tr></table>
+<tr><td>多 19</td><td>近似直線=瓦特連桿 + 切比雪夫連桿</td><td>特殊運動機構</td></tr></table></div>
 <div class="note"><b>超綱補充總整理:</b>①<a href="#mates" style="color:var(--amber)">Mates 配合名詞速查表</a>(課本散落各處,已彙整一頁)②棘輪機構(單向間歇)③阿克曼轉向幾何(雙搖桿的實用版)。</div></section>
 
 <section id="res"><h2><span class="pill">資源</span>延伸學習資源(附連結 + QR code)</h2>

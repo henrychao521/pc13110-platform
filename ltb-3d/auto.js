@@ -3,8 +3,11 @@
  * glb 沒有零件資料、或裝置不能用 WebGL 時，維持原本的 model-viewer。
  * 程式模型：<div data-ltb3d-model="ball-bearing" data-names="滾珠軸承"></div>；多件用逗號隔開，會出現切換鈕。
  * 選用屬性：data-view="x,y,z"（起始視角）、data-no-parts（這一個不升級）。 */
-import { mount, mountGLB } from './viewer.js?v=7';
+import { mount, mountGLB } from './viewer.js?v=8';
 const HEIGHT = 360;
+/** 報讀用的名稱。用分頁鈕換模型的頁，按鈕帶 data-src：找檔名和目前模型相同的那一顆，用它的字（固定的 alt 換了模型就會念錯）；沒有分頁鈕才用 alt。 */
+const fileOf = u => (u || '').split(/[?#]/)[0].split('/').pop();
+const nameOf = (mv, src) => { const b = [...document.querySelectorAll('button[data-src]')].find(x => fileOf(x.dataset.src) === fileOf(src)); return ((b && b.textContent) || mv.getAttribute('alt') || '').trim(); };
 async function upgrade(mv) {
   if (mv.dataset.ltb3d || mv.hasAttribute('data-no-parts')) return; mv.dataset.ltb3d = '1';
   const host = document.createElement('div'); host.className = 'ltb3d-host'; mv.after(host);
@@ -15,7 +18,7 @@ async function upgrade(mv) {
     try {
       const tmp = document.createElement('div'); host.appendChild(tmp);
       const view = (mv.dataset.view || '').split(',').map(Number);
-      next = await mountGLB(tmp, new URL(src, document.baseURI).href, { height: Math.max(HEIGHT, mv.clientHeight || 0), name: mv.getAttribute('alt') || '', view: view.length === 3 && view.every(isFinite) ? view : undefined });
+      next = await mountGLB(tmp, new URL(src, document.baseURI).href, { height: Math.max(HEIGHT, mv.clientHeight || 0), name: nameOf(mv, src), view: view.length === 3 && view.every(isFinite) ? view : undefined });
       if (!next) tmp.remove();
     } catch (e) { console.warn('ltb-3d 改用原本的檢視器：', e); }
     if (my !== seq) { if (next) next.dispose(); return; }
@@ -38,7 +41,7 @@ async function models(box) {
     ids.forEach((id, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = names[i] || id; b.addEventListener('click', () => show(i)); bar.appendChild(b); btns.push(b); }); box.appendChild(bar);
   }
   box.appendChild(host); box.style.minHeight = '';
-  try { await show(0); } catch (e) { console.error('ltb-3d', e); host.textContent = '3D 模型載入失敗，重新整理頁面再試一次。'; }
+  try { await show(0); } catch (e) { console.error('ltb-3d', e); host.textContent = '3D 模型載入失敗，回上一頁再打開。'; }
 }
 /** 自我測試用：不等捲到畫面就載入（App 會把段落收合，收起來的不會自動載入） */
 window.ltb3dLoad = e => { if (io) io.unobserve(e); if (e.dataset.ltb3dRun) return; run(e); };

@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第 3 章 機構與結構的深化探究 ｜ PC13110</title>
+<meta name="description" content="用自由體圖、桁架計算和電腦模擬找出結構受的力，再看各種機構怎麼運動。">
+<!-- 分享用 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程設計學習平台">
+<meta property="og:title" content="第 3 章 機構與結構的深化探究">
+<meta property="og:description" content="用自由體圖、桁架計算和電腦模擬找出結構受的力，再看各種機構怎麼運動。">
+<meta property="og:url" content="https://henrychao521.github.io/pc13110-platform/ch3-mechanism/">
+<meta property="og:image" content="https://henrychao521.github.io/pc13110-platform/assets/og/ch3-mechanism.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /分享用 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -32,7 +44,7 @@
     <div class="ch-eyebrow">CHAPTER 3</div>
     <h2>機構與結構的深化探究</h2>
     <p>
-      第 2 章學會「把東西做出來」,本章要學會「確保它做出來不會壞」。從手算靜力學、桁架解算,
+      第 2 章學會「把東西做出來」，本章要學會「確保它做出來不會壞」。從手算靜力學、桁架解算，
       到電腦 FEA 應力分析與機構運動模擬——解鎖那些肉眼看不見的力。
     </p>
     <div class="ch-goals">
@@ -50,19 +62,19 @@
 <script>
 const CH3_MODULES = [
   { id: 'ch3-statics', tag: '3-1', icon: '⚖️', title: '靜力學與自由體圖',
-    desc: '結構分析的第一步——畫出自由體圖,用平衡方程式 ΣF=0、ΣM=0 求出支撐反力。',
+    desc: '結構分析的第一步——畫出自由體圖，用平衡方程式 ΣF=0、ΣM=0 求出支撐反力。',
     feats: ['自由體圖', '平衡方程式', '反力計算器'], link: 'pages/statics.html' },
   { id: 'ch3-truss', tag: '3-1', icon: '🌉', title: '桁架結構解算',
-    desc: 'Pratt、Warren、Howe 三種桁架;用公式 n=b+r−2j 判斷靜定,觀察每根桿件的張力／壓力分布。',
+    desc: 'Pratt、Warren、Howe 三種桁架；用公式 n=b+r−2j 判斷靜定，觀察每根桿件的張力／壓力分布。',
     feats: ['桁架類型', '靜不定判斷', '桿力視覺化'], link: 'pages/truss.html' },
   { id: 'ch3-fea', tag: '3-1', icon: '🔥', title: '電腦輔助結構分析 FEA',
-    desc: '從手算進入電腦模擬。操作 FEA 六步驟,觀察馮·米塞斯應力雲圖,找出結構最脆弱處。',
+    desc: '從手算進入電腦模擬。操作 FEA 六步驟，觀察馮·米塞斯應力雲圖，找出結構最脆弱處。',
     feats: ['FEA 六步驟', '應力雲圖', '最佳化'], link: 'pages/fea.html' },
   { id: 'ch3-mechanism', tag: '3-2', icon: '🎡', title: '機構類型與運動',
     desc: '駕馭運動的藝術。觀察曲柄滑塊、凸輪、齒輪、日內瓦機構如何把一種運動轉換成另一種。',
     feats: ['機構動畫', '運動轉換', '死點分析'], link: 'pages/mechanism.html' },
   { id: 'ch3-ai', tag: '3-3', icon: '🤖', title: 'AI 輔助的機構結構分析',
-    desc: '認識內建智慧功能的 CAE 軟體、生成式設計與 LLM,以及它們在工程分析中的優勢與限制。',
+    desc: '認識內建智慧功能的 CAE 軟體、生成式設計與 LLM，以及它們在工程分析中的優勢與限制。',
     feats: ['生成式設計', '即時模擬', 'AI 的限制'], link: 'pages/ai-analysis.html' },
 ];
 const grid = document.getElementById('moduleGrid');

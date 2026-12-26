@@ -6,6 +6,10 @@ const MIND_KEY  = 'pc13110_ch1_mind';
 const GANTT_KEY = 'pc13110_ch1_gantt';
 let interacted = false;
 
+/* 甘特圖函式庫拖進度圓點時會寫一個它自己忘了宣告的變數，在嚴格模式下會出錯、圓點拖不動。
+   在這裡先宣告成全域變數（一定要用 var），函式庫就寫得進去 */
+var y_on_start = 0;
+
 function markInteracted() {
   if (interacted) return;
   interacted = true;
@@ -21,9 +25,9 @@ function defaultMind() {
       id: 'root', topic: '我的工程專題',
       children: [
         { id: 'b1', topic: '🎯 界定問題', direction: 'left', children: [
-          { id: 'b1a', topic: '使用者是誰?' }, { id: 'b1b', topic: '限制條件（成本/尺寸）' } ] },
+          { id: 'b1a', topic: '使用者是誰？' }, { id: 'b1b', topic: '限制條件（成本/尺寸）' } ] },
         { id: 'b2', topic: '🔍 研究調查', direction: 'right', children: [
-          { id: 'b2a', topic: '既有方案有哪些?' }, { id: 'b2b', topic: '需要的背景知識' } ] },
+          { id: 'b2a', topic: '既有方案有哪些？' }, { id: 'b2b', topic: '需要的背景知識' } ] },
         { id: 'b3', topic: '💡 構思設計', direction: 'left', children: [
           { id: 'b3a', topic: '創意發想' }, { id: 'b3b', topic: 'CAD 草圖' } ] },
         { id: 'b4', topic: '🔧 製作原型', direction: 'right', children: [
@@ -89,7 +93,7 @@ document.getElementById('mDel').addEventListener('click', () => {
   SoundFX && SoundFX.click();
 });
 document.getElementById('mReset').addEventListener('click', () => {
-  if (!confirm('重設為範例心智圖?目前的編輯會消失。')) return;
+  if (!confirm('重設為範例心智圖？目前的編輯會消失。')) return;
   localStorage.removeItem(MIND_KEY);
   initMind();
 });
@@ -108,8 +112,7 @@ function addDays(base, n) {
   d.setDate(d.getDate() + n);
   return ymd(d);
 }
-// Frappe Gantt 把沒有時間的 end 當成「含當天」(會畫到隔天 0 時)：
-// end 寫前一項的最後一天，後一項從隔天開始，長條才不會重疊一天
+// start、end 都寫日期，end 是最後一天（含當天），後一項從隔天開始
 function defaultTasks() {
   const t0 = new Date();
   return [
@@ -124,7 +127,11 @@ function defaultTasks() {
 function loadTasks() {
   try {
     const t = JSON.parse(localStorage.getItem(GANTT_KEY));
-    if (t && t.length) return t;
+    if (t && t.length) {
+      /* 舊版在月檢視拖曳會存成結束日早於開始日，畫出來沒有長條；讀回來時至少留一天 */
+      t.forEach(x => { if (x.end < x.start) x.end = x.start; });
+      return t;
+    }
   } catch (e) {}
   return defaultTasks();
 }
@@ -133,12 +140,42 @@ function saveTasks(tasks) {
 }
 
 let gantt, ganttTasks = loadTasks(), currentView = 'Day';
+/* 函式庫只畫到 end 那一刻：直接給日期字串，最後一天不會畫出來，而且每拖一次就少存一天。
+   所以畫圖時把 end 換成「最後一天的隔天 0 時」（當地時間），存檔仍然存最後一天 */
+function dayAt(str, plus) { const [y, m, d] = String(str).slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d + (plus || 0)); }
+function ganttRows() {
+  return ganttTasks.map(t => ({ id: t.id, name: t.name, progress: t.progress || 0,
+    dependencies: [].concat(t.dependencies || []).join(','), start: dayAt(t.start), end: dayAt(t.end, 1) }));
+}
+/* 月檢視只能看：函式庫在這個檢視把日期捨到每月 1 日，拖一下任務就變成 0 天，後面相依的也一起錯 */
+let monthRedraw = 0;
+function monthReadOnly() {
+  /* 函式庫已經改了自己手上的日期，要整張重畫；相依的任務會連續通知好幾次，只重畫最後一次 */
+  clearTimeout(monthRedraw);
+  monthRedraw = setTimeout(() => {
+    const box = document.querySelector('#ganttBox .gantt-container'), x = box ? box.scrollLeft : 0;
+    renderGantt();
+    const now = document.querySelector('#ganttBox .gantt-container');
+    if (now) now.scrollLeft = x;
+    showToast('月檢視只能看，要改日期請切到日或週', 'warning');
+  }, 0);
+}
 function renderGantt() {
   document.getElementById('ganttBox').innerHTML = '';
-  gantt = new Gantt('#ganttBox', ganttTasks, {
+  gantt = new Gantt('#ganttBox', ganttRows(), {
     view_mode: currentView,
+    readonly: currentView === 'Month',
     readonly_progress: false,
+    language: 'zh-TW',
+    scroll_to: 'start',
+    today_button: false,          /* 會蓋住月份；打開時已經直接捲到第一個任務 */
+    popup: ({ task, set_title, set_subtitle, set_details }) => {
+      const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+      set_title(task.name); set_subtitle('');
+      set_details(`${md(task._start)}～${md(new Date(task._end - 1000))}（${Math.round((task._end - task._start) / 864e5)} 天）<br>進度 ${Math.round(task.progress)}%`);
+    },
     on_date_change: (task, start, end) => {
+      if (currentView === 'Month') { monthReadOnly(); return; }
       const t = ganttTasks.find(x => x.id === task.id);
       if (t) { t.start = start instanceof Date ? ymd(start) : String(start).slice(0, 10);
                t.end = end instanceof Date ? ymd(end) : String(end).slice(0, 10); }
@@ -151,21 +188,80 @@ function renderGantt() {
       saveTasks(ganttTasks); markInteracted();
     },
   });
+  showFirstTask();
+}
+/* 捲到第一個任務，左邊留一點空白（函式庫預設停在最左邊，前面約一個月都是空的） */
+function showFirstTask() {
+  const box = document.querySelector('#ganttBox .gantt-container');
+  const xs = box ? [...box.querySelectorAll('.bar-wrapper .bar')].map(b => +b.getAttribute('x')).filter(Number.isFinite) : [];
+  if (xs.length) box.scrollLeft = Math.max(0, Math.min(...xs) - 24);
 }
 renderGantt();
+
+/* 函式庫只聽滑鼠事件，手指拖不動長條。這裡把單指的水平拖曳轉成滑鼠事件：
+   從長條上開始、而且先往左右移，才當作拖長條；先往上下移就讓頁面照常捲動，空白處左右滑也照常捲甘特圖。
+   靠近右端＝改長度、靠近進度圓點＝改進度，其他地方＝整條移動（手指比把手粗，所以放寬範圍） */
+(function touchDrag() {
+  const box = document.getElementById('ganttBox');
+  let d = null;       /* { el, x, y, on }：按到的元件、起點、是否已經開始拖 */
+  function pick(wrap, x) {
+    const bar = wrap.querySelector('.bar').getBoundingClientRect();
+    const near = Math.min(18, bar.width / 4);
+    const mid = el => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+    const right = wrap.querySelector('.handle.right'), dot = wrap.querySelector('.handle.progress');
+    if (right && Math.abs(x - mid(right)) <= near) return right;
+    if (dot && Math.abs(x - mid(dot)) <= near) return dot;
+    return wrap;
+  }
+  function send(type, x, y) {
+    /* 一律發給一開始按到的元件：拖到別條上面也不會換對象 */
+    d.el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window,
+      clientX: x, clientY: y, buttons: type === 'mouseup' ? 0 : 1 }));
+  }
+  function finish() {
+    if (d && d.on) send('mouseup', d.lx, d.ly);
+    d = null;
+  }
+  box.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) { finish(); return; }
+    const wrap = e.target.closest && e.target.closest('.bar-wrapper');
+    const p = e.touches[0];
+    if (!wrap || currentView === 'Month') { d = null; return; }   /* 月檢視只能看，留給左右捲動 */
+    const el = pick(wrap, p.clientX);
+    d = { el, x: p.clientX, y: p.clientY, lx: p.clientX, ly: p.clientY, on: false };
+  }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!d) return;
+    const p = e.touches[0], dx = Math.abs(p.clientX - d.x), dy = Math.abs(p.clientY - d.y);
+    if (!d.on) {
+      if (dx < 4 && dy < 4) return;
+      if (dy >= dx) { d = null; return; }
+      d.on = true;
+      send('mousedown', d.x, d.y);
+    }
+    if (e.cancelable) e.preventDefault();
+    d.lx = p.clientX; d.ly = p.clientY;
+    send('mousemove', d.lx, d.ly);
+  }, { passive: false });
+  box.addEventListener('touchend', finish);
+  box.addEventListener('touchcancel', finish);
+})();
 
 document.querySelectorAll('.gv').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.gv').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentView = btn.dataset.view;
-    if (gantt && gantt.change_view_mode) gantt.change_view_mode(currentView);
+    if (gantt && gantt.change_view_mode) {
+      gantt.options.readonly = currentView === 'Month';
+      gantt.change_view_mode(currentView); showFirstTask();
+    }
     else renderGantt();
     SoundFX && SoundFX.click();
   });
 });
 document.getElementById('gReset').addEventListener('click', () => {
-  if (!confirm('重設為範例時程?')) return;
+  if (!confirm('重設為範例時程？')) return;
   localStorage.removeItem(GANTT_KEY);
   ganttTasks = defaultTasks();
   renderGantt();
@@ -340,7 +436,7 @@ function renderMatrix() {
   const tfoot = document.createElement('tfoot');
   const fr = document.createElement('tr');
   const fLabel = document.createElement('td');
-  fLabel.colSpan = 2; fLabel.textContent = '加權總分 Σ(權重×評分)';
+  fLabel.colSpan = 2; fLabel.textContent = '加權總分 Σ（權重×評分）';
   fr.appendChild(fLabel);
   totals.forEach(t => {
     const td = document.createElement('td');
@@ -373,7 +469,7 @@ document.getElementById('dmSample').addEventListener('click', () => {
   showToast('已載入範例：自走車底盤材料選擇', 'success');
 });
 document.getElementById('dmReset').addEventListener('click', () => {
-  if (!confirm('清空決策矩陣、回到預設?目前的評分會消失。')) return;
+  if (!confirm('清空決策矩陣、回到預設？目前的評分會消失。')) return;
   localStorage.removeItem(DM_KEY);
   dm = defaultMatrix();
   renderMatrix();

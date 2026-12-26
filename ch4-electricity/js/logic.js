@@ -95,12 +95,12 @@ function refreshLight() {
   const label = bright >= 70 ? '白天' : bright > 45 ? '黃昏' : '夜晚';
   document.getElementById('brightVal').textContent = label;
   document.getElementById('lightStat').innerHTML = `
-    光敏電阻阻值:<b style="font-family:var(--font-mono)">${r.Rcds.toFixed(1)} kΩ</b>
-    （${bright >= 70 ? '光亮→阻值低' : '昏暗→阻值高'})<br>
-    分壓點電壓 V<sub>o</sub>:<b style="font-family:var(--font-mono)">${r.Vo.toFixed(2)} V</b>
-    　(門檻 ${THRESHOLD} V)<br>
+    光敏電阻阻值：<b style="font-family:var(--font-mono)">${r.Rcds.toFixed(1)} kΩ</b>
+    （${bright >= 70 ? '光亮→阻值低' : '昏暗→阻值高'}）<br>
+    分壓點電壓 V<sub>o</sub>：<b style="font-family:var(--font-mono)">${r.Vo.toFixed(2)} V</b>
+    　（門檻 ${THRESHOLD} V）<br>
     <strong style="color:${r.lampOn ? 'var(--warning)' : 'var(--text-muted)'}">
-      路燈狀態:${r.lampOn ? '💡 自動點亮(天色已暗,V<sub>o</sub> 超過門檻)' : '⚫ 熄滅(天色仍亮,V<sub>o</sub> 未達門檻)'}</strong>`;
+      路燈狀態：${r.lampOn ? '💡 自動點亮（天色已暗，V<sub>o</sub> 超過門檻）' : '⚫ 熄滅（天色仍亮，V<sub>o</sub> 未達門檻）'}</strong>`;
 }
 document.getElementById('brightSlider').addEventListener('input', e => { bright = +e.target.value; refreshLight(); });
 window.addEventListener('resize', refreshLight);
@@ -108,23 +108,23 @@ refreshLight();
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '把兩個開關「串聯」在電路中,形成的是哪一種邏輯?',
+  { question: '把兩個開關「串聯」在電路中，形成的是哪一種邏輯？',
     options: [
-      { text: 'AND 邏輯——兩個開關都導通,LED 才會亮', correct: true,
-        explain: '正確。串聯需要每個開關都通,屬於 AND(及)邏輯。' },
+      { text: 'AND 邏輯——兩個開關都導通，LED 才會亮', correct: true,
+        explain: '正確。串聯需要每個開關都通，屬於 AND（及）邏輯。' },
       { text: 'OR 邏輯', correct: false },
       { text: '兩者都不是', correct: false },
     ] },
-  { question: '光敏電阻(CdS)的特性是什麼?',
+  { question: '光敏電阻（CdS）的特性是什麼？',
     options: [
       { text: '阻值固定不變', correct: false },
-      { text: '阻值會隨光線變化:光亮時阻值低、昏暗時阻值高', correct: true,
-        explain: '正確。CdS 的阻值隨環境光改變,是光感應電路的核心元件。' },
+      { text: '阻值會隨光線變化：光亮時阻值低、昏暗時阻值高', correct: true,
+        explain: '正確。CdS 的阻值隨環境光改變，是光感應電路的核心元件。' },
       { text: '光線越亮阻值越高', correct: false },
     ] },
-  { question: '光敏電阻本身不會輸出電壓訊號,要怎麼把它的阻值變化變成電壓變化?',
+  { question: '光敏電阻本身不會輸出電壓訊號，要怎麼把它的阻值變化變成電壓變化？',
     options: [
-      { text: '搭配一顆固定電阻組成「分壓電路」,量測分壓點的電壓', correct: true,
+      { text: '搭配一顆固定電阻組成「分壓電路」，量測分壓點的電壓', correct: true,
         explain: '正確。分壓電路是把感測器的「阻值變化」轉成「電壓變化」的標準做法。' },
       { text: '直接用三用電表測光線', correct: false },
       { text: '把光敏電阻加熱', correct: false },
@@ -179,11 +179,11 @@ function renderQuizQ(i, box) {
   const NOTES = {
     AND:'A、B 同時為 1 時輸出才為 1。',
     OR:'A 或 B 任一為 1 時輸出為 1。',
-    NOT:'單一輸入,輸出為輸入的反相(0↔1)。',
+    NOT:'單一輸入，輸出為輸入的反相（0↔1）。',
     NAND:'AND 的反向。<strong>NAND 是「通用邏輯閘」</strong>——只用 NAND 就能組合出所有其他邏輯閘。',
-    NOR:'OR 的反向。也是通用邏輯閘,只用 NOR 即可組合出所有其他邏輯。',
+    NOR:'OR 的反向。也是通用邏輯閘，只用 NOR 即可組合出所有其他邏輯。',
     XOR:'兩輸入「不同」時為 1。常用於加法器、奇偶位元檢查。',
-    XNOR:'XOR 的反向——兩輸入「相同」時為 1。用於比較器(判斷兩輸入是否相等)。',
+    XNOR:'XOR 的反向——兩輸入「相同」時為 1。用於比較器（判斷兩輸入是否相等）。',
   };
 
   let cur = 'NAND';
@@ -239,7 +239,7 @@ function renderQuizQ(i, box) {
     const Y = g.oneIn ? g.fn(A) : g.fn(A, B);
     svg.innerHTML = gateSvg(cur, Y);
     truthEl.innerHTML = truth(cur);
-    infoEl.innerHTML = `<strong>${g.sym}(${g.fmt})</strong>:${NOTES[cur]}`;
+    infoEl.innerHTML = `<strong>${g.sym}(${g.fmt})</strong>：${NOTES[cur]}`;
     bBtn.style.display = g.oneIn ? 'none' : 'inline-block';
     [...gatesEl.querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.g === cur));
   }
@@ -295,11 +295,11 @@ function renderQuizQ(i, box) {
   /* 每種接法:第二個 NAND 的輸入來源(逐列由 fn 計算,不寫死真值表) */
   const OPTS = {
     inv: { fn: (a, b) => { const m = NAND(a, b); return NAND(m, m); },
-      note: '兩輸入接在一起的 NAND 就是<strong>反相器</strong>:NAND(M,M) = ¬M。第一個 NAND 算出 M = ¬(A·B),再反相一次就變回 A·B——只用 NAND 就拼出了 AND,這就是「通用邏輯閘」的意思。' },
+      note: '兩輸入接在一起的 NAND 就是<strong>反相器</strong>：NAND(M,M) = ¬M。第一個 NAND 算出 M = ¬(A·B)，再反相一次就變回 A·B——只用 NAND 就拼出了 AND，這就是「通用邏輯閘」的意思。' },
     dup: { fn: (a, b) => NAND(a, b),
-      note: '第二個 NAND 沒有用到第一個的輸出 M,只是把 A、B 再做一次 NAND,整體輸出仍是 ¬(A·B)——<strong>等效 NAND</strong>,白白浪費了一個閘。' },
+      note: '第二個 NAND 沒有用到第一個的輸出 M，只是把 A、B 再做一次 NAND，整體輸出仍是 ¬（A·B）——<strong>等效 NAND</strong>，白白浪費了一個閘。' },
     zero: { fn: (a, b) => NAND(NAND(a, b), 0),
-      note: 'NAND 只要任一輸入為 0,輸出必為 1:NAND(M,0) = ¬(M·0) = ¬0 = 1。所以無論 A、B 為何,輸出<strong>恆為 1</strong>,不是 AND。' },
+      note: 'NAND 只要任一輸入為 0，輸出必為 1：NAND(M,0) = ¬(M·0) = ¬0 = 1。所以無論 A、B 為何，輸出<strong>恆為 1</strong>，不是 AND。' },
   };
 
   const LN = 'stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"';
@@ -340,7 +340,7 @@ function renderQuizQ(i, box) {
       <path d="M186 85 H256 V70 H330" ${LN}/>
       <text x="218" y="78" font-size="12" font-weight="700" fill="#6B7280">M</text>
       <path d="M300 142 V100 H330" ${LN}/>
-      <text x="300" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">接 0(低電位)</text>`,
+      <text x="300" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2937">接 0（低電位）</text>`,
   };
   const PLACEHOLDER = `
     <path d="M186 85 H230" ${LN}/>
@@ -370,14 +370,14 @@ function renderQuizQ(i, box) {
     if (!opt) {
       svg.innerHTML = common() + PLACEHOLDER;
       renderTables(null);
-      infoEl.innerHTML = '👆 點上方任一種接法,看看哪一種能讓整體等效 AND。';
+      infoEl.innerHTML = '👆 點上方任一種接法，看看哪一種能讓整體等效 AND。';
       return;
     }
     svg.innerHTML = common() + WIRES[opt];
     const ok = renderTables(OPTS[opt].fn);
     const banner = ok
-      ? '<strong style="color:#166534">✓ 等效 AND!</strong>'
-      : '<strong style="color:#991B1B">✗ 不等效(紅色列是與 AND 不同的地方)。</strong>';
+      ? '<strong style="color:#166534">✓ 等效 AND！</strong>'
+      : '<strong style="color:#991B1B">✗ 不等效（紅色列是與 AND 不同的地方）。</strong>';
     infoEl.innerHTML = banner + OPTS[opt].note;
   }
 

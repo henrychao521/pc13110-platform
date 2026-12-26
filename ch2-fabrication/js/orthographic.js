@@ -89,7 +89,8 @@ function makeViewer(canvas, autoRotate) {
     pol = Math.min(1.5, Math.max(0.15, pol - (e.clientY - ly) * 0.01));
     lx = e.clientX; ly = e.clientY; updateCam();
   });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.min(3, Math.max(0.6, zoom * (1 - e.deltaY * 0.0012))); resize(); }, { passive: false });
+  /* 一般滾輪留給捲頁，按住 Ctrl 或 Command 再滾才縮放 */
+  canvas.addEventListener('wheel', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom = Math.min(3, Math.max(0.6, zoom * (1 - e.deltaY * 0.0012))); resize(); }, { passive: false });
 
   let token = 0;
   function show(id) {
@@ -180,8 +181,8 @@ let qIdx = 0, score = 0, chViewer = null;
 function stemOf(q) {
   const name = LIB.objects[q.obj].name;
   return q.type === 'triplet'
-    ? `觀察立體模型「${name}」,下列哪一組三視圖(上視圖在上、前視圖在下、右側視圖在右)完全正確?`
-    : `觀察立體模型「${name}」,點選正確的「${VIEW_LABEL[q.view]}」`;
+    ? `觀察立體模型「${name}」，下列哪一組三視圖（上視圖在上、前視圖在下、右側視圖在右）完全正確？`
+    : `觀察立體模型「${name}」，點選正確的「${VIEW_LABEL[q.view]}」`;
 }
 if (window.SheetTrack) QUIZ.forEach((q, i) => SheetTrack.register(LOG_PAGE, 'q' + (i + 1),
   { t: 'single', stem: stemOf(q), options: q.options.map(o => o.note), answer: 0 }));
@@ -195,7 +196,7 @@ function buildShell() {
     <div class="panel" style="margin-bottom:10px">
       <div id="chTitle" style="font-size:13px;font-weight:700;margin-bottom:8px"></div>
       <canvas id="chView"></canvas>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">模型會自動旋轉,也可拖曳檢視;<span style="color:#EA580C;font-weight:700">橘色箭頭＝前視方向</span></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">模型會自動旋轉，也可拖曳檢視；<span style="color:#EA580C;font-weight:700">橘色箭頭＝前視方向</span></div>
     </div>
     <div id="chPrompt" style="font-size:12.5px;color:var(--text-muted);margin-bottom:4px"></div>
     <div id="chOptsHost"></div>
@@ -213,15 +214,15 @@ function finish() {
   const area = document.getElementById('challengeArea');
   if (score < PASS_SCORE) {
     area.innerHTML = `<div class="panel" style="text-align:center;border:2px solid var(--warning)">
-      <div style="font-size:30px">💪</div><strong style="font-size:16px">你答對 ${score} / ${QUIZ.length} 題——再多練習!</strong>
-      <p style="font-size:13px;color:var(--text-soft);margin-top:4px">至少答對 ${PASS_SCORE} 題才算完成本模組。先回到上方多轉幾個模型對照三視圖,再挑戰一次。</p>
+      <div style="font-size:30px">💪</div><strong style="font-size:16px">你答對 ${score} / ${QUIZ.length} 題——再多練習！</strong>
+      <p style="font-size:13px;color:var(--text-soft);margin-top:4px">至少答對 ${PASS_SCORE} 題才算完成本模組。先回到上方多轉幾個模型對照三視圖，再挑戰一次。</p>
       <button class="btn btn-primary btn-sm" id="chRetry" style="margin-top:8px">↻ 重新挑戰</button></div>`;
     document.getElementById('chRetry').addEventListener('click', () => { qIdx = 0; score = 0; buildShell(); renderQuestion(); });
     return;
   }
   area.innerHTML = `<div class="panel" style="text-align:center;border:2px solid var(--success)">
-    <div style="font-size:30px">🎉</div><strong style="font-size:16px">挑戰完成!你答對 ${score} / ${QUIZ.length} 題——${score >= 5 ? '太厲害了' : '表現不錯'}!</strong>
-    <p style="font-size:13px;color:var(--text-soft);margin-top:4px">你已能判讀可見線、隱藏線,也分得出上視圖、仰視圖與左右側視圖的位置。</p></div>`;
+    <div style="font-size:30px">🎉</div><strong style="font-size:16px">挑戰完成！你答對 ${score} / ${QUIZ.length} 題——${score >= 5 ? '太厲害了' : '表現不錯'}！</strong>
+    <p style="font-size:13px;color:var(--text-soft);margin-top:4px">你已能判讀可見線、隱藏線，也分得出上視圖、仰視圖與左右側視圖的位置。</p></div>`;
   if (!Progress.isDone('ch2-ortho')) {
     celebrateModule('ch2-ortho', '三視圖與立體模型');
     document.getElementById('nextBtn').classList.add('pop-in');
@@ -231,7 +232,7 @@ function renderQuestion() {
   if (qIdx >= QUIZ.length) return finish();
   const q = QUIZ[qIdx], qi = qIdx;
   document.getElementById('chTitle').innerHTML =
-    `第 ${qi + 1} / ${QUIZ.length} 題　<span class="lvl-badge lvl-${q.level}">難度:${q.level}</span>　請觀察這個立體模型:`;
+    `第 ${qi + 1} / ${QUIZ.length} 題　<span class="lvl-badge lvl-${q.level}">難度：${q.level}</span>　請觀察這個立體模型：`;
   chViewer.show(q.obj);
   setTimeout(() => chViewer.resize(), 60);
   const host = document.getElementById('chOptsHost'), fb = document.getElementById('chFeedback');
@@ -272,7 +273,7 @@ function renderQuestion() {
       if (ok) score++;
       logAnswer(qi, ok, oi);
       if (typeof SoundFX !== 'undefined') (ok ? SoundFX.success : SoundFX.error)();
-      fb.innerHTML = (ok ? '<span style="color:var(--success);font-weight:700">✓ 答對了!</span> '
+      fb.innerHTML = (ok ? '<span style="color:var(--success);font-weight:700">✓ 答對了！</span>'
         : `<span style="color:var(--danger);font-weight:700">✗ 不對。</span>你選的是「${o.note}」。綠框才是正解。 `) +
         `<span style="color:var(--text-soft)">${q.why}</span>`;
       fb.appendChild(document.createElement('br'));
@@ -281,7 +282,7 @@ function renderQuestion() {
     wrap.appendChild(el);
   });
   document.getElementById('chPrompt').textContent = q.type === 'triplet'
-    ? '▾ 下列哪一組三視圖完全正確?（每組依第三角法排列）'
+    ? '▾ 下列哪一組三視圖完全正確？（每組依第三角法排列）'
     : `▾ 點選正確的「${VIEW_LABEL[q.view]}」`;
   host.appendChild(wrap);
 }

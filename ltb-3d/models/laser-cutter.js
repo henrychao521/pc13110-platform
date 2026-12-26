@@ -53,6 +53,9 @@ const SLOPE_Z0 = 220; // 上緣斜坡起點 Z
 const SLOPE_Y0 = 290; // 上緣斜坡起點 Y
 const SLOPE_Y1 = 165; // 正面斜坡終點 Y
 
+const DECK_T = 12;             // 後方與右側上蓋板的厚度
+const DECK_Y = BODY_H - DECK_T; // 278：後牆與隔牆做到這個高度，蓋板平放在上面
+
 const BAY_DIV_X = 290;  // 加工區與右側電控區隔牆中心 X
 const REAR_DIV_Z = -187; // 後方雷射管室與加工區隔牆中心 Z
 
@@ -68,6 +71,8 @@ const BED_BOT_Y = BED_TOP_Y - BED_H; // 104
 
 // 光路與移動極限座標
 const BEAM_Y = 238;
+const LENS_Y = 174; // 聚焦鏡片中心高度，光束過了這裡才開始收細
+const BEAM_PASS_R = 4; // 光束（半徑 1.6）垂直穿過的中孔半徑，四周各留 2.4 mm
 const TUBE_Z = -262;
 const TUBE_OUT_X = -350;
 const TUBE_END_X = 270;
@@ -93,20 +98,20 @@ export const meta = {
   sizeIgnores: ['exhaust', 'beam'],
   controls: [
     { key: 'px', label: '雷射頭左右', min: 0, max: 1, step: 0.01, value: 0.5, unit: '' },
-    { key: 'pz', label: '橫樑前後', min: 0, max: 1, step: 0.01, value: 0.5, unit: '' }
+    { key: 'pz', label: '橫梁前後', min: 0, max: 1, step: 0.01, value: 0.5, unit: '' }
   ],
   parts: [
     {
       key: 'body',
       label: '機身',
       desc: '中空金屬外殼與底座，支撐內部機構並隔絕雷射與煙塵。',
-      ex: [0, 0, 0]
+      ex: [0, 0, 0], pin: [269.7, 181.2, 315.9]
     },
     {
       key: 'lid',
       label: '防護蓋',
       desc: '上掀式橘棕色透明安全蓋，可觀察加工並阻隔散射雷射光。',
-      ex: [0, 660, 0]
+      ex: [0, 840, 0]         // 抬得比反射鏡和光路高很多，不然它們看起來像裝在防護蓋裡
     },
     {
       key: 'bed',
@@ -118,24 +123,24 @@ export const meta = {
       key: 'tube',
       label: '雷射管',
       desc: '機身後方的玻璃放電管，內部充氣通電後產生高能量雷射光。',
-      ex: [0, 260, -280]
+      ex: [0, 330, -180]
     },
     {
       key: 'mirrors',
       label: '反射鏡',
       desc: '三片 45 度反光鏡，將雷射管發出的光束依序轉向雷射頭。',
-      ex: [0, 540, 0]
+      ex: [0, 500, 0], pin: [-383.3, 223.3, -248]         // 和光路抬一樣高，光束才對得到鏡面
     },
     {
       key: 'gantry',
-      label: '橫樑',
-      desc: '可沿機身前後移動的金屬軌道樑，帶動雷射頭完成 Y 軸定位。',
+      label: '橫梁',
+      desc: '可沿機身前後移動的金屬軌道梁，帶動雷射頭完成 Y 軸定位。',
       ex: [0, 260, 0]
     },
     {
       key: 'head',
       label: '雷射頭',
-      desc: '沿橫樑左右滑動，內有聚焦鏡將光束聚成細點並從噴嘴吹氣。',
+      desc: '沿橫梁左右滑動，內有聚焦鏡將光束聚成細點並從噴嘴吹氣。',
       ex: [0, 380, 0]
     },
     {
@@ -148,13 +153,20 @@ export const meta = {
       key: 'panel',
       label: '控制面板',
       desc: '含螢幕、方向鍵與紅色緊急停止鈕，用來操作機器與急停斷電。',
-      ex: [0, 0, 260]
+      ex: [0, 191, 184]      // 沿著斜面的法線方向取下，不會碰到機身
     },
     {
       key: 'exhaust',
       label: '排煙口',
       desc: '位於機身後方，連接抽風管把切割時產生的煙霧與氣味排出。',
-      ex: [0, 0, -240]
+      ex: [0, 0, -240], pin: [38.9, 45, 0]
+    },
+    {
+      key: 'tubecover',
+      label: '雷射管蓋板',
+      desc: '蓋住後方的雷射管，擋住漏光，也避免手碰到高壓接頭，維修時才打開。',
+      ex: [0, 460, -400],
+      pin: [250, 290, -300]  // 圖號指右端：中間那一段拆到一半時會被防護蓋擋住
     }
   ]
 };
@@ -280,7 +292,7 @@ export function build(THREE) {
     const louverGeo = new THREE.BoxGeometry(3, 5, 92);
     for (let i = 0; i < 6; i++) {
       const louver = new THREE.Mesh(louverGeo, darkMetalMat);
-      louver.position.set(-HALF_W + 1.5, 105 + i * 16, -40);
+      louver.position.set(-HALF_W + 0.5, 105 + i * 16, -40); // 比側板凸出 1 mm，兩面不重疊
       group.add(louver);
     }
 
@@ -291,9 +303,9 @@ export function build(THREE) {
     group.add(powerPlate);
 
     // 後方外牆（挖出排煙口圓孔，讓排煙口拆開後看得到中空通道）
-    const rearWallShape = createRoundedRectShape(BODY_W - WALL_T * 2, BODY_H - FOOT_H - BASE_T, 1);
+    const rearWallShape = createRoundedRectShape(BODY_W - WALL_T * 2, DECK_Y - FOOT_H - BASE_T, 1);
     const rearHole = new THREE.Path();
-    const rearCenterY = (FOOT_H + BASE_T + BODY_H) / 2; // 158
+    const rearCenterY = (FOOT_H + BASE_T + DECK_Y) / 2; // 152
     rearHole.absarc(EXHAUST_X, EXHAUST_Y - rearCenterY, EXHAUST_R, 0, Math.PI * 2, true);
     rearWallShape.holes.push(rearHole);
 
@@ -315,7 +327,7 @@ export function build(THREE) {
 
     const trimGeo = new THREE.BoxGeometry(BODY_W - WALL_T * 2, 18, 3);
     const frontTrim = new THREE.Mesh(trimGeo, accentMat);
-    frontTrim.position.set(0, FOOT_H + BASE_T + 14, HALF_D - 1.5);
+    frontTrim.position.set(0, FOOT_H + BASE_T + 14, HALF_D - 0.5); // 飾條貼在板面外，凸出 1 mm；切齊的話兩個面會互相閃爍
     group.add(frontTrim);
 
     // 加工區與右側電控室的內部隔牆
@@ -333,21 +345,21 @@ export function build(THREE) {
 
     // 右側電控區上方蓋板（控制面板後方）
     const rightDeckW = HALF_W - WALL_T - (BAY_DIV_X + DIVIDER_T / 2);
-    const rightDeckD = SLOPE_Z0 - (-HALF_D + REAR_WALL_T);
-    const rightDeckGeo = new THREE.BoxGeometry(rightDeckW, 12, rightDeckD);
+    const rightDeckD = SLOPE_Z0 + HALF_D;
+    const rightDeckGeo = new THREE.BoxGeometry(rightDeckW, DECK_T, rightDeckD);
     const rightDeck = new THREE.Mesh(rightDeckGeo, shellMat);
     rightDeck.position.set(
       BAY_DIV_X + DIVIDER_T / 2 + rightDeckW / 2,
-      SLOPE_Y0 - 6,
-      (-HALF_D + REAR_WALL_T + SLOPE_Z0) / 2
+      DECK_Y + DECK_T / 2,
+      (SLOPE_Z0 - HALF_D) / 2
     );
     group.add(rightDeck);
 
     // 後方雷射管室隔牆（左側挖出第 1 反射鏡光束穿過孔）
     const tubeDivW = BAY_DIV_X - DIVIDER_T / 2 - (-HALF_W + WALL_T); // 713
     const tubeDivCX = (-HALF_W + WALL_T + BAY_DIV_X - DIVIDER_T / 2) / 2; // -73.5
-    const tubeDivH = BODY_H - 6 - (FOOT_H + BASE_T); // 258
-    const tubeDivCY = (FOOT_H + BASE_T + BODY_H - 6) / 2; // 155
+    const tubeDivH = DECK_Y - (FOOT_H + BASE_T); // 252
+    const tubeDivCY = (FOOT_H + BASE_T + DECK_Y) / 2; // 152
     const tubeDivShape = createRoundedRectShape(tubeDivW, tubeDivH, 1);
     const beamPassHole = new THREE.Path();
     beamPassHole.absarc(BEAM_X_LEFT - tubeDivCX, BEAM_Y - tubeDivCY, 15, 0, Math.PI * 2, true);
@@ -361,18 +373,6 @@ export function build(THREE) {
     const tubeDiv = new THREE.Mesh(tubeDivGeo, darkMetalMat);
     tubeDiv.position.set(tubeDivCX, tubeDivCY, REAR_DIV_Z - DIVIDER_T / 2);
     group.add(tubeDiv);
-
-    // 後方雷射管室上蓋（含前後通風槽，涵蓋加工區後側至機背）
-    const rearCoverW = BAY_DIV_X + DIVIDER_T / 2 - (-HALF_W + WALL_T);
-    const rearCoverD = REAR_DIV_Z + DIVIDER_T / 2 - (-HALF_D + REAR_WALL_T);
-    const rearCoverGeo = new THREE.BoxGeometry(rearCoverW, 12, rearCoverD);
-    const rearCover = new THREE.Mesh(rearCoverGeo, shellMat);
-    rearCover.position.set(
-      (-HALF_W + WALL_T + BAY_DIV_X + DIVIDER_T / 2) / 2,
-      BODY_H - 6,
-      (-HALF_D + REAR_WALL_T + REAR_DIV_Z + DIVIDER_T / 2) / 2
-    );
-    group.add(rearCover);
 
     // 雷射管室內部兩座管座支撐柱 + 第 1 反射鏡立柱
     const tubeStandGeo = new THREE.BoxGeometry(24, 184, 34);
@@ -415,7 +415,7 @@ export function build(THREE) {
     // 加工區左右 Y 軸線性滑軌與傳動皮帶（固定在機身內側壁）
     const railLen = 470;
     const railCenterZ = WORK_CZ;
-    const yRailGeo = new THREE.BoxGeometry(14, 14, railLen);
+    const yRailGeo = new THREE.BoxGeometry(14, 14, railLen - 4); // 兩端各短 2 mm，端面不和底座切齊
     const yBaseGeo = new THREE.BoxGeometry(22, 16, railLen);
     for (const rx of [-414, 268]) {
       const rBase = new THREE.Mesh(yBaseGeo, darkMetalMat);
@@ -427,11 +427,16 @@ export function build(THREE) {
       group.add(rail);
     }
 
-    // Y 軸步進馬達與同步輪
+    // Y 軸步進馬達裝在隔牆的電控室那一側（不占加工區，平台才拿得出來），出力軸穿過隔牆接到同步輪
     const yMotorGeo = new THREE.BoxGeometry(42, 42, 42);
     const yMotor = new THREE.Mesh(yMotorGeo, darkMetalMat);
-    yMotor.position.set(252, 168, -148);
+    yMotor.position.set(BAY_DIV_X + DIVIDER_T / 2 + 21, 182, -152);
     group.add(yMotor);
+    const yShaftGeo = new THREE.CylinderGeometry(3, 3, 34, 24);
+    yShaftGeo.rotateZ(Math.PI / 2);
+    const yShaft = new THREE.Mesh(yShaftGeo, railMat);
+    yShaft.position.set(284, 182, -152);
+    group.add(yShaft);
 
     const pulleyGeo = new THREE.CylinderGeometry(12, 12, 10, 32);
     pulleyGeo.rotateZ(Math.PI / 2);
@@ -450,6 +455,18 @@ export function build(THREE) {
       group.add(belt);
     }
 
+    return group;
+  }
+
+  // 11. 雷射管蓋板（tubecover）：平放在後牆與隔牆上緣，拿開才碰得到雷射管
+  function buildTubeCover() {
+    const group = new THREE.Group();
+    group.name = 'tubecover';
+    const mat = new THREE.MeshStandardMaterial({ color: COLORS.chassisCream, metalness: 0.65, roughness: 0.36 });
+    const x0 = -HALF_W + WALL_T, x1 = BAY_DIV_X + DIVIDER_T / 2, z1 = REAR_DIV_Z + DIVIDER_T / 2;
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, DECK_T, z1 + HALF_D), mat);
+    plate.position.set((x0 + x1) / 2, DECK_Y + DECK_T / 2, (z1 - HALF_D) / 2);
+    group.add(plate);
     return group;
   }
 
@@ -572,8 +589,10 @@ export function build(THREE) {
     group.add(frontLip);
 
     // 頂面透明橘棕色大視窗（上表面在 y = 380）
-    const topGlassD = zSlopeStart - 12 - (zBackTop + 16);
-    const topGlassGeo = new THREE.BoxGeometry(innerW, 4, topGlassD);
+    // 視窗四邊比框內縮 0.5 mm，端面和黑框內側不搶同一個平面
+    const glassW = innerW - 1;
+    const topGlassD = zSlopeStart - 12 - (zBackTop + 16) - 1;
+    const topGlassGeo = new THREE.BoxGeometry(glassW, 4, topGlassD);
     const topGlass = new THREE.Mesh(topGlassGeo, acrylicMat);
     topGlass.position.set(lidCX, yTop - 2, (zBackTop + 16 + zSlopeStart - 12) / 2);
     group.add(topGlass);
@@ -583,7 +602,7 @@ export function build(THREE) {
     const slopeDY = yTop - 4 - (yFrontLip + 15);
     const slopeLen = Math.hypot(slopeDZ, slopeDY);
     const slopeAngle = Math.atan2(slopeDY, slopeDZ);
-    const frontGlassGeo = new THREE.BoxGeometry(innerW, 4, slopeLen);
+    const frontGlassGeo = new THREE.BoxGeometry(glassW, 4, slopeLen);
     const frontGlass = new THREE.Mesh(frontGlassGeo, acrylicMat);
     frontGlass.position.set(
       lidCX,
@@ -783,6 +802,16 @@ export function build(THREE) {
     return group;
   }
 
+  // 讓光束穿過的環：中間是 BEAM_PASS_R 的通孔，轉角的點重複一次才不會被磨成圓邊
+  function createBeamRingGeo(outerR, height) {
+    const h = height / 2;
+    const corners = [[BEAM_PASS_R, -h], [outerR, -h], [outerR, h], [BEAM_PASS_R, h], [BEAM_PASS_R, -h]];
+    const pts = corners.flatMap(([r, y], i) =>
+      (i === 0 || i === corners.length - 1 ? [0] : [0, 1]).map(() => new THREE.Vector2(r, y))
+    );
+    return new THREE.LatheGeometry(pts, 36);
+  }
+
   // 建立單組反射鏡機構（含底座、鏡框、微調螺絲與金色高反射鏡面）
   function createMirrorAssembly(mountMat, ringMat, mirrorMat, screwMat) {
     const unit = new THREE.Group();
@@ -864,9 +893,10 @@ export function build(THREE) {
     const m3 = new THREE.Group();
     m3.position.set(WORK_CX, BEAM_Y, WORK_CZ);
 
-    const m3RingGeo = new THREE.CylinderGeometry(13, 13, 4, 36);
+    // 鏡座是有中孔的環，光束從孔裡往下走；底面 y = 224，正好坐在雷射頭的承托環上
+    const m3RingGeo = createBeamRingGeo(13, 4);
     const m3Ring = new THREE.Mesh(m3RingGeo, mountMat);
-    m3Ring.position.set(0, -13, 0);
+    m3Ring.position.set(0, -12, 0);
     m3.add(m3Ring);
 
     const m3Holder = new THREE.Group();
@@ -914,10 +944,10 @@ export function build(THREE) {
       roughness: 0.82
     });
 
-    const beamLeft = -376;
-    const beamRight = 248;
-    const beamLen = beamRight - beamLeft; // 624
-    const beamCX = (beamLeft + beamRight) / 2; // -64
+    const beamLeft = -374; // 兩端剛好頂到左右滑座
+    const beamRight = 244;
+    const beamLen = beamRight - beamLeft; // 618
+    const beamCX = (beamLeft + beamRight) / 2; // -65
 
     // 主鋁擠型橫樑（位於光路後方 z_local = -50 .. -22）
     const mainBeamGeo = new THREE.BoxGeometry(beamLen, 32, 28);
@@ -932,21 +962,26 @@ export function build(THREE) {
     group.add(xRail);
 
     // 左側 Y 軸滑座平台（向前延伸支撐第 2 反射鏡底座）
-    const leftCarriageGeo = new THREE.BoxGeometry(40, 36, 70);
-    const leftCarriage = new THREE.Mesh(leftCarriageGeo, carriageMat);
-    leftCarriage.position.set(-394, 204, -21);
+    // 底面開槽騎在導軌上（導軌 14 mm 寬、頂面 y = 199），往上就能拿起來
+    const saddle = (x0, x1, depth) => {
+      const s = new THREE.Shape(), top = 222, bot = 186, slot = 199.5;
+      s.moveTo(x0, top);
+      for (const [a, b] of [[-421.5, -406.5], [260.5, 275.5]]) {
+        if (b < x0 || a > x1) continue;
+        if (a > x0) { s.lineTo(x0, bot); s.lineTo(a, bot); s.lineTo(a, slot); } else s.lineTo(x0, slot);
+        if (b < x1) { s.lineTo(b, slot); s.lineTo(b, bot); s.lineTo(x1, bot); } else s.lineTo(x1, slot);
+      }
+      s.lineTo(x1, top); s.closePath();
+      return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false });
+    };
+    const leftCarriage = new THREE.Mesh(saddle(-414, -374, 70), carriageMat);
+    leftCarriage.position.set(0, 0, -56);
     group.add(leftCarriage);
 
     // 右側 Y 軸滑座與 X 軸步進馬達
-    const rightCarriageGeo = new THREE.BoxGeometry(32, 36, 62);
-    const rightCarriage = new THREE.Mesh(rightCarriageGeo, carriageMat);
-    rightCarriage.position.set(260, 204, -25);
+    const rightCarriage = new THREE.Mesh(saddle(244, 279, 62), carriageMat);
+    rightCarriage.position.set(0, 0, -56);
     group.add(rightCarriage);
-
-    const xMotorGeo = new THREE.BoxGeometry(32, 34, 34);
-    const xMotor = new THREE.Mesh(xMotorGeo, carriageMat);
-    xMotor.position.set(258, 204, -36);
-    group.add(xMotor);
 
     // X 軸左右同步輪與皮帶
     const xPulleyGeo = new THREE.CylinderGeometry(9, 9, 8, 32);
@@ -993,18 +1028,19 @@ export function build(THREE) {
     });
 
     // 後側 X 軸滑座（夾持橫樑導軌 z = -19）
-    const sliderGeo = new THREE.BoxGeometry(40, 26, 12);
+    const sliderGeo = new THREE.BoxGeometry(40, 26, 9);
     const slider = new THREE.Mesh(sliderGeo, bodyMat);
-    slider.position.set(0, 206, -13);
+    slider.position.set(0, 206, -11.5); // 背面 z = -16，貼著導軌正面
     group.add(slider);
 
-    // 連接臂與上方第 3 反射鏡承托環
-    const neckGeo = new THREE.BoxGeometry(28, 20, 14);
+    // 連接臂（前緣停在 z = -4，讓光束從它前面通過）與上方第 3 反射鏡承托環
+    const neckGeo = new THREE.BoxGeometry(28, 20, 8);
     const neck = new THREE.Mesh(neckGeo, redMat);
-    neck.position.set(0, 212, -5);
+    neck.position.set(0, 212, -8);
     group.add(neck);
 
-    const topCollarGeo = new THREE.CylinderGeometry(14, 14, 4, 36);
+    // 承托環中間要留孔，第 3 鏡轉下來的光束才進得了鏡筒
+    const topCollarGeo = createBeamRingGeo(14, 4);
     const topCollar = new THREE.Mesh(topCollarGeo, bodyMat);
     topCollar.position.set(0, 222, 0);
     group.add(topCollar);
@@ -1101,15 +1137,20 @@ export function build(THREE) {
     seg3.rotation.z = -Math.PI / 2;
     group.add(seg3);
 
-    // 第 4 段：第 3 反射鏡 (y=238) -> 平台工件表面 (y=128)
-    const seg4Len = BEAM_Y - BED_TOP_Y;
-    const seg4 = new THREE.Mesh(unitCylGeo, beamMat);
-    seg4.scale.y = seg4Len;
-    seg4.position.set(WORK_CX, (BEAM_Y + BED_TOP_Y) / 2, WORK_CZ);
+    // 第 4 段：第 3 反射鏡 (y=238) -> 聚焦鏡 (y=174) 一樣粗；過了聚焦鏡收成細點，落在平台工件表面 (y=128)
+    const seg4 = new THREE.Group();
+    const toLens = new THREE.Mesh(unitCylGeo, beamMat);
+    toLens.scale.y = BEAM_Y - LENS_Y;
+    toLens.position.y = (BEAM_Y + LENS_Y) / 2;
+    const focusGeo = new THREE.CylinderGeometry(1.6, 0.4, LENS_Y - BED_TOP_Y, 32);
+    const toFocus = new THREE.Mesh(focusGeo, beamMat);
+    toFocus.position.y = (LENS_Y + BED_TOP_Y) / 2;
+    seg4.add(toLens, toFocus);
+    seg4.position.set(WORK_CX, 0, WORK_CZ);
     group.add(seg4);
 
-    // 工件表面雷射聚焦光點
-    const spotGeo = new THREE.CylinderGeometry(3.5, 3.5, 1.2, 32);
+    // 工件表面雷射聚焦光點（實際約 0.1 mm，放大到看得見，但仍比鏡前的光束細）
+    const spotGeo = new THREE.CylinderGeometry(1.0, 1.0, 1.2, 32);
     const spot = new THREE.Mesh(spotGeo, spotMat);
     spot.position.set(WORK_CX, BED_TOP_Y + 0.4, WORK_CZ);
     group.add(spot);
@@ -1296,16 +1337,16 @@ export function build(THREE) {
       group.add(bolt);
     }
 
-    // 中空圓形排風管口（含尾端接管束環凸緣）
+    // 中空圓形排風管口（含尾端接管束環凸緣；管口比法蘭正面縮 1 mm，不搶同一個平面）
     const collarPts = [
-      new THREE.Vector2(EXHAUST_R, 0),
-      new THREE.Vector2(50, 0),
+      new THREE.Vector2(EXHAUST_R, 1),
+      new THREE.Vector2(50, 1),
       new THREE.Vector2(50, 50),
       new THREE.Vector2(53, 53),
       new THREE.Vector2(53, 57),
       new THREE.Vector2(50, 60),
       new THREE.Vector2(EXHAUST_R, 60),
-      new THREE.Vector2(EXHAUST_R, 0)
+      new THREE.Vector2(EXHAUST_R, 1)
     ];
     const collarGeo = new THREE.LatheGeometry(collarPts, 40);
     collarGeo.rotateX(-Math.PI / 2);
@@ -1346,8 +1387,9 @@ export function build(THREE) {
   const { group: beam, seg2, seg3, seg4, spot } = buildBeam();
   const panel = buildPanel();
   const exhaust = buildExhaust();
+  const tubecover = buildTubeCover();
 
-  root.add(body, lid, bed, tube, mirrors, gantry, head, beam, panel, exhaust);
+  root.add(body, lid, bed, tube, mirrors, gantry, head, beam, panel, exhaust, tubecover);
 
   const parts = {
     body,
@@ -1359,7 +1401,8 @@ export function build(THREE) {
     head,
     beam,
     panel,
-    exhaust
+    exhaust,
+    tubecover
   };
 
   // 記錄各材質原始自發光值，供 highlight() 安全還原
@@ -1399,7 +1442,7 @@ export function build(THREE) {
     seg3.scale.y = len3;
     seg3.position.set((BEAM_X_LEFT + headX) / 2, BEAM_Y, headZ);
 
-    seg4.position.set(headX, (BEAM_Y + BED_TOP_Y) / 2, headZ);
+    seg4.position.set(headX, 0, headZ);
     spot.position.set(headX, BED_TOP_Y + 0.4, headZ);
   }
 

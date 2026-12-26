@@ -18,8 +18,8 @@ function makeHole(group) {
     if (typeof SoundFX !== 'undefined') SoundFX.click();
     if (!exploredSet.has(group)) { exploredSet.add(group); exploredHoles++; }
     let msg;
-    if (group.startsWith('rail')) msg = '這是<strong>電源軌</strong>——橫向相通,通常接正電源或接地(有些麵包板的電源軌在中間斷成兩段,紅藍線中斷處要拉跳線跨接)。';
-    else msg = '這是<strong>中間區的一直行</strong>——縱向 5 個孔相通;上下兩半(a–e 與 f–j)被中央溝槽隔開,互不相通。';
+    if (group.startsWith('rail')) msg = '這是<strong>電源軌</strong>——橫向相通，通常接正電源或接地（有些麵包板的電源軌在中間斷成兩段，紅藍線中斷處要拉跳線跨接）。';
+    else msg = '這是<strong>中間區的一直行</strong>——縱向 5 個孔相通；上下兩半（a–e 與 f–j）被中央溝槽隔開，互不相通。';
     document.getElementById('bbNote').innerHTML = '🔆 已標亮相通的孔。' + msg;
   });
   return h;
@@ -62,24 +62,24 @@ document.getElementById('bbNote').textContent = '👆 點任一個孔試試看�
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '要剝除電線的絕緣外皮、露出內部銅導體,應該用哪種工具?',
+  { question: '要剝除電線的絕緣外皮、露出內部銅導體，應該用哪種工具？',
     options: [
       { text: '尖嘴鉗', correct: false },
-      { text: '剝線鉗(並依線徑選擇正確孔位)', correct: true,
-        explain: '正確。剝線鉗專門剝除絕緣外皮,要依線徑選孔位以免剪斷銅線。' },
+      { text: '剝線鉗（並依線徑選擇正確孔位）', correct: true,
+        explain: '正確。剝線鉗專門剝除絕緣外皮，要依線徑選孔位以免剪斷銅線。' },
       { text: '電烙鐵', correct: false },
     ] },
-  { question: '用三用電表量測一個大小未知的物理量時,正確做法是?',
+  { question: '用三用電表量測一個大小未知的物理量時，正確做法是？',
     options: [
       { text: '直接用最小範圍量測', correct: false },
-      { text: '先用大範圍,再逐步往小範圍檢測,以免損壞電表', correct: true,
-        explain: '正確。從大範圍往小範圍量,可避免量測值超出範圍而燒毀電表。' },
+      { text: '先用大範圍，再逐步往小範圍檢測，以免損壞電表', correct: true,
+        explain: '正確。從大範圍往小範圍量，可避免量測值超出範圍而燒毀電表。' },
       { text: '隨便選一個檔位都可以', correct: false },
     ] },
-  { question: '關於麵包板的連通,下列何者正確?',
+  { question: '關於麵包板的連通，下列何者正確？',
     options: [
-      { text: '中間區每一直行的 5 個孔縱向相通,上下兩半(a–e 與 f–j)互不相通', correct: true,
-        explain: '正確。中間區縱向 5 孔一組相通;電源軌則是橫向相通(部分麵包板在中間斷開)。' },
+      { text: '中間區每一直行的 5 個孔縱向相通，上下兩半（a–e 與 f–j）互不相通', correct: true,
+        explain: '正確。中間區縱向 5 孔一組相通；電源軌則是橫向相通（部分麵包板在中間斷開）。' },
       { text: '整塊麵包板的所有孔全部相通', correct: false },
       { text: '麵包板的孔位之間完全不相通', correct: false },
     ] },
@@ -194,24 +194,24 @@ function renderQuizQ(i, box) {
       const pos = { A: 0, D: 0, B: R1, C: R1 + R2 };
       raw = Math.abs(pos[pR] - pos[pB]); unit = 'Ω';
       msg = raw === 0
-        ? `${pR}–${pB} 之間只有導線 → 0Ω`
-        : `${pR}–${pB} 之間電阻 = <strong>${raw} Ω</strong>。電阻檔一定要先<strong>關電源／拔電池</strong>再量(本模擬已先拔除)。`;
+        ? `${pR}–${pB} 之間只有導線 → 0 Ω`
+        : `${pR}–${pB} 之間電阻 = <strong>${raw} Ω</strong>。電阻檔一定要先<strong>關電源／拔電池</strong>再量（本模擬已先拔除）。`;
     } else {
       const pair = [pR, pB].sort().join('');
       if (pair === 'AD') {
         raw = I_LOOP_mA * (pR === 'A' ? 1 : -1); unit = 'mA';
-        msg = `✅ 正確串接:迴路在 A–D 打開,電表跨在斷點兩端,電流「穿過」電表。I = 9V ÷ (4.7+10)kΩ = <strong>${Math.abs(raw).toFixed(3)} mA</strong>`
-          + (pR === 'A' ? '' : '<br>讀數為負:紅黑棒接反了,電流從黑棒流進電表。');
+        msg = `✅ 正確串接：迴路在 A–D 打開，電表跨在斷點兩端，電流「穿過」電表。I = 9V ÷ (4.7+10)kΩ = <strong>${Math.abs(raw).toFixed(3)} mA</strong>`
+          + (pR === 'A' ? '' : '<br>讀數為負：紅黑棒接反了，電流從黑棒流進電表。');
       } else if (pair === 'AC') {
         dispEl.textContent = 'FUSE'; uEl.textContent = '';
-        note.innerHTML = '⛔ <strong>短路!</strong>電流檔內阻幾乎為零,紅黑棒跨在電池兩端(A、C)等於把正負極直接接通——真實電表會瞬間大電流、<strong>燒斷保險絲</strong>。電流檔要跨在迴路的<strong>斷點</strong>(A–D)兩端。';
+        note.innerHTML = '⛔ <strong>短路！</strong>電流檔內阻幾乎為零，紅黑棒跨在電池兩端（A、C）等於把正負極直接接通——真實電表會瞬間大電流、<strong>燒斷保險絲</strong>。電流檔要跨在迴路的<strong>斷點</strong>（A–D）兩端。';
         return;
       } else if (pair === 'AB') {
         raw = VBAT / R2 * 1000 * (pR === 'A' ? 1 : -1); unit = 'mA';
-        msg = `⚠ 電表並接在 A–B:它幾乎零電阻,把 R1 繞過去了,量到的 ${Math.abs(raw).toFixed(3)} mA <strong>不是原電路的電流</strong>。電流檔要跨在斷點 A–D 兩端。`;
+        msg = `⚠ 電表並接在 A–B：它幾乎零電阻，把 R1 繞過去了，量到的 ${Math.abs(raw).toFixed(3)} mA <strong>不是原電路的電流</strong>。電流檔要跨在斷點 A–D 兩端。`;
       } else {
         raw = 0; unit = 'mA';
-        msg = '迴路已在 A–D 打開,這兩點之間沒有電流流過電表 → 0。量電流要把電表<strong>串接</strong>在斷點 A–D 兩端。';
+        msg = '迴路已在 A–D 打開，這兩點之間沒有電流流過電表 → 0。量電流要把電表<strong>串接</strong>在斷點 A–D 兩端。';
       }
     }
     const [txt, u] = fmt(raw, unit);

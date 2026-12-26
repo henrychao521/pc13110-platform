@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>接電路 ｜ PC13110 遊樂區</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕹️%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -48,7 +49,7 @@
   <span>最佳 <b id="best">—</b></span>
 </div>
 <canvas id="cv" width="340" height="340" role="img" aria-label="接電路遊戲畫面"></canvas>
-<div class="msg" id="msg">點格子旋轉電線,把 🔋 電池接到 💡 燈泡!</div>
+<div class="msg" id="msg">點格子旋轉電線，把 🔋 電池接到 💡 燈泡！</div>
 <div class="note">ℹ️ 遊戲裡每條線代表來回兩條導線，真實電路要形成迴路（從電池正極出發、經過燈泡、再回到負極）燈泡才會亮。</div>
 <button id="restart">換一題</button>
 
@@ -62,7 +63,7 @@ const BEST_KEY = 'pc13110_circuit_best';
 let grid, battery, bulb, moves, won;
 let best = +(localStorage.getItem(BEST_KEY) || 0);
 document.getElementById('best').textContent = best || '—';
-document.getElementById('msg').textContent = '點格子旋轉電線,把 🔋 電池接到 💡 燈泡!';
+document.getElementById('msg').textContent = '點格子旋轉電線，把 🔋 電池接到 💡 燈泡！';
 
 const rot1 = m => ((m << 1) | (m >> 3)) & 15;
 
@@ -131,7 +132,7 @@ function newPuzzle() {
   }
   moves = 0; won = false;
   document.getElementById('moves').textContent = 0;
-  document.getElementById('msg').textContent = '點格子旋轉電線,把 🔋 電池接到 💡 燈泡!';
+  document.getElementById('msg').textContent = '點格子旋轉電線，把 🔋 電池接到 💡 燈泡！';
   draw();
 }
 function draw() {
@@ -182,11 +183,11 @@ function draw() {
 function checkWin() {
   if (powered()[bulb[1]][bulb[0]]) {
     won = true;
-    let txt = `🎉 燈泡亮了!用了 <b>${moves}</b> 步`;
+    let txt = `🎉 燈泡亮了！用了 <b>${moves}</b> 步`;
     if (!best || moves < best) {
       best = moves; localStorage.setItem(BEST_KEY, best);
       document.getElementById('best').textContent = best;
-      txt += '　★ 新紀錄!';
+      txt += '　★ 新紀錄！';
     }
     document.getElementById('msg').innerHTML = txt;
   }

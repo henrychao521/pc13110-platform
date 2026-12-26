@@ -46,28 +46,28 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 3-2・駕馭運動的藝術</div>
     <h1>機構類型與運動</h1>
-    <p>馬達只會「轉」,但機器需要「推、拉、升降、間歇前進」。把一種運動轉換成另一種——這就是機構的工作。</p>
+    <p>馬達只會「轉」，但機器需要「推、拉、升降、間歇前進」。把一種運動轉換成另一種——這就是機構的工作。</p>
   </div>
 
   <section class="content-section">
-    <h2>機構:運動的轉換器</h2>
+    <h2>機構：運動的轉換器</h2>
     <p>
-      <strong>機構(Mechanism)</strong>是由多個零件組成、用來<strong>傳遞與轉換運動</strong>的裝置。
-      動力來源(如馬達)通常只提供「旋轉運動」,機構的任務,就是把它轉換成設計所需要的運動形式。
+      <strong>機構（Mechanism）</strong>是由多個零件組成、用來<strong>傳遞與轉換運動</strong>的裝置。
+      動力來源（如馬達）通常只提供「旋轉運動」，機構的任務，就是把它轉換成設計所需要的運動形式。
     </p>
     <table class="data">
       <thead><tr><th>運動轉換</th><th>代表機構</th></tr></thead>
       <tbody>
         <tr><td><strong>旋轉 → 直線</strong></td><td>曲柄滑塊機構、凸輪機構、齒輪齒條機構、螺旋機構</td></tr>
         <tr><td><strong>旋轉 → 旋轉</strong></td><td>齒輪系、鏈條／皮帶傳動</td></tr>
-        <tr><td><strong>旋轉 → 搖擺</strong></td><td>曲柄搖桿機構(輸出為往復搖擺)</td></tr>
-        <tr><td><strong>特殊運動</strong></td><td>日內瓦機構(連續旋轉 → 間歇旋轉)、瓦特連桿、切比雪夫連桿</td></tr>
+        <tr><td><strong>旋轉 → 搖擺</strong></td><td>曲柄搖桿機構（輸出為往復搖擺）</td></tr>
+        <tr><td><strong>特殊運動</strong></td><td>日內瓦機構（連續旋轉 → 間歇旋轉）、瓦特連桿、切比雪夫連桿</td></tr>
       </tbody>
     </table>
     <!-- ltb3d:crank-slider -->
     <div class="ltb3d-block" style="margin:24px 0">
-      <h3>拆開看:三種機構的零件</h3>
-      <p>拉動轉角滑桿,觀察輸入的旋轉變成什麼運動;再拆開看每個零件怎麼接在一起。</p>
+      <h3>拆開看：三種機構的零件</h3>
+      <p>拉動轉角滑桿，觀察輸入的旋轉變成什麼運動；再拆開看每個零件怎麼接在一起。</p>
       <div data-ltb3d-model="crank-slider,cam-follower,gear-pair" data-names="曲柄滑塊,凸輪,齒輪組"></div>
     </div>
     <!-- /ltb3d:crank-slider -->
@@ -75,10 +75,10 @@
 
   <!-- 互動:機構運動模擬器 -->
   <div class="activity-box">
-    <span class="ab-label">🎬 動手操作:機構運動模擬器</span>
+    <span class="ab-label">🎬 動手操作：機構運動模擬器</span>
     <h3 style="margin-bottom:4px">看四種機構如何轉換運動</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      切換四種經典機構,觀察輸入的「旋轉」如何被轉換成不同的輸出運動。
+      切換四種經典機構，觀察輸入的「旋轉」如何被轉換成不同的輸出運動。
     </p>
     <div class="seg" id="mechSeg"></div>
     <canvas id="mechCanvas"></canvas>
@@ -93,51 +93,51 @@
 
   <div class="knowledge-box">
     <span class="kb-label">💡 知識小百科</span>
-    <h4>死點(Dead Point)與 Grashof 定則</h4>
+    <h4>死點（Dead Point）與 Grashof 定則</h4>
     <p>
-      <strong>死點</strong>:機構運轉到某個位置時,輸入的力剛好無法推動輸出——機構「卡住」了。
-      設計連桿機構時,必須避開死點,或加裝飛輪幫助通過。
+      <strong>死點</strong>：機構運轉到某個位置時，輸入的力剛好無法推動輸出——機構「卡住」了。
+      設計連桿機構時，必須避開死點，或加裝飛輪幫助通過。
     </p>
     <p>
-      <strong>Grashof 定則</strong>:判斷四連桿機構能不能「整圈旋轉」的法則。若<strong>最短桿 + 最長桿
-      ≤ 另外兩桿之和</strong>,則最短桿能相對其他桿整圈旋轉,但會變成哪一型要看固定哪一桿:固定最短桿的鄰桿得<strong>曲柄搖桿</strong>、固定最短桿得<strong>雙曲柄</strong>、固定最短桿的對邊得<strong>雙搖桿</strong>;若不成立,不論固定哪一桿都沒有桿能整圈旋轉,只能來回擺動。
-      課本牛刀小試的凸輪與連桿實作,模擬時若出現卡頓,通常就是連桿長度不符 Grashof 定則。
+      <strong>Grashof 定則</strong>：判斷四連桿機構能不能「整圈旋轉」的法則。若<strong>最短桿 + 最長桿
+      ≤ 另外兩桿之和</strong>，則最短桿能相對其他桿整圈旋轉，但會變成哪一型要看固定哪一桿：固定最短桿的鄰桿得<strong>曲柄搖桿</strong>、固定最短桿得<strong>雙曲柄</strong>、固定最短桿的對邊得<strong>雙搖桿</strong>；若不成立，不論固定哪一桿都沒有桿能整圈旋轉，只能來回擺動。
+      課本牛刀小試的凸輪與連桿實作，模擬時若出現卡頓，通常就是連桿長度不符 Grashof 定則。
     </p>
   </div>
 
   <div class="verify-box">
-    <span class="vb-label">🔍 為什麼要先在電腦模擬機構?</span>
+    <span class="vb-label">🔍 為什麼要先在電腦模擬機構？</span>
     <ul>
-      <li>機構卡死(死點)、零件互相干涉,做出實體才發現就太慢、太貴了。</li>
-      <li>在 CAD 軟體裡先做「運動模擬」,可檢視輸出端的位移、速度、加速度曲線。</li>
+      <li>機構卡死（死點）、零件互相干涉，做出實體才發現就太慢、太貴了。</li>
+      <li>在 CAD 軟體裡先做「運動模擬」，可檢視輸出端的位移、速度、加速度曲線。</li>
       <li>發現卡頓就回到草圖修改尺寸——這就是「先模擬、再製作」的工程習慣。</li>
     </ul>
   </div>
 
   <div class="activity-box">
-    <span class="ab-label">🛠 開源工具實作:設計你的連桿機構</span>
+    <span class="ab-label">🛠 開源工具實作：設計你的連桿機構</span>
     <h3 style="margin-bottom:4px">用 PMKS+ 自己建立機構</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      上方四種機構是「看現成的」,這裡讓你「自己設計」。
-      <strong>PMKS+</strong>(Planar Mechanism Kinematic Simulator Plus)是美國伍斯特理工學院(WPI)
-      以 Oregon State University Matthew I. Campbell 教授的 PMKS 為基礎重新開發的網頁版平面連桿模擬器,
-      免費、原始碼公開。在下方視窗中加入連桿與固定點、拖曳節點,設定輸入曲柄轉動,
-      觀察機構如何運動,以及各點的位置/速度/加速度分析。
+      上方四種機構是「看現成的」，這裡讓你「自己設計」。
+      <strong>PMKS+</strong>（Planar Mechanism Kinematic Simulator Plus）是美國伍斯特理工學院（WPI）
+      以 Oregon State University Matthew I. Campbell 教授的 PMKS 為基礎重新開發的網頁版平面連桿模擬器，
+      免費、原始碼公開。在模擬器裡加入連桿與固定點、拖曳節點，設定輸入曲柄轉動，
+      觀察機構如何運動，以及各點的位置/速度/加速度分析。
     </p>
     <div class="panel-soft" style="font-size:12.5px;margin-bottom:10px">
-      <strong>挑戰任務:</strong>
+      <strong>挑戰任務：</strong>
       <ol style="margin:4px 0 0 20px;line-height:1.8">
-        <li>做一個能<strong>整圈旋轉</strong>的曲柄搖桿(四連桿,滿足 Grashof 定則)。</li>
-        <li>把最短桿改長,直到不再滿足定則——觀察原本能整圈旋轉的<strong>輸入曲柄</strong>如何變成只能「來回擺動」(輸出搖桿本來就是擺動,整個機構變成雙搖桿)。</li>
-        <li>看看能不能讓機構運轉到<strong>死點</strong>並卡住,理解死點的位置。</li>
+        <li>做一個能<strong>整圈旋轉</strong>的曲柄搖桿（四連桿，滿足 Grashof 定則）。</li>
+        <li>把最短桿改長，直到不再滿足定則——觀察原本能整圈旋轉的<strong>輸入曲柄</strong>如何變成只能「來回擺動」（輸出搖桿本來就是擺動，整個機構變成雙搖桿）。</li>
+        <li>看看能不能讓機構運轉到<strong>死點</strong>並卡住，理解死點的位置。</li>
       </ol>
     </div>
     <iframe src="https://app.pmksplus.com/" title="PMKS+ 網頁版平面連桿模擬器"
       style="width:100%;height:560px;border:1px solid var(--border);border-radius:10px;background:#fff"
       loading="lazy"></iframe>
     <p style="font-size:11.5px;color:var(--text-muted);margin-top:6px">
-      PMKS+ 由伍斯特理工學院(WPI)開發;前身 PMKS 的原作者為 Matthew I. Campbell(Oregon State University)。
-      若內嵌視窗操作不順,可 <a href="https://app.pmksplus.com/" target="_blank" rel="noopener">在新分頁開啟 PMKS+</a>。
+      PMKS+ 由伍斯特理工學院（WPI）開發；前身 PMKS 的原作者為 Matthew I. Campbell(Oregon State University)。
+      畫面太小或看不到模擬器時，可 <a href="https://app.pmksplus.com/" target="_blank" rel="noopener">在新分頁開啟 PMKS+</a>。
     </p>
   </div>
 
@@ -153,7 +153,7 @@
       <span class="rc-icon">⚙️</span>
       <span><span class="rc-title">507 Mechanical Movements</span>
       <span class="rc-src">507movements.com</span>
-      <span class="rc-desc">經典機械機構動畫大全,507 種機構運動演示。</span></span>
+      <span class="rc-desc">經典機械機構動畫大全，507 種機構運動演示。</span></span>
     </a>
     <a class="resource-card" href="https://learn.onshape.com" target="_blank" rel="noopener">
       <span class="rc-icon">📐</span>
@@ -165,19 +165,19 @@
       <span class="rc-icon">🛠</span>
       <span><span class="rc-title">PMKS+ 連桿機構模擬器</span>
       <span class="rc-src">app.pmksplus.com</span>
-      <span class="rc-desc">WPI 以 PMKS 為基礎重製的網頁版平面連桿模擬器,瀏覽器內直接設計,做位置、速度、加速度與受力分析。</span></span>
+      <span class="rc-desc">WPI 以 PMKS 為基礎重製的網頁版平面連桿模擬器，瀏覽器內直接設計，做位置、速度、加速度與受力分析。</span></span>
     </a>
     <a class="resource-card" href="https://kmoddl.library.cornell.edu/" target="_blank" rel="noopener">
       <span class="rc-icon">🏛</span>
       <span><span class="rc-title">KMODDL — Cornell 機構模型典藏</span>
       <span class="rc-src">kmoddl.library.cornell.edu</span>
-      <span class="rc-desc">Cornell 大學的 Reuleaux 機構模型典藏,19 世紀以來經典機構的 3D 模型與動畫。</span></span>
+      <span class="rc-desc">Cornell 大學的 Reuleaux 機構模型典藏，19 世紀以來經典機構的 3D 模型與動畫。</span></span>
     </a>
   </div>
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="fea.html">← 電腦輔助結構分析</a>
-    <a class="btn btn-primary" href="ai-analysis.html" id="nextBtn">下一個:AI 輔助的機構結構分析 →</a>
+    <a class="btn btn-primary" href="ai-analysis.html" id="nextBtn">下一個：AI 輔助的機構結構分析 →</a>
   </div>
 </main>
 
@@ -186,9 +186,9 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/mechanism.js?v=r3"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch3-mechanism/pages/mechanism.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/mechanism.js?v=r4"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch3-mechanism/pages/mechanism.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body>
 </html>

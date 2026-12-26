@@ -80,7 +80,7 @@ export const meta = {
       key: 'shaft',
       label: '凸輪軸',
       desc: '穿過機架軸承座與凸輪中心的鋼軸，後方附有旋鈕帶動凸輪旋轉。',
-      ex: [0, 0, -48]
+      ex: [0, 0, -48], pin: [14.5, 2.6, -25.4]
     },
     {
       key: 'follower',
@@ -98,7 +98,7 @@ export const meta = {
       key: 'spring',
       label: '回復彈簧',
       desc: '套在從動桿上的螺旋彈簧，受壓縮後提供彈力讓滾子隨時貼緊凸輪。',
-      ex: [0, 82, 0]
+      ex: [0, 82, 0], pin: [3, 38.9, 8.6]
     }
   ]
 };
@@ -209,8 +209,8 @@ export function build(THREE) {
     colShape.lineTo(42, 12);
     colShape.lineTo(42, 18);
     colShape.quadraticCurveTo(25, 34, 24, 56);
-    colShape.lineTo(24, GUIDE_Y_TOP);
-    colShape.lineTo(-24, GUIDE_Y_TOP);
+    colShape.lineTo(24, GUIDE_Y_TOP - 0.5); // 比導槽座頂面低 0.5，兩個頂面不重疊
+    colShape.lineTo(-24, GUIDE_Y_TOP - 0.5);
     colShape.lineTo(-24, 56);
     colShape.quadraticCurveTo(-25, 34, -42, 18);
     colShape.closePath();
@@ -226,6 +226,10 @@ export function build(THREE) {
     winHole.absarc(0, wyTop, wx, 0, Math.PI, false);
     winHole.closePath();
     colShape.holes.push(winHole);
+    // 凸輪軸要穿過立柱，留一個比軸承座外徑小、比銅套大的孔
+    const shaftHole = new THREE.Path();
+    shaftHole.absarc(0, CAM_CENTER_Y, 10, 0, Math.PI * 2, true);
+    colShape.holes.push(shaftHole);
 
     const colGeo = new THREE.ExtrudeGeometry(colShape, {
       depth: 10,
@@ -471,7 +475,7 @@ export function build(THREE) {
     // 正面基圓（R = 25 mm）教學標示環與 0° 零點刻線
     const baseCircleGeo = new THREE.RingGeometry(CAM_BASE_R - 0.35, CAM_BASE_R, 64);
     const baseCircleMesh = new THREE.Mesh(baseCircleGeo, accentMat);
-    baseCircleMesh.position.z = 5.02;
+    baseCircleMesh.position.z = 5.08;
     group.add(baseCircleMesh);
 
     const zeroMarkGeo = new THREE.BoxGeometry(1.2, 11.0, 0.25);

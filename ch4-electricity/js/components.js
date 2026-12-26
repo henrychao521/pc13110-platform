@@ -4,15 +4,15 @@
 
 const COMPONENTS = [
   { em: '⏛', name: '電阻器', sym: 'R / Ω',
-    fn: '阻止電流通過,用於分壓、限流、保護電路。', use: '電熱裝置、保護電路、控制訊號;熱敏電阻還能當溫度感測元件。' },
+    fn: '阻止電流通過，用於分壓、限流、保護電路。', use: '電熱裝置、保護電路、控制訊號；熱敏電阻還能當溫度感測元件。' },
   { em: '⊐⊏', name: '電容器', sym: 'C / F',
-    fn: '在兩平行導電板間隔絕緣材料,能暫時儲存電荷。', use: '濾波(讓電源更穩定)、振盪、暫時儲能;分有極性與無極性兩種。' },
+    fn: '在兩平行導電板間隔絕緣材料，能暫時儲存電荷。', use: '濾波（讓電源更穩定）、振盪、暫時儲能；分有極性與無極性兩種。' },
   { em: '〰', name: '電感器', sym: 'L / H',
-    fn: '由線圈構成,通電時儲存磁能,能抵抗電流的變化。', use: '濾波、變壓器、訊號調諧。' },
+    fn: '由線圈構成，通電時儲存磁能，能抵抗電流的變化。', use: '濾波、變壓器、訊號調諧。' },
   { em: '▷｜', name: '二極體', sym: 'D',
-    fn: '讓電流「只能單方向通過」的元件。', use: '整流(把交流變直流)、保護電路;發光二極體(LED)還能發光。' },
+    fn: '讓電流「只能單方向通過」的元件。', use: '整流（把交流變直流）、保護電路；發光二極體（LED）還能發光。' },
   { em: '🎚', name: '電晶體', sym: 'Q',
-    fn: '主動元件,能「放大」訊號,也能當作電子開關。', use: '訊號放大、開關控制——是現代電子電路的核心元件。' },
+    fn: '主動元件，能「放大」訊號，也能當作電子開關。', use: '訊號放大、開關控制——是現代電子電路的核心元件。' },
   { em: '▦', name: '積體電路 IC', sym: 'IC',
     fn: '把大量電晶體、電阻等元件整合在一塊微小晶片上。', use: '如 NE555 計時器、LM386 音頻放大器、微控制器——一顆 IC 就是一個完整功能模組。' },
 ];
@@ -25,8 +25,8 @@ const COMPONENTS = [
       <div class="cc-h"><span class="cc-em">${c.em}</span>
         <span class="cc-n">${c.name}</span><span class="cc-sym">${c.sym}</span></div>
       <div class="cc-b">
-        <div><b>功能:</b>${c.fn}</div>
-        <div><b>用途:</b>${c.use}</div>
+        <div><b>功能：</b>${c.fn}</div>
+        <div><b>用途：</b>${c.use}</div>
       </div>`;
     card.querySelector('.cc-h').addEventListener('click', () => {
       card.classList.toggle('open');
@@ -117,13 +117,13 @@ function updateResistor() {
   const firstBlack = DIGIT_COLORS[sel.d[0]][2] === 0;
   const target = Math.abs(val - 4700) < 1 && !firstBlack;
   document.getElementById('resNote').innerHTML = target
-    ? (bandMode === 5 ? '🎉 答對了!黃-紫-黑-棕 = 470 × 10 = 4.7 kΩ(最後一環是誤差)。'
-                      : '🎉 答對了!黃-紫-紅 = 47 × 10² = 4.7 kΩ(最後一環是誤差,金色 ±5% 最常見)。')
-    : '目前阻值:' + fmtOhm(val) + '。' + (firstBlack ? '注意:第一環不會是黑色(實際電阻沒有這種色碼)。' : '') +
-      '試著調出 4.7 kΩ(' + (bandMode === 5 ? '五色環:黃-紫-黑-棕' : '四色環:黃-紫-紅') + ')。';
+    ? (bandMode === 5 ? '🎉 答對了！黃-紫-黑-棕 = 470 × 10 = 4.7 kΩ（最後一環是誤差）。'
+                      : '🎉 答對了！黃-紫-紅 = 47 × 10² = 4.7 kΩ（最後一環是誤差，金色 ±5% 最常見）。')
+    : '目前阻值：' + fmtOhm(val) + '。' + (firstBlack ? '注意：第一環不會是黑色（實際電阻沒有這種色碼）。' : '') +
+      '試著調出 4.7 kΩ（' + (bandMode === 5 ? '五色環：黃-紫-黑-棕' : '四色環：黃-紫-紅') + '）。';
   if (target && !Progress.isDone('ch4-components')) {
     if (quizDone) finishModule();
-    else if (!resistorTarget && typeof showToast === 'function') showToast('色碼正確!完成下方檢核即可過關', '');
+    else if (!resistorTarget && typeof showToast === 'function') showToast('色碼正確！完成下方檢核即可過關', '');
   }
   resistorTarget = target;
 }
@@ -149,31 +149,31 @@ updateResistor();
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '下列哪一個是「主動元件」(能放大或控制訊號)?',
+  { question: '下列哪一個是「主動元件」（能放大或控制訊號）？',
     options: [
       { text: '電阻器', correct: false },
-      { text: '電晶體', correct: true, explain: '正確。電晶體能放大訊號、也能當開關,是主動元件。電阻、電容、電感屬被動元件。' },
+      { text: '電晶體', correct: true, explain: '正確。電晶體能放大訊號、也能當開關，是主動元件。電阻、電容、電感屬被動元件。' },
       { text: '電容器', correct: false },
     ] },
-  { question: '二極體最主要的特性是什麼?',
+  { question: '二極體最主要的特性是什麼？',
     options: [
       { text: '讓電流只能「單方向」通過', correct: true,
-        explain: '正確。二極體的單向導通特性,常用於整流(交流變直流)。' },
+        explain: '正確。二極體的單向導通特性，常用於整流（交流變直流）。' },
       { text: '把電流放大十倍', correct: false },
       { text: '儲存大量電荷', correct: false },
     ] },
-  { question: '四色環電阻「黃-紫-紅-金」,它的阻值是多少?',
+  { question: '四色環電阻「黃-紫-紅-金」，它的阻值是多少？',
     options: [
       { text: '47 Ω ±5%', correct: false },
-      { text: '4.7 kΩ ±5%(黃4、紫7、紅×100、金±5%)', correct: true,
-        explain: '正確。47 × 100 = 4700 Ω = 4.7 kΩ,金環代表 ±5% 誤差。' },
+      { text: '4.7 kΩ ±5%（黃4、紫7、紅×100、金±5%）', correct: true,
+        explain: '正確。47 × 100 = 4700 Ω = 4.7 kΩ，金環代表 ±5% 誤差。' },
       { text: '470 kΩ ±10%', correct: false },
     ] },
-  { question: '一顆紅色 LED(順向電壓 2V)要接 9V 電源,想讓電流是 10 mA。依歐姆定律,該串多大的限流電阻?',
+  { question: '一顆紅色 LED（順向電壓 2V）要接 9V 電源，想讓電流是 10 mA。依歐姆定律，該串多大的限流電阻？',
     options: [
       { text: '90 Ω', correct: false },
       { text: '700 Ω', correct: true,
-        explain: '正確。電阻分到的電壓 = 9 − 2 = 7V,R = V ÷ I = 7 ÷ 0.01 = 700 Ω。' },
+        explain: '正確。電阻分到的電壓 = 9 − 2 = 7V，R = V ÷ I = 7 ÷ 0.01 = 700 Ω。' },
       { text: '4.5 kΩ', correct: false },
     ] },
 ];
@@ -198,7 +198,7 @@ function renderQuizQ(i, box) {
         // 完成條件統一：檢核 + 4.7kΩ 色碼挑戰都要完成（原本檢核單獨就過關，挑戰形同裝飾）
         if (Progress.isDone('ch4-components')) return;
         if (resistorTarget) finishModule();
-        else if (typeof showToast === 'function') showToast('檢核完成!再把色碼調出 4.7 kΩ 就過關', '');
+        else if (typeof showToast === 'function') showToast('檢核完成！再把色碼調出 4.7 kΩ 就過關', '');
       }
     },
   });
@@ -284,7 +284,7 @@ function renderQuizQ(i, box) {
             ${battery(80, 140)}
             <path id="loopPath" class="csim-wire ${on?'live':''}"
               d="M83 118 L83 70 L640 70 L640 140 L580 140 L580 200 L83 200 L83 162"/>
-            ${resistor(300, 70, '470Ω')}
+            ${resistor(300, 70, '470 Ω')}
             ${led(610, 140, on, '#DC2626', 180)}
             <g transform="translate(500,70)">
               <circle r="6" fill="#0EA5E9" stroke="#0b0b18" stroke-width="1.5"/>
@@ -297,20 +297,20 @@ function renderQuizQ(i, box) {
         let grp = draw();
         return {
           ctrls: `<button id="ledSw" class="on">⏻ 開關 ON</button>
-            <button id="ledNoR" type="button">移除電阻會怎樣?</button>`,
+            <button id="ledNoR" type="button">移除電阻會怎樣？</button>`,
           bind() {
-            infoEl.innerHTML = '✅ 接通:(習慣上)電流由電池正極流出,經過<strong>電阻</strong>限流後到 LED,讓它發光,再回到負極形成完整迴路(電子實際上反向流動)。';
+            infoEl.innerHTML = '✅ 接通：（習慣上）電流由電池正極流出，經過<strong>電阻</strong>限流後到 LED，讓它發光，再回到負極形成完整迴路（電子實際上反向流動）。';
             document.getElementById('ledSw').addEventListener('click', () => {
               on = !on; grp = draw();
               const btn = document.getElementById('ledSw');
               btn.className = on?'on':'';
               btn.textContent = on?'⏻ 開關 ON':'⏻ 開關 OFF';
               infoEl.innerHTML = on
-                ? '✅ 接通:(習慣上)電流由電池正極流出,經過<strong>電阻</strong>限流後到 LED,讓它發光。'
-                : '❌ 斷開:迴路被切斷,沒有電流流動,LED 不亮。';
+                ? '✅ 接通：（習慣上）電流由電池正極流出，經過<strong>電阻</strong>限流後到 LED，讓它發光。'
+                : '❌ 斷開：迴路被切斷，沒有電流流動，LED 不亮。';
             });
             document.getElementById('ledNoR').addEventListener('click', () => {
-              infoEl.innerHTML = '⚠ <strong>沒有電阻</strong>:電流會瞬間飆高,LED 會被燒掉!所以一定要串電阻限流。';
+              infoEl.innerHTML = '⚠ <strong>沒有電阻</strong>：電流會瞬間飆高，LED 會被燒掉！所以一定要串電阻限流。';
             });
           },
           tick() { if (on && grp) stepDots(grp, 0.012); },
@@ -350,8 +350,8 @@ function renderQuizQ(i, box) {
             <line x1="280" y1="150" x2="320" y2="150" stroke="#1F2937" stroke-width="3"/>
             <rect id="capFill" x="282" y="132" width="36" height="16" fill="#FCD34D" opacity="${f}"/>
             <text x="300" y="170" text-anchor="middle" font-size="11" fill="#6B7280">電容 C</text>
-            ${resistor(180, 70, '1kΩ')}
-            ${resistor(350, 220, '470Ω')}
+            ${resistor(180, 70, '1 kΩ')}
+            ${resistor(350, 220, '470 Ω')}
             ${led(500, 140, mode==='discharge' && f>0.05, '#22C55E', 90)}
             <g transform="translate(640,40)">
               <rect width="20" height="200" fill="none" stroke="#1F2937" stroke-width="2" rx="3"/>
@@ -374,10 +374,10 @@ function renderQuizQ(i, box) {
           });
           grp = draw();
           infoEl.innerHTML = m === 'charge'
-            ? '🔌 <strong>充電中</strong>:(習慣上)電流由電池正極流向電容上極板,使上極板帶正電、下極板帶負電(電子實際上反向,由上極板經電池流向下極板)。電容「滿」起來後充電電流趨近於零。'
+            ? '🔌 <strong>充電中</strong>：（習慣上）電流由電池正極流向電容上極板，使上極板帶正電、下極板帶負電（電子實際上反向，由上極板經電池流向下極板）。電容「滿」起來後充電電流趨近於零。'
             : m === 'discharge'
-            ? '⚡ <strong>放電中</strong>:把電容接到 LED——電容像小電池一樣推動電流,LED 亮起;放電迴路上的 470Ω 電阻負責限流,和 LED 分頁一樣不能省。能量很快用完(充電量條會下降)。'
-            : '⏸ <strong>斷開</strong>:電容保留電荷不消失,等待下一次連接。';
+            ? '⚡ <strong>放電中</strong>：把電容接到 LED——電容像小電池一樣推動電流，LED 亮起；放電迴路上的 470 Ω 電阻負責限流，和 LED 分頁一樣不能省。能量很快用完（充電量條會下降）。'
+            : '⏸ <strong>斷開</strong>：電容保留電荷不消失，等待下一次連接。';
         };
         return {
           ctrls: `<button id="mC" class="on">🔌 充電</button>
@@ -419,14 +419,14 @@ function renderQuizQ(i, box) {
             ${battery(pos, 140)}
             <path id="dPath" class="csim-wire ${fwd?'live':''}"
               d="M${pos===80?83:pos+3} 118 L${pos===80?83:pos+3} 70 L${pos===80?640:80} 70 L${pos===80?640:80} 200 L${pos===80?83:pos+3} 200 L${pos===80?83:pos+3} 162"/>
-            ${resistor(300, 70, '470Ω')}
+            ${resistor(300, 70, '470 Ω')}
             <g transform="translate(480,70)">
               <line x1="-30" y1="0" x2="-14" y2="0" stroke="#1F2937" stroke-width="3"/>
               <line x1="6" y1="0" x2="22" y2="0" stroke="#1F2937" stroke-width="3"/>
               <polygon points="-14,-12 -14,12 6,0" fill="${fwd?'#1F2937':'#9CA3AF'}" stroke="#1F2937" stroke-width="1.5"/>
               <line x1="6" y1="-12" x2="6" y2="12" stroke="${fwd?'#1F2937':'#9CA3AF'}" stroke-width="3"/>
               <text y="-18" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2937">二極體</text>
-              <text y="28" text-anchor="middle" font-size="9" fill="#6B7280">${fwd?'→ 順向(導通)':'← 逆向(阻擋)'}</text>
+              <text y="28" text-anchor="middle" font-size="9" fill="#6B7280">${fwd?'→ 順向（導通）':'← 逆向（阻擋）'}</text>
             </g>
             ${led(fwd?580:140, 200, fwd, '#EAB308', fwd?180:0)}
             ${fwd?'':'<text x="480" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">⛔ 電流被擋下</text>'}`;
@@ -436,13 +436,13 @@ function renderQuizQ(i, box) {
         return {
           ctrls: `<button id="dFlip">⇄ 反轉電池極性</button>`,
           bind() {
-            infoEl.innerHTML = '✅ <strong>順向偏壓</strong>:電池正極接二極體陽極(三角形寬邊),電流通過,LED 亮。';
+            infoEl.innerHTML = '✅ <strong>順向偏壓</strong>：電池正極接二極體陽極（三角形寬邊），電流通過，LED 亮。';
             document.getElementById('dFlip').addEventListener('click', () => {
               fwd = !fwd; grp = draw();
               document.getElementById('dFlip').classList.toggle('on', !fwd);
               infoEl.innerHTML = fwd
-                ? '✅ <strong>順向偏壓</strong>:電池正極接陽極,電流通過,LED 亮。'
-                : '⛔ <strong>逆向偏壓</strong>:電池極性反過來。二極體像「單向閥」把電流擋下,LED 不亮——這就是「整流」的基礎。';
+                ? '✅ <strong>順向偏壓</strong>：電池正極接陽極，電流通過，LED 亮。'
+                : '⛔ <strong>逆向偏壓</strong>：電池極性反過來。二極體像「單向閥」把電流擋下，LED 不亮——這就是「整流」的基礎。';
             });
           },
           tick() { if (fwd && grp) stepDots(grp, 0.014); },
@@ -462,9 +462,9 @@ function renderQuizQ(i, box) {
             <path id="cPath" class="csim-wire ${base?'live':''}"
               d="M83 58 L83 30 L640 30 L640 70 L464 70 L464 102"/>
             <path class="csim-wire ${base?'live':''}" d="M464 178 L464 250 L40 250 L40 102 L83 102"/>
-            ${resistor(300, 30, '470Ω')}
+            ${resistor(300, 30, '470 Ω')}
             ${led(560, 70, base, '#DC2626', 180)}
-            <text x="180" y="22" font-size="11" fill="#6B7280">主迴路(大電流)</text>
+            <text x="180" y="22" font-size="11" fill="#6B7280">主迴路（大電流）</text>
             ${battery(80, 220)}
             <path id="bPath" class="csim-wire ${base?'live':''}"
               d="M83 198 L83 175 L380 175 L380 140 L400 140"/>
@@ -476,8 +476,8 @@ function renderQuizQ(i, box) {
               d="M83 58 L83 30 L640 30 L640 70 L464 70 L464 102 L464 120 L438 132 L438 148 L464 160 L464 178 L464 250 L40 250 L40 102 L83 102"/>
             <path id="bLoop" fill="none" stroke="none"
               d="M83 198 L83 175 L380 175 L380 140 L400 140 L438 140 L438 148 L464 160 L464 178 L464 250 L83 250 L83 242"/>
-            ${resistor(220, 175, '10kΩ')}
-            <text x="280" y="266" font-size="11" fill="#6B7280">基極小電流(透過 10kΩ 限流);兩迴路共地</text>
+            ${resistor(220, 175, '10 kΩ')}
+            <text x="280" y="266" font-size="11" fill="#6B7280">基極小電流（透過 10 kΩ 限流）；兩迴路共地</text>
             <g transform="translate(450,140)">
               <circle r="28" fill="none" stroke="#1F2937" stroke-width="2"/>
               <line x1="-12" y1="-18" x2="-12" y2="18" stroke="#1F2937" stroke-width="3"/>
@@ -516,7 +516,7 @@ function renderQuizQ(i, box) {
               base = !base; groups = draw();
               document.getElementById('tFlip').classList.toggle('on', base);
               infoEl.innerHTML = base
-                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>:圖中不到 1 mA(約 0.8 mA)的基極電流,就控制了約 15 mA 的集極電流——「<strong>小電流控制大電流</strong>」。'
+                ? '✅ 基極通了小電流 → 電晶體「導通」→ 主迴路也通了 → LED 亮。<br><strong>關鍵</strong>：圖中不到 1 mA（約 0.8 mA）的基極電流，就控制了約 15 mA 的集極電流——「<strong>小電流控制大電流</strong>」。'
                 : '⏸ 基極沒電流 → 電晶體截止 → 主迴路斷掉 → LED 不亮。';
             });
           },
@@ -591,7 +591,7 @@ function renderQuizQ(i, box) {
       out.innerHTML = `
         <div class="oo-f">Vs = ${Vs}V ≤ Vf = ${Vf}V</div>
         <div style="font-size:13px;color:#B91C1C;margin-top:4px">
-          ⚠ 電源電壓必須大於 LED 的順向電壓,LED 才會亮。請把 Vs 調高,或換順向電壓較低的 LED。</div>`;
+          ⚠ 電源電壓必須大於 LED 的順向電壓，LED 才會亮。請把 Vs 調高，或換順向電壓較低的 LED。</div>`;
       return;
     }
     const R = (Vs - Vf) / (ImA / 1000);
@@ -603,12 +603,12 @@ function renderQuizQ(i, box) {
     const iReal = (Vs - Vf) / std.v * 1000;
     out.innerHTML = `
       <div class="oo-f">R = (${Vs} − ${Vf}) V ÷ ${(ImA / 1000).toFixed(3)} A = ${fmtOhm(R)}</div>
-      <div class="oo-e12">建議選用 E12 標準值(不小於計算值):<b>${fmtOhm(std.v)}</b>
-        <span style="color:var(--text-soft)">・四環色碼:${names}(±5%)</span></div>
+      <div class="oo-e12">建議選用 E12 標準值（不小於計算值）：<b>${fmtOhm(std.v)}</b>
+        <span style="color:var(--text-soft)">・四環色碼：${names}（±5%）</span></div>
       ${bandSvg(colors)}
       <div style="font-size:12.5px;color:var(--text-soft);margin-top:6px;text-align:center">
-        用 ${fmtOhm(std.v)} 時實際電流 ≈ (${Vs} − ${Vf}) ÷ ${fmtOhm(std.v)} ≈ ${iReal.toFixed(1)} mA,
-        略小於目標值,對 LED 更安全。</div>`;
+        用 ${fmtOhm(std.v)} 時實際電流 ≈ (${Vs} − ${Vf}) ÷ ${fmtOhm(std.v)} ≈ ${iReal.toFixed(1)} mA，
+        略小於目標值，對 LED 更安全。</div>`;
   }
 
   vsEl.addEventListener('input', update);

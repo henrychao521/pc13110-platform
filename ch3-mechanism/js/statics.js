@@ -99,8 +99,8 @@ function refresh() {
   document.getElementById('rbVal').textContent = RB.toFixed(1) + ' N';
   const closer = aPct < 50 ? 'A' : aPct > 50 ? 'B' : '正中央';
   document.getElementById('beamNote').innerHTML = aPct === 50
-    ? '載重在正中央,兩端反力相等(各分擔一半)。'
-    : `載重較靠近 ${closer} 端,所以 ${closer} 端反力較大——離支點越近,分擔越多。`;
+    ? '載重在正中央，兩端反力相等（各分擔一半）。'
+    : `載重較靠近 ${closer} 端，所以 ${closer} 端反力較大——離支點越近，分擔越多。`;
   draw();
 }
 
@@ -123,9 +123,9 @@ refresh();
         btn.classList.add('good');
         result.innerHTML =
           `<div style="background:var(--success-light);color:#166534;border-radius:8px;padding:10px 12px;margin-top:4px">
-            ✓ 答對了!鉸支承提供 <strong>2</strong> 個反力分量(水平 R<sub>x</sub> + 垂直 R<sub>y</sub>),
-            滾支承提供 <strong>1</strong> 個(垂直 R<sub>y</sub>),所以 r = 2 + 1 = <strong>3</strong>。
-            平面上剛好有三條平衡方程式(ΣF<sub>x</sub>、ΣF<sub>y</sub>、ΣM),所以簡支梁是「靜定」的,手算就解得出來。
+            ✓ 答對了！鉸支承提供 <strong>2</strong> 個反力分量（水平 R<sub>x</sub> + 垂直 R<sub>y</sub>），
+            滾支承提供 <strong>1</strong> 個（垂直 R<sub>y</sub>），所以 r = 2 + 1 = <strong>3</strong>。
+            平面上剛好有三條平衡方程式（ΣF<sub>x</sub>、ΣF<sub>y</sub>、ΣM），所以簡支梁是「靜定」的，手算就解得出來。
           </div>`;
         if (typeof SoundFX !== 'undefined') SoundFX.success();
       } else {
@@ -133,7 +133,7 @@ refresh();
         setTimeout(() => btn.classList.remove('bad'), 900);
         result.innerHTML =
           `<div style="background:var(--danger-light);color:#a72d2d;border-radius:8px;padding:10px 12px;margin-top:4px">
-            再想想——對照上方小卡分開數:鉸支承有幾個分量?滾支承有幾個分量?再把兩者相加。
+            再想想——對照上方小卡分開數：鉸支承有幾個分量？滾支承有幾個分量？再把兩者相加。
           </div>`;
         if (typeof SoundFX !== 'undefined') SoundFX.error();
       }
@@ -143,27 +143,27 @@ refresh();
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '結構分析中,被描述為「第一步、也是最重要的一步」的是什麼?',
+  { question: '結構分析中，被描述為「第一步、也是最重要的一步」的是什麼？',
     options: [
-      { text: '繪製自由體圖(FBD)', correct: true, explain: '正確。先把物體分離出來、畫出所有外力,後面才能計算。' },
+      { text: '繪製自由體圖（FBD）', correct: true, explain: '正確。先把物體分離出來、畫出所有外力，後面才能計算。' },
       { text: '計算材料的降伏強度', correct: false,
         explain: '降伏強度是判斷材料會不會破壞時才用到；要先畫出自由體圖，才知道物體受哪些力。' },
       { text: '進行網格劃分', correct: false,
         explain: '網格劃分是電腦 FEA 的步驟；結構分析的第一步是畫自由體圖。' },
     ] },
-  { question: '若物體處於靜止平衡狀態,下列何者正確?',
+  { question: '若物體處於靜止平衡狀態，下列何者正確？',
     options: [
-      { text: '淨力大於零,淨力矩等於零', correct: false,
+      { text: '淨力大於零，淨力矩等於零', correct: false,
         explain: '淨力大於零時物體會加速移動，不可能保持靜止。' },
-      { text: '淨力與淨力矩「都」等於零(ΣF=0 且 ΣM=0)', correct: true,
+      { text: '淨力與淨力矩「都」等於零（ΣF=0 且 ΣM=0）', correct: true,
         explain: '正確。靜止平衡的條件是淨力為零、且對任一點的淨力矩也為零。' },
-      { text: '只要淨力為零即可,力矩不必管', correct: false,
+      { text: '只要淨力為零即可，力矩不必管', correct: false,
         explain: '淨力為零但淨力矩不為零時，物體仍會轉動，所以淨力矩也必須為零。' },
     ] },
-  { question: '在反力計算器中,當你把載重從中央往 A 端移動,會觀察到什麼?',
+  { question: '在反力計算器中，當你把載重從中央往 A 端移動，會觀察到什麼？',
     options: [
       { text: 'R_A 變大、R_B 變小', correct: true,
-        explain: '正確。載重越靠近 A,A 端分擔越多;由力矩平衡 R_B=P·a/L 可推得。' },
+        explain: '正確。載重越靠近 A，A 端分擔越多；由力矩平衡 R_B=P·a/L 可推得。' },
       { text: '兩端反力都不變', correct: false,
         explain: '載重位置一變，對支點的力矩就變，兩端反力的分配一定跟著改變。' },
       { text: 'R_A 變小、R_B 變大', correct: false,

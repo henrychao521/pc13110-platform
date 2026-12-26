@@ -78,27 +78,27 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 2-3・工程圖的語言</div>
     <h1>三視圖與立體模型</h1>
-    <p>立體的物體,要怎麼用「平面的圖」精確表達?答案是三視圖——這是全世界工程師共通的圖學語言。</p>
+    <p>立體的物體，要怎麼用「平面的圖」精確表達？答案是三視圖——這是全世界工程師共通的圖學語言。</p>
   </div>
 
   <section class="content-section">
-    <h2>三視圖是什麼?</h2>
+    <h2>三視圖是什麼？</h2>
     <p>
-      把一個立體物件,分別從<strong>正前方、正上方、正側方</strong>看過去,所得到的三張平面投影圖,
+      把一個立體物件，分別從<strong>正前方、正上方、正側方</strong>看過去，所得到的三張平面投影圖，
       就是<strong>三視圖</strong>——前視圖（正視圖）、上視圖（俯視圖）、右側視圖。
     </p>
     <p>
-      雷射切割機只看得懂平面的 2D 線條;3D 列印前也要先確認各個面的形狀。
-      因此,把腦中的立體構想「攤平」成三視圖,是進入數位加工前的重要一步。
+      雷射切割機只看得懂平面的 2D 線條；3D 列印前也要先確認各個面的形狀。
+      因此，把腦中的立體構想「攤平」成三視圖，是進入數位加工前的重要一步。
     </p>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
       <h4>第三角投影法</h4>
       <p>
-        臺灣與美、日等國的工程製圖,多採用<strong>第三角投影法</strong>(CNS 規定第一角法與第三角法同等適用,但同一張圖不可混用,並須標示投影符號)。它的特點是
-        「視圖放在觀察方向的同一側」——所以<strong>上視圖畫在前視圖的正上方、右側視圖畫在前視圖的正右方</strong>,
-        上下對齊(長對正)、左右對齊(高平齊)。
-        歐洲、中國大陸則多用「第一角投影法」,擺放位置相反。看工程圖時,要先確認用的是哪一種。
+        臺灣與美、日等國的工程製圖，多採用<strong>第三角投影法</strong>（CNS 規定第一角法與第三角法同等適用，但同一張圖不可混用，並須標示投影符號）。它的特點是
+        「視圖放在觀察方向的同一側」——所以<strong>上視圖畫在前視圖的正上方、右側視圖畫在前視圖的正右方</strong>，
+        上下對齊（長對正）、左右對齊（高平齊）。
+        歐洲、中國大陸則多用「第一角投影法」，擺放位置相反。看工程圖時，要先確認用的是哪一種。
       </p>
     </div>
   </section>
@@ -108,31 +108,31 @@
     <span class="ab-label">🧠 動動腦 動動手 ①</span>
     <h3 style="margin-bottom:4px">立體 ↔ 三視圖 即時對照</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:6px">
-      左側可拖曳旋轉立體模型(<span style="color:#EA580C;font-weight:700">橘色箭頭＝前視方向</span>),右側是它依<strong>第三角法</strong>排好的三視圖。
-      切換不同模型,觀察可見線、隱藏線與中心線怎麼變化。圓點顏色表示難度:🟢 基礎、🔵 進階、🟠 挑戰、🔴 綜合。
+      立體模型可以拖曳旋轉（<span style="color:#EA580C;font-weight:700">橘色箭頭＝前視方向</span>），另一張圖是它依<strong>第三角法</strong>排好的三視圖。
+      切換不同模型，觀察可見線、隱藏線與中心線怎麼變化。圓點顏色表示難度：🟢 基礎、🔵 進階、🟠 挑戰、🔴 綜合。
     </p>
     <div class="model-picker" id="modelPicker"></div>
     <div class="ortho-stage">
       <div>
         <canvas id="orthoView" aria-label="可旋轉的立體模型"></canvas>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">🖱️ 拖曳旋轉・滾輪或雙指縮放</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">🖱️ 拖曳旋轉・按住 Ctrl（Mac 為 Command）滾輪或雙指縮放</div>
         <div id="orthoDesc"></div>
       </div>
       <div class="views-panel">
-        <div class="views-tools">顯示:
+        <div class="views-tools">顯示：
           <button type="button" class="btn btn-ghost btn-sm btn-primary" data-layout="three">三視圖</button>
           <button type="button" class="btn btn-ghost btn-sm" data-layout="six">六個基本視圖</button>
         </div>
         <div id="orthoViews"></div>
         <div class="line-legend" aria-label="線型說明">
           <span><svg width="28" height="6"><line x1="1" y1="3" x2="27" y2="3" stroke="#111827" stroke-width="2.2"/></svg>粗實線＝看得見的輪廓</span>
-          <span><svg width="28" height="6"><line x1="1" y1="3" x2="27" y2="3" stroke="#111827" stroke-width="1.3" stroke-dasharray="5 3"/></svg>虛線＝被擋住的輪廓(隱藏線)</span>
-          <span><svg width="28" height="6"><line x1="1" y1="3" x2="27" y2="3" stroke="#111827" stroke-width="0.9" stroke-dasharray="12 3 2 3"/></svg>細鏈線＝中心線(孔、圓柱的軸)</span>
+          <span><svg width="28" height="6"><line x1="1" y1="3" x2="27" y2="3" stroke="#111827" stroke-width="1.3" stroke-dasharray="5 3"/></svg>虛線＝被擋住的輪廓（隱藏線）</span>
+          <span><svg width="28" height="6"><line x1="1" y1="3" x2="27" y2="3" stroke="#111827" stroke-width="0.9" stroke-dasharray="12 3 2 3"/></svg>細鏈線＝中心線（孔、圓柱的軸）</span>
         </div>
         <p style="font-size:11.5px;color:var(--text-muted);margin-top:6px;line-height:1.7">
-          第三角法排列:<strong>上視圖在前視圖正上方、右側視圖在前視圖正右方</strong>。細虛的投影線表示
-          <strong>長對正</strong>(前視圖與上視圖等寬)、<strong>高平齊</strong>(前視圖與右側視圖等高);上視圖的深度＝右側視圖的寬度(<strong>寬相等</strong>)。
-          右上角是第三角法的投影符號。視圖由 3D 實體模型(OpenSCAD)正投影計算產生,和 Onshape 等 CAD 軟體由模型產生工程圖的原理相同。
+          第三角法排列：<strong>上視圖在前視圖正上方、右側視圖在前視圖正右方</strong>。細虛的投影線表示
+          <strong>長對正</strong>（前視圖與上視圖等寬）、<strong>高平齊</strong>（前視圖與右側視圖等高）；上視圖的深度＝右側視圖的寬度（<strong>寬相等</strong>）。
+          右上角是第三角法的投影符號。視圖由 3D 實體模型（OpenSCAD）正投影計算產生，和 Onshape 等 CAD 軟體由模型產生工程圖的原理相同。
         </p>
       </div>
     </div>
@@ -143,9 +143,9 @@
     <span class="ab-label">🧩 動動腦 動動手 ②</span>
     <h3 style="margin-bottom:4px">判讀挑戰：找出正確的視圖</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:6px">
-      觀察題目中的立體模型(可拖曳旋轉),選出正確的視圖。題目由<strong>淺至難</strong>分三關:
-      🟢 淺(選上視圖、前視圖)→ 🟠 中(判斷右側視圖方向、隱藏線)→ 🔴 難(選出完全正確的三視圖組合),共 6 題,答對 4 題以上才算完成本模組。
-      干擾選項都是常見錯誤:左右或上下顛倒、把隱藏線畫成實線、漏畫隱藏線、把仰視圖或左側視圖放錯位置。
+      觀察題目中的立體模型（可拖曳旋轉），選出正確的視圖。題目由<strong>淺至難</strong>分三關：
+      🟢 淺（選上視圖、前視圖）→ 🟠 中（判斷右側視圖方向、隱藏線）→ 🔴 難（選出完全正確的三視圖組合），共 6 題，答對 4 題以上才算完成本模組。
+      干擾選項都是常見錯誤：左右或上下顛倒、把隱藏線畫成實線、漏畫隱藏線、把仰視圖或左側視圖放錯位置。
     </p>
     <div id="challengeArea"></div>
   </div>
@@ -154,9 +154,9 @@
     <span class="vb-label">🔍 觀念釐清</span>
     <div class="vb-claim">三視圖、2D 圖檔與數位加工的關係</div>
     <ul>
-      <li><strong>雷射切割／割字機</strong>只在 X-Y 平面移動,讀取的是 <code>.svg</code>、<code>.dxf</code> 等 2D 向量線條。</li>
-      <li>若用 3D 軟體設計,需把立體模型的「特定面」投影或匯出成 2D 線條,雷切機才能辨識。</li>
-      <li>三視圖的觀念,正是「3D ↔ 2D 互相轉換」的基礎。</li>
+      <li><strong>雷射切割／割字機</strong>只在 X-Y 平面移動，讀取的是 <code>.svg</code>、<code>.dxf</code> 等 2D 向量線條。</li>
+      <li>若用 3D 軟體設計，需把立體模型的「特定面」投影或匯出成 2D 線條，雷切機才能辨識。</li>
+      <li>三視圖的觀念，正是「3D ↔ 2D 互相轉換」的基礎。</li>
     </ul>
   </div>
 
@@ -166,13 +166,13 @@
       <span class="rc-icon">🟦</span>
       <span><span class="rc-title">Tinkercad</span>
       <span class="rc-src">tinkercad.com</span>
-      <span class="rc-desc">線上 3D 設計工具,適合練習立體與平面的轉換。</span></span>
+      <span class="rc-desc">線上 3D 設計工具，適合練習立體與平面的轉換。</span></span>
     </a>
     <a class="resource-card" href="https://learn.onshape.com" target="_blank" rel="noopener">
       <span class="rc-icon">📐</span>
       <span><span class="rc-title">Onshape Learning Center</span>
       <span class="rc-src">learn.onshape.com</span>
-      <span class="rc-desc">含工程圖（Drawing）的官方教學,學習如何由 3D 產生三視圖。</span></span>
+      <span class="rc-desc">含工程圖（Drawing）的官方教學，學習如何由 3D 產生三視圖。</span></span>
     </a>
   </div>
 
@@ -190,7 +190,7 @@
 <script src="../assets/ortho-library/library-data.js?v=3"></script>
 <script src="../js/ortho-views.js?v=2"></script>
 <script src="../js/ortho-quiz.js?v=1"></script>
-<script type="module" src="../js/orthographic.js?v=7"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch2-fabrication/pages/orthographic.html"></script>
+<script type="module" src="../js/orthographic.js?v=8"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch2-fabrication/pages/orthographic.html"></script>
 </body>
 </html>

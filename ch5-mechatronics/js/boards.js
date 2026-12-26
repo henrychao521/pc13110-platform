@@ -3,25 +3,25 @@
  * ============================================================ */
 
 const QUIZ = [
-  { question: '你要做一個「會把感測到的溫度上傳到雲端」的智慧裝置,最適合用哪種控制板?',
+  { question: '你要做一個「會把感測到的溫度上傳到雲端」的智慧裝置，最適合用哪種控制板？',
     options: [
       { text: 'Arduino Uno', correct: false },
       { text: 'ESP32', correct: true,
-        explain: '正確。要把資料上傳雲端需要連網,ESP32 內建 WiFi,最適合這類物聯網專案。' },
+        explain: '正確。要把資料上傳雲端需要連網，ESP32 內建 WiFi，最適合這類物聯網專案。' },
       { text: '都不行', correct: false },
     ] },
-  { question: '課堂上要讓「完全沒寫過程式」的同學,最快做出一個會偵測搖晃的小裝置,適合用?',
+  { question: '課堂上要讓「完全沒寫過程式」的同學，最快做出一個會偵測搖晃的小裝置，適合用？',
     options: [
       { text: 'micro:bit', correct: true,
-        explain: '正確。micro:bit 為教育設計,板上內建加速度計等感測器、支援積木式程式,門檻最低,最適合零基礎入門。' },
+        explain: '正確。micro:bit 為教育設計，板上內建加速度計等感測器、支援積木式程式，門檻最低，最適合零基礎入門。' },
       { text: 'Raspberry Pi', correct: false },
       { text: 'ESP32', correct: false },
     ] },
-  { question: '某專案需要「即時影像辨識」,要處理大量影像運算,較適合?',
+  { question: '某專案需要「即時影像辨識」，要處理大量影像運算，較適合？',
     options: [
       { text: 'Arduino Uno', correct: false },
       { text: 'Raspberry Pi', correct: true,
-        explain: '正確。影像辨識、AI 等較重的運算,適合運算力強、能跑作業系統的 Raspberry Pi。' },
+        explain: '正確。影像辨識、AI 等較重的運算，適合運算力強、能跑作業系統的 Raspberry Pi。' },
       { text: 'micro:bit', correct: false },
     ] },
 ];
@@ -97,36 +97,36 @@ function renderQuizQ(i, box) {
   /* 挑戰題目:每個 slot 用「滿足任一 role」來判定正確 */
   const CHALLENGES = [
     {
-      title:'🟡 接一顆 LED(透過 220Ω 限流電阻)',
-      desc:'LED 需要一隻能<strong>輸出</strong>的數位腳位(讓電壓 HIGH/LOW 切換),以及 GND 構成迴路。GPIO 34–39 不能輸出,只能輸入。',
+      title:'🟡 接一顆 LED（透過 220Ω 限流電阻）',
+      desc:'LED 需要一隻能<strong>輸出</strong>的數位腳位（讓電壓 HIGH/LOW 切換），以及 GND 構成迴路。GPIO 34–39 不能輸出，只能輸入。',
       slots:[
-        { label:'LED 正極 → 限流電阻 →', need:'DIO', hint:'任一可輸出的數位腳(GPIO 34–39 不行,它們僅輸入)' },
+        { label:'LED 正極 → 限流電阻 →', need:'DIO', hint:'任一可輸出的數位腳（GPIO 34–39 不行，它們僅輸入）' },
         { label:'LED 負極 →',           need:'GND', hint:'接 GND' },
       ],
     },
     {
       title:'👆 接一顆按鈕',
-      desc:'按鈕只要讀「按下」或「放開」,用<strong>數位輸入</strong>即可。ESP32 用 INPUT_PULLUP 模式可省去外接上拉電阻。注意 GPIO 34–39 內部沒有上拉,要用 INPUT_PULLUP 需選其他腳。',
+      desc:'按鈕只要讀「按下」或「放開」，用<strong>數位輸入</strong>即可。ESP32 用 INPUT_PULLUP 模式可省去外接上拉電阻。注意 GPIO 34–39 內部沒有上拉，要用 INPUT_PULLUP 需選其他腳。',
       slots:[
-        { label:'按鈕一腳 → GPIO',  need:'DIO', hint:'任一非「僅輸入」的數位腳(可用 INPUT_PULLUP)' },
+        { label:'按鈕一腳 → GPIO',  need:'DIO', hint:'任一非「僅輸入」的數位腳（可用 INPUT_PULLUP）' },
         { label:'按鈕另一腳 →',      need:'GND', hint:'接 GND' },
       ],
     },
     {
-      title:'💡 接光敏電阻(分壓電路)',
-      desc:'光敏電阻 + 固定電阻組成<strong>分壓電路</strong>,中間點電壓會隨光線變化。要讀這個類比電壓,得選一隻 <strong>ADC1</strong> 腳——ADC2 在 WiFi 啟用時不穩。本板引出的 ADC1 腳是 GPIO 32/33/34/35/39。',
+      title:'💡 接光敏電阻（分壓電路）',
+      desc:'光敏電阻 + 固定電阻組成<strong>分壓電路</strong>，中間點電壓會隨光線變化。要讀這個類比電壓，得選一隻 <strong>ADC1</strong> 腳——ADC2 在 WiFi 啟用時不穩。本板引出的 ADC1 腳是 GPIO 32/33/34/35/39。',
       slots:[
-        { label:'分壓中點 → ADC 腳', need:'ADC1', hint:'選 ADC1:GPIO 32、33、34、35、39。藍色或灰色標示的腳位' },
+        { label:'分壓中點 → ADC 腳', need:'ADC1', hint:'選 ADC1：GPIO 32、33、34、35、39。藍色或灰色標示的腳位' },
         { label:'LDR 一端 →',         need:'POW3V3', hint:'接 3V3' },
         { label:'10kΩ 一端 →',        need:'GND', hint:'接 GND' },
       ],
     },
     {
       title:'🔧 接 SG90 伺服馬達',
-      desc:'伺服需要 PWM 訊號控制角度、外加電源與接地。SG90 的 VCC 接 <strong>5V</strong>(用 VIN 腳位取得),控制線選任一支援 PWM 的數位 I/O 腳。<br>⚠️ 從 VIN 取電只限<strong>單顆 SG90 桌上輕負載測試</strong>;多顆伺服、會帶負載或 MG996R 這類大伺服,一律改用外部 5V 電源(降壓模組)並與開發板<strong>共地</strong>,否則電流突波會讓開發板重新開機。',
+      desc:'伺服需要 PWM 訊號控制角度、外加電源與接地。SG90 的 VCC 接 <strong>5V</strong>（用 VIN 腳位取得），控制線選任一支援 PWM 的數位 I/O 腳。<br>⚠️ 從 VIN 取電只限<strong>單顆 SG90 桌上輕負載測試</strong>；多顆伺服、會帶負載或 MG996R 這類大伺服，一律改用外部 5V 電源（降壓模組）並與開發板<strong>共地</strong>，否則電流突波會讓開發板重新開機。',
       slots:[
-        { label:'訊號線 (橘) →',   need:'PWM',  hint:'任一可 PWM 的數位 I/O 腳(GPIO 34–39 不行)' },
-        { label:'紅色電源 →',      need:'POW5V', hint:'接 VIN/5V(不要接 3V3)' },
+        { label:'訊號線（橘） →',   need:'PWM',  hint:'任一可 PWM 的數位 I/O 腳（GPIO 34–39 不行）' },
+        { label:'紅色電源 →',      need:'POW5V', hint:'接 VIN/5V（不要接 3V3）' },
         { label:'棕色接地 →',      need:'GND',   hint:'接 GND' },
       ],
     },
@@ -174,7 +174,7 @@ function renderQuizQ(i, box) {
     filledRoles = new Array(Q.slots.length).fill(null);
     renderSlots();
     statusEl.className = 'pin-status tip';
-    statusEl.innerHTML = `👉 第 1 步:${Q.slots[0].hint}`;
+    statusEl.innerHTML = `👉 第 1 步：${Q.slots[0].hint}`;
     nextBtn.style.display = 'none';
   }
   function renderSlots() {
@@ -206,20 +206,20 @@ function renderQuizQ(i, box) {
       return;
     }
     statusEl.className = 'pin-status ok';
-    statusEl.innerHTML = `✓ <strong>${p.name}</strong> 正確!`;
+    statusEl.innerHTML = `✓ <strong>${p.name}</strong> 正確！`;
     slotIdx++;
     if (slotIdx < Q.slots.length) {
       setTimeout(() => {
         statusEl.className = 'pin-status tip';
-        statusEl.innerHTML = `👉 第 ${slotIdx+1} 步:${Q.slots[slotIdx].hint}`;
+        statusEl.innerHTML = `👉 第 ${slotIdx+1} 步：${Q.slots[slotIdx].hint}`;
       }, 700);
     } else {
       setTimeout(() => {
         statusEl.className = 'pin-status ok';
-        statusEl.innerHTML = '🎉 本題完成!所有腳位都接對了。';
+        statusEl.innerHTML = '🎉 本題完成！所有腳位都接對了。';
         nextBtn.style.display = qi < CHALLENGES.length - 1 ? 'inline-block' : 'none';
         if (qi === CHALLENGES.length - 1) {
-          statusEl.innerHTML = '🎉 4 題全部完成!現在你已經懂得「該接哪一隻腳」。下方可繼續做選板挑戰。';
+          statusEl.innerHTML = '🎉 4 題全部完成！現在你已經懂得「該接哪一隻腳」。下方可繼續做選板挑戰。';
         }
       }, 700);
     }

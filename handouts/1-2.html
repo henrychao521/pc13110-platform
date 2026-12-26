@@ -2,10 +2,12 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1-2 工程設計流程|PC13110 教學講義</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <style>
 :root { --navy:#111111; --navy2:#1A1A1A; --ice:#FFFFFF; --mag:#E4002B; --teal:#111111; --gold:#E4002B; --ink:#111111; --grey:#6A6A66; --bg:#F2F2F0; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:"Helvetica Neue",Arial,"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
+html { scroll-padding-top:4rem; }   /* 目錄黏在上方，跳到段落時標題不被蓋住 */
 nav { position:sticky; top:0; z-index:50; background:var(--ink); color:#fff; padding:.55rem 1.2rem; display:flex; gap:1rem; align-items:center; overflow-x:auto; white-space:nowrap; }
 nav b { color:var(--mag); font-size:.95rem; }
 nav a { color:#C9C9C4; text-decoration:none; font-size:.85rem; }
@@ -104,7 +106,28 @@ h2, h3, h4 { letter-spacing:-.01em; }
 
 /* 2026-12-23 鍵盤操作焦點框 */
 :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-</style></head><body>
+</style><style>
+/* 手機螢幕：表格在自己的框裡左右滑、資源卡改直排，不把整頁撐寬；只管螢幕，不影響列印 */
+@media screen and (max-width:780px){
+  .rescard{grid-template-columns:minmax(0,1fr)!important}
+  .rescard>*,.stats>*,.twoside>*,.grid2>*,.grid3>*,.g2>*,.g3>*,.g4>*,.mgrid>*{min-width:0}
+  main{overflow-wrap:anywhere}
+  .stat b{overflow-wrap:normal}
+  .tscroll,.tw{overflow-x:auto;overflow-wrap:normal}
+  .tscroll :is(td,th),.tw :is(td,th){min-width:5.2em;padding-left:.5rem;padding-right:.5rem}
+  .tscroll td:first-child,.tw td:first-child{white-space:normal}
+  .tscroll :is(td,th):nth-child(n+4):last-child,.tw :is(td,th):nth-child(n+4):last-child{min-width:9em}
+}
+@media screen and (max-width:560px){   /* 四欄以上的表格在手機一定比螢幕寬，先說可以滑 */
+  .tscroll:has(tr>:nth-child(4))::before,.tw:has(tr>:nth-child(4))::before{content:"← 表格可以左右滑 →";display:block;position:sticky;left:0;padding:0 0 6px;font-size:12px;text-align:center;opacity:.75}
+}
+@media screen and (max-width:560px){   /* 並排的數字卡在手機改成一張一排，「50+kg」才不會被拆成一字一行 */
+  .stats{grid-template-columns:minmax(0,1fr)!important;gap:.6rem}
+  .stat{padding:.8rem}
+  .stat b{font-size:1.7rem}
+}
+</style>
+</head><body>
 <nav><b>1-2 工程設計流程</b>
 <a href="#goal">目標</a><a href="#stem">STEM</a><a href="#def">定義</a><a href="#nine">九步驟</a><a href="#s1">界定問題</a><a href="#s23">研究/限制</a><a href="#s4">創意思考</a><a href="#hats">六帽★</a><a href="#mand">曼陀羅★</a><a href="#s5">選擇</a><a href="#s6">預測分析</a><a href="#s789">原型三步</a><a href="#apollo">Apollo 1</a><a href="#platform">互動平台</a><a href="#disc">討論</a><a href="#exam">考點</a><a href="#res">延伸資源</a></nav>
 
@@ -177,12 +200,12 @@ h2, h3, h4 { letter-spacing:-.01em; }
 
 <section id="s4"><h2><span class="pill">步驟 4</span>構思解決方案:五種創意思考法</h2>
 <div class="src">多方案、鼓勵創新——用思考法打破固有框架(皆為國中學過的複習)</div>
-<table><tr><th>思考法</th><th>英文</th><th>一句話</th><th>考點</th></tr>
+<div class="tscroll"><table><tr><th>思考法</th><th>英文</th><th>一句話</th><th>考點</th></tr>
 <tr><td>六頂思考帽</td><td>Six Thinking Hats</td><td>六種角色輪流思考,避免單一視角</td><td>單選 3、多選 12★</td></tr>
 <tr><td>SCAMPER</td><td>7 個動詞的縮寫</td><td>替代/結合/調整/修改/其他用途/消除/重組</td><td>單選 9、多選 15</td></tr>
 <tr><td>顛倒思考法</td><td>Reverse Thinking</td><td>反過來想:「怎樣讓它更糟?」再反轉</td><td>多選 19</td></tr>
 <tr><td>心智圖法</td><td>Mind Mapping</td><td>從中心主題放射狀展開聯想</td><td>多選 19</td></tr>
-<tr><td>曼陀羅思考法</td><td>Mandala Chart</td><td>3×3 九宮格,核心置中、八格展開</td><td>單選 6、多選 14★</td></tr></table>
+<tr><td>曼陀羅思考法</td><td>Mandala Chart</td><td>3×3 九宮格,核心置中、八格展開</td><td>單選 6、多選 14★</td></tr></table></div>
 <div class="callout"><b>課本只點名、習題考細節:</b>多選 19——四種思考法「皆可」用於構思階段。標★的六帽與曼陀羅細節課文沒教、習題有考,下面兩段超綱補充。</div></section>
 
 <section id="hats"><h2><span class="pill">補充★</span>六頂思考帽:每頂帽子的顏色意義</h2>
@@ -201,7 +224,7 @@ h2, h3, h4 { letter-spacing:-.01em; }
 <div class="grid2">
 <div><div class="mgrid"><div class="mcell">靈感 1</div><div class="mcell">靈感 2</div><div class="mcell">靈感 3</div><div class="mcell">靈感 8</div><div class="mcell core">核心主題</div><div class="mcell">靈感 4</div><div class="mcell">靈感 7</div><div class="mcell">靈感 6</div><div class="mcell">靈感 5</div></div>
 <div class="callout"><b>曼陀羅思考法(曼陀羅九宮格法):</b>核心主題置中、八格放射展開,從核心出發「系統性地展開思考」(多選 14-A、C)。<b>不限藝術創作</b>:發想、計畫、時間管理都可用——大谷翔平的目標九宮格就是著名應用。</div></div>
-<div><table><tr><th style="width:2.4rem">字母</th><th>策略</th><th>英文</th><th>例子</th></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">S</td><td><b>替代</b></td><td>Substitute</td><td>換材料、換零件、換方法</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">C</td><td><b>結合</b></td><td>Combine</td><td>兩個功能合成一個</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">A</td><td><b>調整</b></td><td>Adapt</td><td>借用別領域的做法</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">M</td><td><b>修改</b></td><td>Modify</td><td>放大、縮小、改形狀</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">P</td><td><b>其他用途</b></td><td>Put to other uses</td><td>舊物新用</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">E</td><td><b>消除</b></td><td>Eliminate</td><td>拿掉不必要的部分</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">R</td><td><b>重組</b></td><td>Rearrange</td><td>順序、配置重新排列</td></tr></table>
+<div><div class="tscroll"><table><tr><th style="width:2.4rem">字母</th><th>策略</th><th>英文</th><th>例子</th></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">S</td><td><b>替代</b></td><td>Substitute</td><td>換材料、換零件、換方法</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">C</td><td><b>結合</b></td><td>Combine</td><td>兩個功能合成一個</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">A</td><td><b>調整</b></td><td>Adapt</td><td>借用別領域的做法</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">M</td><td><b>修改</b></td><td>Modify</td><td>放大、縮小、改形狀</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">P</td><td><b>其他用途</b></td><td>Put to other uses</td><td>舊物新用</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">E</td><td><b>消除</b></td><td>Eliminate</td><td>拿掉不必要的部分</td></tr><tr><td style="text-align:center;font-family:Arial;font-weight:800">R</td><td><b>重組</b></td><td>Rearrange</td><td>順序、配置重新排列</td></tr></table></div>
 <div class="qa"><b>多選 15 陷阱</b>Analyze(分析)不是 SCAMPER 的策略——SCAMPER 是七個「動詞」的縮寫,考試愛混入 Analyze 當誘答。</div></div></div></section>
 
 <section id="s5"><h2><span class="pill">步驟 5</span>選擇最佳方案:為什麼要和「構思」分開?</h2>
@@ -270,12 +293,12 @@ h2, h3, h4 { letter-spacing:-.01em; }
 <p style="color:var(--grey);font-size:.9rem">建議:Q1 兩兩分享 3 分鐘/Q2 分組挑一個 App 白板反推/Q3 當回家反思題。</p></section>
 
 <section id="exam"><h2><span class="pill">評量</span>考點聚焦:課後習題對應</h2>
-<table><tr><th>考點</th><th>必記內容</th></tr>
+<div class="tscroll"><table><tr><th>考點</th><th>必記內容</th></tr>
 <tr><td>九步驟辨識(單選 2/多選 11、17)</td><td>「撰寫研究報告」不是九步驟;流程非線性、強調迭代、可調整順序</td></tr>
 <tr><td>創意思考法(單選 3、6、9/多選 19)</td><td>六帽/曼陀羅/SCAMPER/心智圖皆可用於「構思解決方案」階段</td></tr>
 <tr><td>超綱補充(多選 12、14、15)★</td><td>紅帽=情感直覺/曼陀羅九宮格可用於計畫與時間管理/SCAMPER 無 Analyze</td></tr>
 <tr><td>Apollo 1(單選 5)</td><td>促使 NASA 全面檢討並改革其工程設計與安全流程(答案 B)</td></tr>
-<tr><td>選擇最佳方案(單選 7)</td><td>與「構思」分開=避免過早篩選抑制創意;全盤客觀分析優缺點</td></tr></table></section>
+<tr><td>選擇最佳方案(單選 7)</td><td>與「構思」分開=避免過早篩選抑制創意;全盤客觀分析優缺點</td></tr></table></div></section>
 
 <section id="res"><h2><span class="pill teal">資源</span>延伸學習資源(附連結+QR code)</h2>
 <div class="grid2">

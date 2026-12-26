@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>生活科技工坊 · 實地學習 ｜ PC13110</title>
+<meta name="description" content="在 3D 重建的生活科技教室裡走動，走近機台學操作步驟，通過測驗就能拿到認證。">
+<!-- 分享用 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程設計學習平台">
+<meta property="og:title" content="生活科技工坊 · 實地學習">
+<meta property="og:description" content="在 3D 重建的生活科技教室裡走動，走近機台學操作步驟，通過測驗就能拿到認證。">
+<meta property="og:url" content="https://henrychao521.github.io/pc13110-platform/workshop.html">
+<meta property="og:image" content="https://henrychao521.github.io/pc13110-platform/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /分享用 -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pixel.css">
@@ -16,7 +29,7 @@
           padding:8px 12px;background:rgba(11,11,24,.82);backdrop-filter:blur(8px);color:#e8e8f5;
           font-family:"Noto Sans TC",sans-serif}
   .wk-top a.back{color:#ffd34e;text-decoration:none;font-weight:700;font-size:14px;
-                 border:2px solid #ffd34e;border-radius:8px;padding:4px 10px}
+                 border:2px solid #ffd34e;border-radius:8px;padding:4px 10px;white-space:nowrap;flex:none}
   .wk-top .ttl{font-family:"Press Start 2P",monospace;font-size:12px;color:#9fe8d0}
   .wk-top .sub{font-size:12px;color:#b9c2d0}
   .wk-top .learned{margin-left:auto;font-size:12px;background:#1d1b33;border:1px solid #34304f;
@@ -39,7 +52,7 @@
   .lesson-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
   .lesson-head .ic{font-size:24px}
   .lesson-head .nm{font-size:18px;font-weight:900;color:#fff;flex:1}
-  .lesson-head .x{background:none;border:none;color:#b9c2d0;font-size:20px;cursor:pointer}
+  .lesson-head .x{background:none;border:none;color:#b9c2d0;font-size:20px;cursor:pointer;min-width:44px;min-height:44px;flex:none}
   .lesson-tag{font-size:11px;color:#ff9f43;font-family:"Press Start 2P",monospace;margin-bottom:10px}
   .lesson-brief{background:#2a1d12;border:1px solid #6b4a23;border-radius:10px;padding:10px 12px;margin-bottom:14px}
   .lesson-brief .bh{font-size:13px;font-weight:900;color:#ffb454;margin-bottom:4px}
@@ -209,7 +222,7 @@
 <script src="js/sheet-config.js?v=s1"></script>
 <script src="js/sheet-log.js?v=s1"></script>
 <script src="js/sheet-track.js?v=s1"></script>
-<script src="js/interactions.js?v=r4"></script>
+<script src="js/interactions.js?v=r5"></script>
 <script src="js/workshop-content.js?v=r2"></script>
 <script src="js/audio.js?v=fs1"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -515,7 +528,7 @@ async function openPassMaker(m){
   if(cam){
     stage.innerHTML='<video id="passVid" autoplay playsinline muted></video>'+
       '<div class="pass-cap-row"><button id="passSnap" class="pass-btn">📸 拍照</button>'+
-      '<button id="passSkip" class="pass-btn ghost">略過(用圖樣)</button></div>'+
+      '<button id="passSkip" class="pass-btn ghost">略過（用圖樣）</button></div>'+
       '<div class="pass-note">只擷取「邊緣線條」做徽章，<b>不儲存原始照片</b>。</div>';
     const v=document.getElementById('passVid'); v.srcObject=passStream;
     document.getElementById('passSnap').onclick=()=>{ const b=edgeBadge(v); stopCam(); buildPass(m,b); };

@@ -55,19 +55,19 @@ export const meta = {
       key: 'base',
       label: '底座支架',
       desc: '固定兩根轉軸並維持 60 mm 中心距的底座與軸承座。',
-      ex: [0, 0, 0]
+      ex: [0, 0, 0], pin: [54.9, 11, 12.1]
     },
     {
       key: 'pinion',
       label: '主動齒輪',
       desc: '20 齒小齒輪，帶動右方大齒輪以二分之一轉速反向旋轉。',
-      ex: [0, 0, 24]
+      ex: [0, 0, 24], pin: [-2.1, 4.5, 12.8]
     },
     {
       key: 'gear',
       label: '從動齒輪',
       desc: '40 齒大齒輪，與小齒輪嚙合，每轉一圈需主動輪轉兩圈。',
-      ex: [0, 0, 42]
+      ex: [0, 0, 42], pin: [6.9, 10.4, 13]
     },
     {
       key: 'shaft1',
@@ -276,7 +276,7 @@ export function build(THREE) {
       bracketShape.closePath();
 
       const boreHole = new THREE.Path();
-      boreHole.absarc(0, AXIS_Y, BUSHING_BORE_RADIUS, 0, Math.PI * 2, true);
+      boreHole.absarc(0, AXIS_Y, 6.8, 0, Math.PI * 2, true); // 孔徑等於襯套外徑，內壁與端面才不會和支架疊在同一面
       bracketShape.holes.push(boreHole);
 
       const bracketGeo = new THREE.ExtrudeGeometry(bracketShape, {

@@ -4,13 +4,13 @@
 
 const DESIGNS = [
   { name: '原始實心方案', weight: 100, save: 0,
-    note: '最初的設計:實心支架,強度足夠,但用了最多材料、也最重。' },
-  { name: 'AI 方案 A:挖除低應力區', weight: 68, save: 32,
-    note: 'AI 分析應力分布,把幾乎不受力的中央區域挖空——重量立刻降下來。' },
-  { name: 'AI 方案 B:桁架化', weight: 47, save: 53,
-    note: 'AI 把材料重新分配成三角桁架,只在「力的路徑」上保留材料。' },
-  { name: 'AI 方案 C:仿生有機結構', weight: 35, save: 65,
-    note: '最終方案呈現出像骨骼、樹枝般的有機曲線——這正是生成式設計的招牌結果:在足夠強度下達到極致輕量化。' },
+    note: '最初的設計：實心支架，強度足夠，但用了最多材料、也最重。' },
+  { name: 'AI 方案 A：挖除低應力區', weight: 68, save: 32,
+    note: 'AI 分析應力分布，把幾乎不受力的中央區域挖空——重量立刻降下來。' },
+  { name: 'AI 方案 B：桁架化', weight: 47, save: 53,
+    note: 'AI 把材料重新分配成三角桁架，只在「力的路徑」上保留材料。' },
+  { name: 'AI 方案 C：仿生有機結構', weight: 35, save: 65,
+    note: '最終方案呈現出像骨骼、樹枝般的有機曲線——這正是生成式設計的招牌結果：在足夠強度下達到極致輕量化。' },
 ];
 let dIdx = 0, explored = 1;
 const canvas = document.getElementById('genCanvas');
@@ -18,6 +18,7 @@ const canvas = document.getElementById('genCanvas');
 function draw() {
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth, h = 240;
+  if (!w) return;                 /* 這一段還沒顯示時先不畫，顯示後 resize 會再叫一次 */
   canvas.width = w * dpr; canvas.height = h * dpr;
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -80,10 +81,10 @@ function refresh() {
   const d = DESIGNS[dIdx];
   draw();
   document.getElementById('genStat').innerHTML = `
-    <div><b>${d.weight}%</b><span>相對重量(示意)</span></div>
-    <div><b style="color:var(--success)">−${d.save}%</b><span>材料省下(示意)</span></div>
+    <div><b>${d.weight}%</b><span>相對重量（示意）</span></div>
+    <div><b style="color:var(--success)">−${d.save}%</b><span>材料省下（示意）</span></div>
     <div><b>✓</b><span>強度仍達標</span></div>`;
-  document.getElementById('genNote').innerHTML = `<strong>${d.name}</strong>:${d.note}`;
+  document.getElementById('genNote').innerHTML = `<strong>${d.name}</strong>：${d.note}`;
 }
 document.getElementById('genBtn').addEventListener('click', () => {
   dIdx = (dIdx + 1) % DESIGNS.length;
@@ -96,30 +97,30 @@ refresh();
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: '「生成式設計(Generative Design)」的運作方式是什麼?',
+  { question: '「生成式設計（Generative Design）」的運作方式是什麼？',
     options: [
-      { text: '使用者設定設計目標,軟體用演算法自動探索並生成多種方案', correct: true,
-        explain: '正確。設定材料、負載、約束等條件後,AI 會生成多種輕量化方案供選擇。' },
+      { text: '使用者設定設計目標，軟體用演算法自動探索並生成多種方案', correct: true,
+        explain: '正確。設定材料、負載、約束等條件後，AI 會生成多種輕量化方案供選擇。' },
       { text: '由工程師一條線一條線手繪完成', correct: false,
         explain: '生成式設計是設定目標與條件後由軟體演算法自動產生方案，不是手繪。' },
       { text: '隨機產生與需求無關的圖形', correct: false,
         explain: '生成的方案都要符合設定的材料、負載與約束條件，並不是隨機的。' },
     ] },
-  { question: '使用 ChatGPT 等 LLM 協助工程學習時,最重要的態度是什麼?',
+  { question: '使用 ChatGPT 等 LLM 協助工程學習時，最重要的態度是什麼？',
     options: [
-      { text: '完全相信,AI 說的一定對', correct: false,
+      { text: '完全相信，AI 說的一定對', correct: false,
         explain: 'LLM 可能產生「幻覺」說錯話，不能照單全收。' },
-      { text: '保持批判性思維,把 AI 的回答當成「待查證的草稿」', correct: true,
-        explain: '正確。LLM 可能產生「幻覺」(說錯話),專業領域尤其需要自己再查證。' },
+      { text: '保持批判性思維，把 AI 的回答當成「待查證的草稿」', correct: true,
+        explain: '正確。LLM 可能產生「幻覺」（說錯話），專業領域尤其需要自己再查證。' },
       { text: '完全不要使用任何 AI 工具', correct: false,
         explain: 'AI 是有用的學習輔助，關鍵在查證它的回答，而不是完全不用。' },
     ] },
-  { question: '關於 LLM 的限制,下列何者正確?',
+  { question: '關於 LLM 的限制，下列何者正確？',
     options: [
       { text: 'LLM 可以完全取代專業 CAE 軟體做精確的物理模擬', correct: false,
         explain: 'LLM 沒有真實的物理模擬能力，精確分析仍須專業 CAE 軟體。' },
       { text: 'LLM 無法取代專業 CAE 軟體進行精確的物理模擬', correct: true,
-        explain: '正確。LLM 擅長解釋與發想,但缺乏真實的物理模擬能力,精確分析仍須專業 CAE。' },
+        explain: '正確。LLM 擅長解釋與發想，但缺乏真實的物理模擬能力，精確分析仍須專業 CAE。' },
       { text: 'LLM 從來不會犯錯', correct: false,
         explain: 'LLM 會產生「幻覺」，說出看似合理但錯誤的內容。' },
     ] },

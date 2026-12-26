@@ -18,8 +18,10 @@
   #ganttBox { width:100%; overflow-x:auto; border:1px solid var(--border);
     border-radius:var(--radius); background:#fff; padding:4px; }
   .mind-toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .gantt-container { --g-bar-color:#DCE7FB; --g-bar-border:#9DB9EE; }   /* 還沒完成的部分原本是白底白框，看不出長條 */
   .gantt-container .bar-progress { fill:var(--theme); }
   .gantt-container .bar-wrapper:hover .bar-progress { fill:var(--theme-dark); }
+  @media (hover:none) { .gantt-container .handle { opacity:1; } }   /* 觸控裝置沒有滑過效果，把手與進度圓點要一直看得到 */
   /* ---- 決策矩陣 ---- */
   .dm-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:#fff; }
   table.dm { width:100%; border-collapse:collapse; min-width:520px; font-size:13.5px; }
@@ -31,7 +33,7 @@
   table.dm select { font:inherit; font-size:13px; padding:3px 4px; border:1px solid var(--border);
     border-radius:6px; background:#fff; cursor:pointer; }
   table.dm .dm-del { border:none; background:none; cursor:pointer; font-size:12px; color:var(--text-light);
-    padding:2px 4px; border-radius:4px; }
+    min-width:32px; min-height:28px; padding:2px 4px; border-radius:4px; }
   table.dm .dm-del:hover { color:#B91C1C; background:#FEE2E2; }
   table.dm tfoot td { font-weight:800; background:var(--bg-soft); }
   table.dm .dm-best { background:#DCFCE7 !important; }
@@ -81,7 +83,7 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 1-3・專題規劃</div>
     <h1>專題規劃器</h1>
-    <p>一個成功的工程專題,需要先想清楚「做什麼」與「何時做」。用心智圖梳理專題架構,用甘特圖排定時程。</p>
+    <p>一個成功的工程專題，需要先想清楚「做什麼」與「何時做」。用心智圖梳理專題架構，用甘特圖排定時程。</p>
   </div>
 
   <div class="tabs" id="planTabs">
@@ -92,7 +94,7 @@
   <!-- 心智圖 -->
   <div class="tab-panel active" id="tab-mind">
     <p style="font-size:14px;color:var(--text-soft);margin-bottom:12px">
-      心智圖幫你把專題的各個面向「展開」。<strong>雙擊節點</strong>可編輯文字,選取節點後用下方按鈕新增或刪除。
+      心智圖幫你把專題的各個面向「展開」。<strong>雙擊節點</strong>可編輯文字，選取節點後用下方按鈕新增或刪除。
     </p>
     <div class="mind-toolbar">
       <button class="btn btn-primary btn-sm" id="mAddChild">＋ 新增子項目</button>
@@ -113,8 +115,7 @@
   <!-- 甘特圖 -->
   <div class="tab-panel" id="tab-gantt">
     <p style="font-size:14px;color:var(--text-soft);margin-bottom:12px">
-      甘特圖把專題任務排成時間軸。<strong>拖曳長條</strong>可調整起訖日,<strong>拖曳長條右側</strong>可改變長度,
-      切換下方檢視可看週/日/月。
+      甘特圖把專題任務排成時間軸。<strong>拖曳長條</strong>可調整起訖日，<strong>拖曳長條右側</strong>可改變長度，拖曳長條上的<strong>圓點</strong>可改變進度。切換下方檢視可看日、週、月；月檢視只能看，要改日期請切到日或週。
     </p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <button class="btn btn-ghost btn-sm gv active" data-view="Day">日</button>
@@ -135,9 +136,9 @@
     <span class="kb-label">💡 知識小百科</span>
     <h4>甘特圖（Gantt Chart）</h4>
     <p>
-      甘特圖由 Henry Gantt 於 1910 年代提出,用水平長條表示每項任務的起訖時間,
-      是專案管理最常用的時程工具。它能讓你一眼看出:哪些任務正在進行、哪些任務必須等前一項完成
-      （稱為「相依關係」）,以及整個專題會不會延誤。
+      甘特圖由 Henry Gantt 於 1910 年代提出，用水平長條表示每項任務的起訖時間，
+      是專案管理最常用的時程工具。它能讓你一眼看出：哪些任務正在進行、哪些任務必須等前一項完成
+      （稱為「相依關係」），以及整個專題會不會延誤。
     </p>
   </div>
 
@@ -145,18 +146,18 @@
     <summary>深入探究：相依關係、要徑與專案管理</summary>
     <div class="deep-body">
       <p>
-        甘特圖中,任務之間常有<strong>相依關係（dependency）</strong>——例如「製作原型」必須等
-        「完成設計」之後才能開始。一連串環環相扣、不能延誤的任務,串成的最長路徑稱為
-        <strong>「要徑」(Critical Path)</strong>。
+        甘特圖中，任務之間常有<strong>相依關係（dependency）</strong>——例如「製作原型」必須等
+        「完成設計」之後才能開始。一連串環環相扣、不能延誤的任務，串成的最長路徑稱為
+        <strong>「要徑」（Critical Path）</strong>。
       </p>
       <p style="margin-top:8px">
-        要徑決定了整個專題<strong>最快能多久完成</strong>。要徑上的任何一項任務延誤,整個專題就會延誤;
-        而不在要徑上的任務,則有一些「緩衝時間」。學會辨認要徑,就能把心力集中在最關鍵的任務上——
+        要徑決定了整個專題<strong>最快能多久完成</strong>。要徑上的任何一項任務延誤，整個專題就會延誤；
+        而不在要徑上的任務，則有一些「緩衝時間」。學會辨認要徑，就能把心力集中在最關鍵的任務上——
         這是專案管理的核心觀念。
       </p>
       <p style="margin-top:8px">
-        至於另一個分頁的<strong>心智圖</strong>,則由英國學者 <strong>Tony Buzan</strong> 推廣。
-        它以中心主題向外放射分支,模擬大腦聯想的方式,特別適合在專題初期「展開想法、釐清架構」。
+        至於另一個分頁的<strong>心智圖</strong>，則由英國學者 <strong>Tony Buzan</strong> 推廣。
+        它以中心主題向外放射分支，模擬大腦聯想的方式，特別適合在專題初期「展開想法、釐清架構」。
       </p>
     </div>
   </details>
@@ -164,15 +165,15 @@
   <div class="oss-credit">
     <span class="oss-icon">🔗</span>
     <span>延伸學習：<a href="https://www.atlassian.com/agile/project-management" target="_blank" rel="noopener">Atlassian 專案管理指南</a>
-      （英文,介紹甘特圖、要徑等專案管理概念)。</span>
+      （英文，介紹甘特圖、要徑等專案管理概念）。</span>
   </div>
 
   <!-- 決策矩陣 -->
   <section class="content-section" style="margin-top:22px">
     <h2>決策矩陣：讓選擇有依據</h2>
     <p style="font-size:14px;color:var(--text-soft);margin-bottom:12px">
-      決策矩陣用在<strong>創意發想收斂之後、動手做原型之前</strong>：把各方案依準則逐項評分、乘上權重加總,
-      讓「選哪個方案」有可比較的依據,而不是只憑直覺。
+      決策矩陣用在<strong>創意發想收斂之後、動手做原型之前</strong>：把各方案依準則逐項評分、乘上權重加總，
+      讓「選哪個方案」有可比較的依據，而不是只憑直覺。
     </p>
     <div class="mind-toolbar">
       <button class="btn btn-primary btn-sm" id="dmAddCrit">＋ 準則</button>
@@ -185,8 +186,8 @@
     </div>
     <p style="font-size:12px;color:var(--text-muted);margin-top:8px">
       加權總分 ＝ Σ（權重 × 評分）。總分最高的方案整欄會亮綠色並戴上 👑。
-      評分一律「越好越高分」:成本、難度、工時這類<strong>越少越好</strong>的準則要反向計分(例如越便宜給越高分)。
-      準則與方案名稱皆可直接點選改名,內容自動儲存於本機瀏覽器（上限 6 準則 × 5 方案）。
+      評分一律「越好越高分」：成本、難度、工時這類<strong>越少越好</strong>的準則要反向計分（例如越便宜給越高分）。
+      準則與方案名稱皆可直接點選改名，內容自動儲存於本機瀏覽器（上限 6 準則 × 5 方案）。
     </p>
   </section>
 
@@ -194,24 +195,24 @@
   <section class="content-section" style="margin-top:22px">
     <h2>🧗 失敗路徑：直覺選方案的代價</h2>
     <p style="font-size:14px;color:var(--text-soft)">
-      失敗不是繞路,而是學習的一部分。看看這個真實會發生的專題情境:
+      失敗不是繞路，而是學習的一部分。看看這個真實會發生的專題情境：
     </p>
     <div class="fail-path">
       <div class="fp-step">
         <span class="fp-tag fp-try">嘗試</span>
-        <p>專題小組只憑直覺,選了看起來<strong>最炫</strong>的方案,立刻動手開做。</p>
+        <p>專題小組只憑直覺，選了看起來<strong>最炫</strong>的方案，立刻動手開做。</p>
       </div>
       <div class="fp-step">
         <span class="fp-tag fp-fail">失敗</span>
-        <p>做到一半才發現:材料費早已超出預算,加工時數也遠超過課堂能給的時間。</p>
+        <p>做到一半才發現：材料費早已超出預算，加工時數也遠超過課堂能給的時間。</p>
       </div>
       <div class="fp-step">
         <span class="fp-tag fp-pivot">改用</span>
-        <p>回頭用上方的<strong>決策矩陣</strong>,把成本、工時列為高權重準則重新評估,換成務實可完成的方案。</p>
+        <p>回頭用上方的<strong>決策矩陣</strong>，把成本、工時列為高權重準則重新評估，換成務實可完成的方案。</p>
       </div>
       <div class="fp-step">
         <span class="fp-tag fp-learn">學到</span>
-        <p>收斂方案要有<strong>可比較的依據</strong>。直覺不必丟掉——把「吸引力」放進矩陣,變成其中一列準則就好。</p>
+        <p>收斂方案要有<strong>可比較的依據</strong>。直覺不必丟掉——把「吸引力」放進矩陣，變成其中一列準則就好。</p>
       </div>
     </div>
   </section>
@@ -219,7 +220,7 @@
   <div class="activity-box">
     <span class="ab-label">✅ 完成本模組</span>
     <p style="font-size:13.5px;color:var(--text-soft)">
-      編輯心智圖（新增或修改節點）、調整甘特圖任務時程,或編輯決策矩陣,即可完成本模組。內容會自動儲存於本機瀏覽器。
+      編輯心智圖（新增或修改節點）、調整甘特圖任務時程，或編輯決策矩陣，即可完成本模組。內容會自動儲存於本機瀏覽器。
     </p>
     <button class="btn btn-primary btn-sm" id="doneBtn" disabled style="margin-top:10px">完成專題規劃</button>
   </div>
@@ -234,7 +235,7 @@
 <script src="../../vendor/frappe-gantt/frappe-gantt.umd.js"></script>
 <script src="../../js/main.js"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/planner.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch1-engineering/pages/planner.html"></script>
+<script src="../js/planner.js?v=r3"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch1-engineering/pages/planner.html"></script>
 </body>
 </html>

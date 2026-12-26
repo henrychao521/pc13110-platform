@@ -13,30 +13,30 @@ const TASKS = [
     before: { rectW: 112, holeDX: 30, holeDY: 26, scale: 1, copies: 1 },
     after:  { rectW: 168, holeDX: 30, holeDY: 26, scale: 1, copies: 1 },
     handUnits: 8, cadUnits: 1,
-    handNote: '必須找出那一邊、擦掉,再依尺規一筆一筆重畫。',
-    cadNote: '直接修改寬度的「尺寸數值」,圖面立刻自動更新。',
-    takeaway: 'CAD 的尺寸是「參數」——改數字就改圖,這就是參數化設計。' },
+    handNote: '必須找出那一邊、擦掉，再依尺規一筆一筆重畫。',
+    cadNote: '直接修改寬度的「尺寸數值」，圖面立刻自動更新。',
+    takeaway: 'CAD 的尺寸是「參數」——改數字就改圖，這就是參數化設計。' },
   { name: '修正圓孔位置',
     before: { rectW: 130, holeDX: 26, holeDY: 24, scale: 1, copies: 1 },
     after:  { rectW: 130, holeDX: 96, holeDY: 52, scale: 1, copies: 1 },
     handUnits: 14, cadUnits: 2,
-    handNote: '橡皮擦難以擦淨,紙面留下髒污與凹痕。',
-    cadNote: '選取圓孔、輸入新座標,圖面乾淨如新。',
-    takeaway: '手繪修改會「留下痕跡」;CAD 的修改乾淨、可逆、不留殘影。' },
+    handNote: '橡皮擦難以擦淨，紙面留下髒污與凹痕。',
+    cadNote: '選取圓孔、輸入新座標，圖面乾淨如新。',
+    takeaway: '手繪修改會「留下痕跡」；CAD 的修改乾淨、可逆、不留殘影。' },
   { name: '整體縮小',
     before: { rectW: 140, holeDX: 36, holeDY: 30, scale: 1, copies: 1 },
     after:  { rectW: 140, holeDX: 36, holeDY: 30, scale: 0.6, copies: 1 },
     handUnits: 30, cadUnits: 1,
-    handNote: '幾乎等於整張圖重畫,每條線都要重新換算比例。',
-    cadNote: '一個「縮放」指令,電腦精準完成所有換算。',
-    takeaway: 'CAD 由電腦運算定義尺寸,縮放、陣列都不會累積誤差。' },
+    handNote: '幾乎等於整張圖重畫，每條線都要重新換算比例。',
+    cadNote: '一個「縮放」指令，電腦精準完成所有換算。',
+    takeaway: 'CAD 由電腦運算定義尺寸，縮放、陣列都不會累積誤差。' },
   { name: '複製給同學',
     before: { rectW: 96, holeDX: 24, holeDY: 22, scale: 0.84, copies: 1 },
     after:  { rectW: 96, holeDX: 24, holeDY: 22, scale: 0.84, copies: 2 },
     handUnits: 20, cadUnits: 1,
-    handNote: '重新描圖會失真——複製出的第二份,和原稿長得不一樣。',
-    cadNote: '複製數位檔案,第二份與原稿完全相同,且都能繼續編輯。',
-    takeaway: '數位檔案易於保存與複製,這是紙本永遠做不到的。' },
+    handNote: '重新描圖會失真——複製出的第二份，和原稿長得不一樣。',
+    cadNote: '複製數位檔案，第二份與原稿完全相同，且都能繼續編輯。',
+    takeaway: '數位檔案易於保存與複製，這是紙本永遠做不到的。' },
 ];
 
 /* ---- 取得零件位置 ---- */
@@ -252,9 +252,9 @@ function finishTask(idx, task) {
   if (!chip.classList.contains('cleared')) { chip.classList.add('cleared'); cleared++; }
   document.getElementById('taskResult').innerHTML = `
     <div style="background:#FFF7ED;border-left:3px solid #D97706;padding:7px 11px;border-radius:6px;margin-bottom:4px">
-      ✏️ <strong>手繪</strong>:${task.handNote}</div>
+      ✏️ <strong>手繪</strong>：${task.handNote}</div>
     <div style="background:var(--theme-light);border-left:3px solid var(--theme);padding:7px 11px;border-radius:6px;margin-bottom:6px">
-      🖥️ <strong>CAD</strong>:${task.cadNote}</div>
+      🖥️ <strong>CAD</strong>：${task.cadNote}</div>
     <div style="font-weight:700;color:var(--theme-dark)">💡 ${task.takeaway}</div>`;
   if (cleared >= TASKS.length && !quizBuilt) {
     if (typeof SoundFX !== 'undefined') SoundFX.win();
@@ -287,12 +287,12 @@ window.addEventListener('resize', () => {
 
 /* ---- CAD 應用領域圖鑑 ---- */
 const APPS = [
-  { icon: '🏛️', name: '建築業', detail: '住宅、商業大樓、橋梁與公共建設的規劃與設計。建築資訊模型（BIM）是從 CAD 發展出來的,在 3D 模型裡再加上材料、數量、施工等資訊。' },
-  { icon: '🚗', name: '製造業', detail: '汽車、飛機、船舶、機械設備、電子產品與家電的設計與開發,是 CAD 應用最深的領域。' },
-  { icon: '🪑', name: '消費性產品', detail: '家具、玩具、運動器材到包裝設計,讓產品在量產前就能反覆驗證外觀與機能。' },
-  { icon: '👗', name: '時尚產業', detail: '服裝打版與珠寶設計。3D 試衣與客製化珠寶,大幅縮短打樣的時間與成本。' },
-  { icon: '🎮', name: '電影與遊戲', detail: '3D 模型建構與場景設計。電影特效與遊戲世界,背後都是大量的數位建模工作。' },
-  { icon: '🦷', name: '醫療領域', detail: '客製化植入物設計,如假牙、人工關節,以及各式醫療器材,能完全貼合每位病人的身體。' },
+  { icon: '🏛️', name: '建築業', detail: '住宅、商業大樓、橋梁與公共建設的規劃與設計。建築資訊模型（BIM）是從 CAD 發展出來的，在 3D 模型裡再加上材料、數量、施工等資訊。' },
+  { icon: '🚗', name: '製造業', detail: '汽車、飛機、船舶、機械設備、電子產品與家電的設計與開發，是 CAD 應用最深的領域。' },
+  { icon: '🪑', name: '消費性產品', detail: '家具、玩具、運動器材到包裝設計，讓產品在量產前就能反覆驗證外觀與機能。' },
+  { icon: '👗', name: '時尚產業', detail: '服裝打版與珠寶設計。3D 試衣與客製化珠寶，大幅縮短打樣的時間與成本。' },
+  { icon: '🎮', name: '電影與遊戲', detail: '3D 模型建構與場景設計。電影特效與遊戲世界，背後都是大量的數位建模工作。' },
+  { icon: '🦷', name: '醫療領域', detail: '客製化植入物設計，如假牙、人工關節，以及各式醫療器材，能完全貼合每位病人的身體。' },
 ];
 (function buildApps() {
   const grid = document.getElementById('appGrid');
@@ -316,9 +316,9 @@ function buildQuiz() {
   quizBuilt = true;
   document.getElementById('quizGate').textContent = '完成下方 3 題即可完成本模組。';
   const QUIZ = [
-    { question: 'CAD 最主要的價值之一是「修改設計只需點選幾下」,這屬於哪一個面向?',
+    { question: 'CAD 最主要的價值之一是「修改設計只需點選幾下」，這屬於哪一個面向？',
       options: [
-        { text: '提升設計效率與精度', correct: true, explain: '正確。快速修改、減少人為誤差,正是「效率與精度」的核心。' },
+        { text: '提升設計效率與精度', correct: true, explain: '正確。快速修改、減少人為誤差，正是「效率與精度」的核心。' },
         { text: '強化模擬與分析', correct: false,
         explain: '模擬與分析指的是用 CAD 做應力、跌落等測試；「點幾下就能修改」屬於效率與精度。' },
         { text: '促進協同作業', correct: false,
@@ -326,20 +326,20 @@ function buildQuiz() {
         { text: '降低用電量', correct: false,
         explain: '課本列出的 CAD 價值（效率與精度、模擬與分析、協同作業、複雜設計）不包括降低用電量。' },
       ] },
-    { question: '在數位製造流程中,負責「把設計轉成機器看得懂的加工指令」的是哪一項?',
+    { question: '在數位製造流程中，負責「把設計轉成機器看得懂的加工指令」的是哪一項？',
       options: [
-        { text: 'CAD（電腦輔助設計)', correct: false,
+        { text: 'CAD（電腦輔助設計）', correct: false,
         explain: 'CAD 負責建立設計圖與 3D 模型，還不是機器看得懂的加工指令。' },
-        { text: 'CAE（電腦輔助工程)', correct: false,
+        { text: 'CAE（電腦輔助工程）', correct: false,
         explain: 'CAE 負責工程分析與模擬（例如應力分析），不產生加工指令。' },
-        { text: 'CAM（電腦輔助製造)', correct: true, explain: '正確。CAM 負責產生 G-code、刀具路徑等加工指令。' },
+        { text: 'CAM（電腦輔助製造）', correct: true, explain: '正確。CAM 負責產生 G-code、刀具路徑等加工指令。' },
         { text: 'CPU（中央處理器）', correct: false,
         explain: 'CPU 是電腦的運算晶片，不是數位製造流程中的一個階段。' },
       ] },
-    { question: '從動畫中你觀察到:手繪修改後紙面留下痕跡,CAD 修改後乾淨如新。這說明 CAD 的什麼優勢?',
+    { question: '從動畫中你觀察到：手繪修改後紙面留下痕跡，CAD 修改後乾淨如新。這說明 CAD 的什麼優勢？',
       options: [
-        { text: '修改乾淨、可逆,不會破壞圖面品質', correct: true,
-          explain: '正確。CAD 以指令修改,圖面不留殘影,可反覆編輯。' },
+        { text: '修改乾淨、可逆，不會破壞圖面品質', correct: true,
+          explain: '正確。CAD 以指令修改，圖面不留殘影，可反覆編輯。' },
         { text: 'CAD 的紙比較貴', correct: false,
         explain: 'CAD 在電腦上作業，不需要用紙；差別在修改方式，不在紙的價錢。' },
         { text: '手繪比較環保', correct: false,
@@ -363,7 +363,7 @@ function buildQuiz() {
           if (correct) {
             answered++;
             if (answered === QUIZ.length) {
-              celebrateModule('ch2-cad', '為什麼需要 CAD?');
+              celebrateModule('ch2-cad', '為什麼需要 CAD？');
               document.getElementById('nextBtn').classList.add('pop-in');
             }
           }   /* 答錯:解說下方的「再試一次」由學生自己按 */

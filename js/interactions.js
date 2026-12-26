@@ -284,11 +284,11 @@ window.Interactions = (function() {
         });
         const isCorrect = opt.correct;
         if (logKey && window.SheetTrack) SheetTrack.attempt(logPage, logKey, { ok: isCorrect, a: String.fromCharCode(65 + i) });
-        feedbackEl.innerHTML = `<div style="background:${isCorrect ? 'var(--success-light)' : 'var(--danger-light)'};color:${isCorrect ? '#15803d' : '#a72d2d'};padding:10px 14px;border-radius:8px;border-left:3px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✓ 答對！' : '✗ 不正確。'} ${isCorrect || opt.explain ? (opt.explain || '') : (() => { const c = options.find(o => o.correct)?.explain || ''; return c ? '正解說明:' + c.replace(/^正確[。!！,，]\s*/, '') : ''; })()}</div>`;
+        feedbackEl.innerHTML = `<div style="background:${isCorrect ? 'var(--success-light)' : 'var(--danger-light)'};color:${isCorrect ? '#15803d' : '#a72d2d'};padding:10px 14px;border-radius:8px;border-left:3px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'}">${isCorrect ? '✓ 答對！' : '✗ 不正確。'} ${isCorrect || opt.explain ? (opt.explain || '') : (() => { const c = options.find(o => o.correct)?.explain || ''; return c ? '正解說明：' + c.replace(/^正確[。!！,，]\s*/, '') : ''; })()}</div>`;
         if (!isCorrect && typeof onRetry === 'function') {
           const row = document.createElement('div');
           row.className = 'dq-retry-row';
-          row.innerHTML = '<span>看完解說後再作答一次,答對才算通過。</span>';
+          row.innerHTML = '<span>看完解說後再作答一次，答對才算通過。</span>';
           const retry = document.createElement('button');
           retry.type = 'button';
           retry.className = 'btn btn-primary btn-sm dq-retry';

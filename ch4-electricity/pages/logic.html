@@ -62,32 +62,32 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 4-3・電路隨堂實作</div>
     <h1>邏輯與感應電路</h1>
-    <p>簡單的開關,組合起來就能表達「邏輯」;再加上感測元件,電路就能「感知環境」自動反應。</p>
+    <p>簡單的開關，組合起來就能表達「邏輯」；再加上感測元件，電路就能「感知環境」自動反應。</p>
   </div>
 
   <section class="content-section">
-    <h2>AND 與 OR:電路中的邏輯</h2>
+    <h2>AND 與 OR：電路中的邏輯</h2>
     <p>
-      <strong>AND(及/且)</strong>:需要「同時成立」輸出才成立。例如登入網站要帳號「且」密碼都正確,
-      任一項不對就無法登入。在電路中,把兩個開關<strong>串聯</strong>,就形成 AND 邏輯。
+      <strong>AND（及/且）</strong>：需要「同時成立」輸出才成立。例如登入網站要帳號「且」密碼都正確，
+      任一項不對就無法登入。在電路中，把兩個開關<strong>串聯</strong>，就形成 AND 邏輯。
     </p>
     <p>
-      <strong>OR(或)</strong>:只要有「一條成立」輸出就成立。例如建築物的警報,偵測到煙霧「或」高溫
-      任一條件,警報都會響。在電路中,把兩個開關<strong>並聯</strong>,就形成 OR 邏輯。
+      <strong>OR（或）</strong>：只要有「一條成立」輸出就成立。例如建築物的警報，偵測到煙霧「或」高溫
+      任一條件，警報都會響。在電路中，把兩個開關<strong>並聯</strong>，就形成 OR 邏輯。
     </p>
   </section>
 
   <!-- 互動①:邏輯閘實驗 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:AND / OR 邏輯實驗</span>
-    <h3 style="margin-bottom:4px">切換開關,觀察 LED 與真值表</h3>
+    <span class="ab-label">🧪 動手操作：AND / OR 邏輯實驗</span>
+    <h3 style="margin-bottom:4px">切換開關，觀察 LED 與真值表</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      切換接線模式(串聯=AND、並聯=OR),撥動兩個開關 S₁、S₂,看 LED 是否亮、真值表如何填入。
+      切換接線模式（串聯=AND、並聯=OR），撥動兩個開關 S₁、S₂，看 LED 是否亮、真值表如何填入。
     </p>
     <div class="logic-lab">
       <div style="text-align:center">
-        <button class="btn btn-ghost btn-sm logicmode on" data-mode="and">串聯(AND)</button>
-        <button class="btn btn-ghost btn-sm logicmode" data-mode="or">並聯(OR)</button>
+        <button class="btn btn-ghost btn-sm logicmode on" data-mode="and">串聯（AND）</button>
+        <button class="btn btn-ghost btn-sm logicmode" data-mode="or">並聯（OR）</button>
       </div>
       <div class="sw-row">
         <div style="text-align:center"><div class="sw" id="sw1"></div><div style="font-size:12px;margin-top:4px">開關 S₁</div></div>
@@ -100,20 +100,20 @@
 
   <!-- 互動①.5:NAND / NOR / XOR 擴充 -->
   <div class="activity-box">
-    <span class="ab-label">🔁 進階邏輯閘:NAND / NOR / XOR</span>
+    <span class="ab-label">🔁 進階邏輯閘：NAND / NOR / XOR</span>
     <h3 style="margin-bottom:4px">七個基本邏輯閘真值表互動</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      除了 AND 與 OR,還有<strong>反向</strong>(NOT、NAND、NOR)與<strong>互斥</strong>(XOR、XNOR)幾個重要的邏輯閘。
-      切換閘類型、點兩個輸入按鈕(A、B)看符號、輸出 Y、與真值表的對應。
-      <strong>挑戰</strong>:NAND 被稱為「通用邏輯閘」,因為只要 NAND 就能組出任何其他邏輯——你能用兩個 NAND 組出 AND 嗎?(提示:先想想怎麼讓一個 NAND 只做「反相」)
+      除了 AND 與 OR，還有<strong>反向</strong>（NOT、NAND、NOR）與<strong>互斥</strong>（XOR、XNOR）幾個重要的邏輯閘。
+      切換閘類型、點兩個輸入按鈕（A、B）看符號、輸出 Y、與真值表的對應。
+      <strong>挑戰</strong>：NAND 被稱為「通用邏輯閘」，因為只要 NAND 就能組出任何其他邏輯——你能用兩個 NAND 組出 AND 嗎？（提示：先想想怎麼讓一個 NAND 只做「反相」）
     </p>
     <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:14px;align-items:start" id="lgxStage">
       <div class="lgx-side" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px">
         <div class="lgx-gates" id="lgxGates" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px"></div>
         <svg id="lgxSvg" viewBox="0 0 320 160" style="display:block;width:100%;max-height:200px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px"></svg>
         <div style="display:flex;gap:12px;justify-content:center;margin-top:10px;font-size:13px;font-weight:700">
-          <button id="lgxA" type="button" style="padding:8px 14px;border-radius:8px;border:2px solid var(--theme);background:#fff;color:var(--theme);cursor:pointer;font-weight:700">A = 0</button>
-          <button id="lgxB" type="button" style="padding:8px 14px;border-radius:8px;border:2px solid var(--theme);background:#fff;color:var(--theme);cursor:pointer;font-weight:700">B = 0</button>
+          <button id="lgxA" type="button" style="padding:8px 6px;min-width:58px;white-space:nowrap;border-radius:8px;border:2px solid var(--theme);background:#fff;color:var(--theme);cursor:pointer;font-weight:700">A = 0</button>
+          <button id="lgxB" type="button" style="padding:8px 6px;min-width:58px;white-space:nowrap;border-radius:8px;border:2px solid var(--theme);background:#fff;color:var(--theme);cursor:pointer;font-weight:700">B = 0</button>
         </div>
       </div>
       <div>
@@ -125,21 +125,21 @@
 
   <!-- 互動①.6:NAND 萬用閘拼接 -->
   <div class="activity-box">
-    <span class="ab-label">🧩 動手拼接:用兩個 NAND 組出 AND</span>
-    <h3 style="margin-bottom:4px">第二個 NAND 該怎麼接?</h3>
+    <span class="ab-label">🧩 動手拼接：用兩個 NAND 組出 AND</span>
+    <h3 style="margin-bottom:4px">第二個 NAND 該怎麼接？</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      接續上面的挑戰:第一個 NAND 已經接好輸入 A、B,輸出 M = ¬(A·B)。
-      要讓整體等效 AND,第二個 NAND 該怎麼接?點選一種接法,接線圖會即時重繪,
+      接續上面的挑戰：第一個 NAND 已經接好輸入 A、B，輸出 M = ¬（A·B）。
+      要讓整體等效 AND，第二個 NAND 該怎麼接？點選一種接法，接線圖會即時重繪，
       再把「你的接法」的真值表與標準 AND 逐列比對。
     </p>
     <div id="nubOpts" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-      <button class="nubopt" data-o="inv" type="button">A. 兩輸入接在一起(反相器)</button>
+      <button class="nubopt" data-o="inv" type="button">A. 兩輸入接在一起（反相器）</button>
       <button class="nubopt" data-o="dup" type="button">B. 兩輸入照舊接 A、B</button>
       <button class="nubopt" data-o="zero" type="button">C. 一腳接 M、一腳接 0</button>
     </div>
     <svg id="nubSvg" viewBox="0 0 560 210" style="display:block;width:100%;max-height:240px;background:#F8FAFC;border:1px solid var(--border);border-radius:8px"></svg>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
-      <div><div class="nub-th">你的接法(A,B → Y)</div><table class="truth" id="nubTruth"></table></div>
+      <div><div class="nub-th">你的接法（A,B → Y）</div><table class="truth" id="nubTruth"></table></div>
       <div><div class="nub-th">標準 AND(Y = A · B)</div><table class="truth" id="nubAnd"></table></div>
     </div>
     <div id="nubInfo" style="font-size:13px;color:var(--text-soft);margin-top:10px;padding:8px 12px;background:var(--bg-soft);border-radius:8px;line-height:1.7"></div>
@@ -148,22 +148,22 @@
   <section class="content-section">
     <h2>光感應自動開關電路</h2>
     <p>
-      路燈需要「天黑自動開、天亮自動關」。要做到這件事,電路必須能<strong>偵測環境亮度</strong>。
-      關鍵元件是<strong>光敏電阻(CdS)</strong>——它的阻值會隨光線變化:光線亮時阻值低、光線暗時阻值高。
+      路燈需要「天黑自動開、天亮自動關」。要做到這件事，電路必須能<strong>偵測環境亮度</strong>。
+      關鍵元件是<strong>光敏電阻（CdS）</strong>——它的阻值會隨光線變化：光線亮時阻值低、光線暗時阻值高。
     </p>
     <p>
-      但光敏電阻只會「改變阻值」,本身不會輸出電壓訊號。所以要搭配一顆固定電阻,組成
-      <strong>分壓電路</strong>,藉由量測分壓點的電壓來反映環境的明暗。當電壓達到設定值,
-      就透過<strong>電晶體</strong>當開關、驅動<strong>繼電器</strong>,點亮路燈。
+      但光敏電阻只會「改變阻值」，本身不會輸出電壓訊號。所以要搭配一顆固定電阻，組成
+      <strong>分壓電路</strong>，藉由量測分壓點的電壓來反映環境的明暗。當電壓達到設定值，
+      就透過<strong>電晶體</strong>當開關、驅動<strong>繼電器</strong>，點亮路燈。
     </p>
   </section>
 
   <!-- 互動②:光感應路燈 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:光感應路燈模擬</span>
-    <h3 style="margin-bottom:4px">拖動環境亮度,看路燈自動反應</h3>
+    <span class="ab-label">🧪 動手操作：光感應路燈模擬</span>
+    <h3 style="margin-bottom:4px">拖動環境亮度，看路燈自動反應</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      拖動「環境亮度」滑桿模擬白天到夜晚。觀察光敏電阻的阻值、分壓點電壓,
+      拖動「環境亮度」滑桿模擬白天到夜晚。觀察光敏電阻的阻值、分壓點電壓，
       以及路燈如何在天黑時<strong>自動點亮</strong>。
     </p>
     <canvas id="skyCanvas"></canvas>
@@ -180,8 +180,8 @@
     <span class="kb-label">💡 知識小百科</span>
     <h4>分壓電路與感測</h4>
     <p>
-      許多感測器(光敏電阻、熱敏電阻等)都只會「改變阻值」。要把阻值變化轉成電路看得懂的
-      <strong>電壓變化</strong>,最常用的方法就是「分壓電路」:讓感測元件與一顆固定電阻串聯,
+      許多感測器（光敏電阻、熱敏電阻等）都只會「改變阻值」。要把阻值變化轉成電路看得懂的
+      <strong>電壓變化</strong>，最常用的方法就是「分壓電路」：讓感測元件與一顆固定電阻串聯，
       量測它們之間那一點的電壓。這是電子感測的基本技巧——第 5 章的感測器也會用到。
     </p>
   </div>
@@ -196,7 +196,7 @@
   <div class="resource-grid">
     <a class="resource-card" href="https://learn.sparkfun.com/tutorials/voltage-dividers" target="_blank" rel="noopener">
       <span class="rc-icon">📐</span>
-      <span><span class="rc-title">SparkFun:分壓電路</span>
+      <span><span class="rc-title">SparkFun：分壓電路</span>
       <span class="rc-src">learn.sparkfun.com</span>
       <span class="rc-desc">分壓電路與感測元件的應用教學。</span></span>
     </a>
@@ -219,8 +219,8 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/logic.js?v=r3"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch4-electricity/pages/logic.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/logic.js?v=r5"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch4-electricity/pages/logic.html"></script>
 </body>
 </html>

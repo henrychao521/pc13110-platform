@@ -66,26 +66,26 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 2-3・數位加工機具操作</div>
     <h1>3D 列印操作</h1>
-    <p>3D 列印是「加法製造」——把材料一層一層堆疊起來,形成立體物件。本模組帶你完整操作一次:從切片設定到逐層列印。</p>
+    <p>3D 列印是「加法製造」——把材料一層一層堆疊起來，形成立體物件。本模組帶你完整操作一次：從切片設定到逐層列印。</p>
   </div>
 
   <section class="content-section">
     <h2>3D 列印的原理</h2>
     <p>
-      校園與家庭最常見的 3D 列印技術是 <strong>FDM（Fused Deposition Modeling,熔融沉積成型)</strong>。
-      它把塑膠線材（常見如 PLA）加熱熔化,透過噴頭擠出,在平台上<strong>逐層堆疊</strong>,
-      層層相黏,最後形成立體物件。
+      校園與家庭最常見的 3D 列印技術是 <strong>FDM（Fused Deposition Modeling，熔融沉積成型）</strong>。
+      它把塑膠線材（常見如 PLA）加熱熔化，透過噴頭擠出，在平台上<strong>逐層堆疊</strong>，
+      層層相黏，最後形成立體物件。
     </p>
     <p>
-      因為是「逐層往上疊」,3D 列印能做出 CNC 難以加工的<strong>內部中空、複雜結構</strong>;
-      但也因此有一個先天限制——<strong>懸空的部分需要「支撐」</strong>,否則材料會憑空掉落。
+      因為是「逐層往上疊」，3D 列印能做出 CNC 難以加工的<strong>內部中空、複雜結構</strong>；
+      但也因此有一個先天限制——<strong>懸空的部分需要「支撐」</strong>，否則材料會憑空掉落。
     </p>
     <div class="fig-grid">
       <figure class="figure">
         <img src="../../assets/photos/fdm-printer.jpg" alt="FDM 桌上型 3D 印表機" loading="lazy">
         <figcaption>
           <span class="fc-t">FDM 桌上型 3D 印表機</span>
-          噴頭加熱熔化線材,在平台上逐層堆疊。
+          噴頭加熱熔化線材，在平台上逐層堆疊。
           📷 Jonathan Juursema・CC BY-SA 3.0・<a href="https://commons.wikimedia.org/wiki/File:Felix_3D_Printer_-_Printing_Set-up_With_Examples.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -93,7 +93,7 @@
         <img src="../../assets/photos/pla-filament.jpg" alt="各色 3D 列印 PLA 線材" loading="lazy">
         <figcaption>
           <span class="fc-t">3D 列印線材（PLA）</span>
-          FDM 使用的塑膠線材,捲繞成盤,有多種顏色。
+          FDM 使用的塑膠線材，捲繞成盤，有多種顏色。
           📷 Suit・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:3D-Druck-Filament_in_verschiedenen_Farben.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -101,10 +101,10 @@
   </section>
 
   <section class="content-section">
-    <h2>🔭 立體模型(可旋轉)</h2>
-    <p>拖曳旋轉、滾輪縮放,從各角度認識 FDM 桌上型 3D 印表機的構造(框架、列印平台、擠出頭、線材軸)。</p>
+    <h2>🔭 立體模型（可旋轉）</h2>
+    <p>拖曳旋轉、按住 Ctrl（Mac 為 Command）滾輪縮放，從各角度認識 FDM 桌上型 3D 印表機的構造（框架、熱床、噴頭組、擠出機、料架）。</p>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden;margin-top:8px">
-      <model-viewer src="../../assets/models/printer3d.glb?v=6" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer alt="桌上型 3D 印表機" src="../../assets/models/printer3d.glb?v=7" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
     </div>
     <p style="font-size:13px;color:#64748b;margin-top:6px">💡 依常見桌上型 3D 印表機尺寸建立的示意模型。</p>
   </section>
@@ -113,20 +113,20 @@
     <h2>3D 列印的操作流程</h2>
     <div class="timeline">
       <div class="tl-item"><div class="tl-year">① 建模</div>
-        <div class="tl-text">用 CAD 軟體設計 3D 模型,匯出成 <code>.stl</code> 等格式。</div></div>
+        <div class="tl-text">用 CAD 軟體設計 3D 模型，匯出成 <code>.stl</code> 等格式。</div></div>
       <div class="tl-item"><div class="tl-year">② 切片</div>
-        <div class="tl-text">用切片軟體（Slicer）把模型「切」成一層層,設定層高、填充、支撐,產生機器看得懂的 <code>G-code</code>。</div></div>
+        <div class="tl-text">用切片軟體（Slicer）把模型「切」成一層層，設定層高、填充、支撐，產生機器看得懂的 <code>G-code</code>。</div></div>
       <div class="tl-item"><div class="tl-year">③ 列印</div>
-        <div class="tl-text">印表機讀取 G-code,控制噴頭與平台,逐層擠出材料堆疊成形。</div></div>
+        <div class="tl-text">印表機讀取 G-code，控制噴頭與平台，逐層擠出材料堆疊成形。</div></div>
       <div class="tl-item"><div class="tl-year">④ 後處理</div>
-        <div class="tl-text">取下成品,移除支撐、毛邊,必要時打磨、上色。</div></div>
+        <div class="tl-text">取下成品，移除支撐、毛邊，必要時打磨、上色。</div></div>
     </div>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
-      <h4>G-code:機器的語言</h4>
+      <h4>G-code：機器的語言</h4>
       <p>
-        <strong>G-code</strong> 是數位加工機具（3D 印表機、CNC）共通的控制指令碼。它由一行行指令組成,
-        例如「移動到座標 (X,Y,Z)」「擠出多少材料」「噴頭加熱到幾度」。切片軟體的工作,
+        <strong>G-code</strong> 是數位加工機具（3D 印表機、CNC）共通的控制指令碼。它由一行行指令組成，
+        例如「移動到座標（X,Y,Z）」「擠出多少材料」「噴頭加熱到幾度」。切片軟體的工作，
         就是把立體模型翻譯成這一長串 G-code。
       </p>
     </div>
@@ -134,11 +134,11 @@
 
   <!-- 互動：切片與列印模擬器 -->
   <div class="activity-box">
-    <span class="ab-label">🛠️ 動手操作:切片與列印模擬器</span>
+    <span class="ab-label">🛠️ 動手操作：切片與列印模擬器</span>
     <h3 style="margin-bottom:4px">操作一台 3D 印表機</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:12px">
-      選擇模型、調整切片參數,然後按「開始列印」,觀察它如何<strong>逐層堆疊</strong>成形。
-      <strong>挑戰:成功印出「拱橋」模型(它有懸空,想想需不需要支撐)。</strong>
+      選擇模型、調整切片參數，然後按「開始列印」，觀察它如何<strong>逐層堆疊</strong>成形。
+      <strong>挑戰：成功印出「拱橋」模型（它有懸空，想想需不需要支撐）。</strong>
     </p>
     <div class="printer-sim">
       <div>
@@ -181,18 +181,18 @@
     <table class="data">
       <thead><tr><th>參數</th><th>說明</th><th>取捨</th></tr></thead>
       <tbody>
-        <tr><td><strong>層高</strong> Layer Height</td><td>每一層的厚度,常見 0.1～0.3 mm。</td><td>越小→表面越細緻,但層數變多、時間變長。</td></tr>
-        <tr><td><strong>填充密度</strong> Infill</td><td>物件內部的填充比例,常見 10～25%。</td><td>越高→越堅固,但越費材料、越花時間。</td></tr>
-        <tr><td><strong>支撐</strong> Support</td><td>替懸空部位搭的臨時支架,列印後拆除。</td><td>有懸空才需要;會增加耗材與後處理。</td></tr>
-        <tr><td><strong>底層附著</strong> Adhesion</td><td>Brim／Raft 等,加強模型與平台的附著。</td><td>防止列印中翹邊脫落。</td></tr>
+        <tr><td><strong>層高</strong> Layer Height</td><td>每一層的厚度，常見 0.1～0.3 mm。</td><td>越小→表面越細緻，但層數變多、時間變長。</td></tr>
+        <tr><td><strong>填充密度</strong> Infill</td><td>物件內部的填充比例，常見 10～25%。</td><td>越高→越堅固，但越費材料、越花時間。</td></tr>
+        <tr><td><strong>支撐</strong> Support</td><td>替懸空部位搭的臨時支架，列印後拆除。</td><td>有懸空才需要；會增加耗材與後處理。</td></tr>
+        <tr><td><strong>底層附著</strong> Adhesion</td><td>Brim／Raft 等，加強模型與平台的附著。</td><td>防止列印中翹邊脫落。</td></tr>
       </tbody>
     </table>
     <div class="verify-box">
       <span class="vb-label">🔍 設計時就要想到的列印限制</span>
       <ul>
-        <li><strong>懸空（Overhang）</strong>:角度過大的懸空面需要支撐,否則材料會下垂。設計時盡量讓結構「自我支撐」。</li>
-        <li><strong>壁厚</strong>:太薄的牆面印不出來或一碰就破,一般至少 2～3 條線寬。</li>
-        <li><strong>底座附著力</strong>:與平台接觸面太小,列印中容易翹起失敗。</li>
+        <li><strong>懸空（Overhang）</strong>：角度過大的懸空面需要支撐，否則材料會下垂。設計時盡量讓結構「自我支撐」。</li>
+        <li><strong>壁厚</strong>：太薄的牆面印不出來或一碰就破，一般至少 2～3 條線寬。</li>
+        <li><strong>底座附著力</strong>：與平台接觸面太小，列印中容易翹起失敗。</li>
       </ul>
     </div>
   </section>
@@ -202,10 +202,10 @@
     <div class="knowledge-box" style="background:linear-gradient(135deg,#FEF3C7,#fff);border-left-color:#D97706">
       <span class="kb-label" style="color:#B45309">⚠️ 3D 列印安全須知</span>
       <p>
-        ・<strong>高溫</strong>:噴頭可達 200℃ 以上、熱床常設在 60℃ 以上(ABS 等材料更高),列印中與剛結束時切勿徒手觸碰。<br>
-        ・<strong>通風</strong>:FDM 列印會逸散超細微粒與揮發性有機物,要在通風良好的地方操作,有條件時加上有排氣的外罩(依據:美國 NIOSH《Approaches to Safe 3D Printing》,出版品 2024-103,<a href="https://www.cdc.gov/niosh/docs/2024-103/" target="_blank" rel="noopener">cdc.gov/niosh/docs/2024-103</a>)。<br>
-        ・<strong>移動部件</strong>:噴頭與平台會快速移動,列印中勿將手伸入。<br>
-        ・<strong>留意火源</strong>:長時間列印建議有人留意,避免無人看管過夜。
+        ・<strong>高溫</strong>：噴頭可達 200℃ 以上、熱床常設在 60℃ 以上（ABS 等材料更高），列印中與剛結束時切勿徒手觸碰。<br>
+        ・<strong>通風</strong>：FDM 列印會逸散超細微粒與揮發性有機物，要在通風良好的地方操作，有條件時加上有排氣的外罩（依據：美國 NIOSH《Approaches to Safe 3D Printing》，出版品 2024-103，<a href="https://www.cdc.gov/niosh/docs/2024-103/" target="_blank" rel="noopener">cdc.gov/niosh/docs/2024-103</a>）。<br>
+        ・<strong>移動部件</strong>：噴頭與平台會快速移動，列印中勿將手伸入。<br>
+        ・<strong>留意火源</strong>：長時間列印建議有人留意，避免無人看管過夜。
       </p>
     </div>
   </section>
@@ -215,13 +215,13 @@
     <table class="data">
       <thead><tr><th>機型</th><th>品牌／產地</th><th>特點</th></tr></thead>
       <tbody>
-        <tr><td>da Vinci 系列</td><td>XYZprinting（臺灣）</td><td>臺灣本土品牌,封閉式機型對學生較安全,早年學校採用率高;原廠已於 2023 年宣布停止 3D 列印業務,校內舊機仍常見,但耗材與維修支援會逐步結束。</td></tr>
-        <tr><td>A1／P1S 系列</td><td>Bambu Lab（深圳）</td><td>自動校準、高速列印,近年自造圈的人氣機種。</td></tr>
+        <tr><td>da Vinci 系列</td><td>XYZprinting（臺灣）</td><td>臺灣本土品牌，封閉式機型對學生較安全，早年學校採用率高；原廠已於 2023 年宣布停止 3D 列印業務，校內舊機仍常見，但耗材與維修支援會逐步結束。</td></tr>
+        <tr><td>A1／P1S 系列</td><td>Bambu Lab（深圳）</td><td>自動校準、高速列印，近年自造圈的人氣機種。</td></tr>
         <tr><td>Ender-3 系列</td><td>Creality（深圳）</td><td>入門價格最親民、社群資源最豐富。</td></tr>
       </tbody>
     </table>
     <p style="font-size:12.5px;color:var(--text-muted)">
-      操作不同機型前,務必查閱該機的官方使用手冊。各廠牌手冊可於官網「支援／下載」專區取得。
+      操作不同機型前，務必查閱該機的官方使用手冊。各廠牌手冊可於官網「支援／下載」專區取得。
     </p>
   </section>
 
@@ -229,19 +229,19 @@
   <div class="resource-grid">
     <a class="resource-card" href="https://www.xyzprinting.com/zh-TW" target="_blank" rel="noopener">
       <span class="rc-icon">🇹🇼</span>
-      <span><span class="rc-title">XYZprinting（三緯國際)</span>
+      <span><span class="rc-title">XYZprinting（三緯國際）</span>
       <span class="rc-src">xyzprinting.com</span>
-      <span class="rc-desc">臺灣 3D 列印品牌官網(2023 年已宣布停止 3D 列印業務),舊機型手冊可在此查詢。</span></span>
+      <span class="rc-desc">臺灣 3D 列印品牌官網（2023 年已宣布停止 3D 列印業務），舊機型手冊可在此查詢。</span></span>
     </a>
     <a class="resource-card" href="https://bambulab.com" target="_blank" rel="noopener">
       <span class="rc-icon">🎋</span>
       <span><span class="rc-title">Bambu Lab</span>
       <span class="rc-src">bambulab.com</span>
-      <span class="rc-desc">高速 3D 列印機與 Bambu Studio 切片軟體。</span></span>
+      <span class="rc-desc">高速 3D 印表機與 Bambu Studio 切片軟體。</span></span>
     </a>
     <a class="resource-card" href="https://www.creality.com" target="_blank" rel="noopener">
       <span class="rc-icon">🟥</span>
-      <span><span class="rc-title">Creality（創想三維)</span>
+      <span><span class="rc-title">Creality（創想三維）</span>
       <span class="rc-src">creality.com</span>
       <span class="rc-desc">Ender 系列入門機種與手冊下載。</span></span>
     </a>
@@ -249,17 +249,17 @@
       <span class="rc-icon">📚</span>
       <span><span class="rc-title">Prusa Knowledge Base</span>
       <span class="rc-src">help.prusa3d.com</span>
-      <span class="rc-desc">業界公認最完整的 3D 列印知識庫(含切片觀念)。</span></span>
+      <span class="rc-desc">業界公認最完整的 3D 列印知識庫（含切片觀念）。</span></span>
     </a>
   </div>
 
   <!-- 失敗路徑:嘗試 → 失敗 → 改用 → 學到 -->
   <div class="fail-path">
-    <span class="fp-label">🧯 失敗路徑:拱橋為什麼印垮了?</span>
-    <div class="fp-step"><b>嘗試</b>把拱橋模型直立擺上平台就按下列印,想說形狀簡單應該沒問題。</div>
-    <div class="fp-step fp-bad"><b>失敗</b>印到拱洞上緣時,懸空處熔融的塑膠線往下垂,整個拱頂垮成一團「麵條」。</div>
-    <div class="fp-step"><b>改用</b>回到切片軟體把模型翻轉 90° 側躺——橋的側面平貼平台,幾乎沒有懸空,不開支撐一次印成。</div>
-    <div class="fp-step fp-good"><b>學到</b>列印方向是「免費的支撐」:遇到懸空,先想能不能換方向,再考慮開支撐——這就是 DFM(可製造性設計)的第一課。</div>
+    <span class="fp-label">🧯 失敗路徑：拱橋為什麼印垮了？</span>
+    <div class="fp-step"><b>嘗試</b>把拱橋模型直立擺上平台就按下列印，想說形狀簡單應該沒問題。</div>
+    <div class="fp-step fp-bad"><b>失敗</b>印到拱洞上緣時，懸空處熔融的塑膠線往下垂，整個拱頂垮成一團「麵條」。</div>
+    <div class="fp-step"><b>改用</b>回到切片軟體把模型翻轉 90° 側躺——橋的側面平貼平台，幾乎沒有懸空，不開支撐一次印成。</div>
+    <div class="fp-step fp-good"><b>學到</b>列印方向是「免費的支撐」：遇到懸空，先想能不能換方向，再考慮開支撐——這就是 DFM（可製造性設計）的第一課。</div>
   </div>
 
   <div class="module-nav">
@@ -270,8 +270,8 @@
 
 <script src="../../js/main.js"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/print3d.js?v=r7"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch2-fabrication/pages/print3d.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../js/print3d.js?v=r8"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch2-fabrication/pages/print3d.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body>
 </html>

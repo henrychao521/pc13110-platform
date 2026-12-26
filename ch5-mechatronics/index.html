@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第 5 章 機電整合的工程設計 ｜ PC13110</title>
+<meta name="description" content="把機構、電路和程式整合起來，用控制板、感測器和 ESP32 做出會感知、會動作的裝置。">
+<!-- 分享用 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程設計學習平台">
+<meta property="og:title" content="第 5 章 機電整合的工程設計">
+<meta property="og:description" content="把機構、電路和程式整合起來，用控制板、感測器和 ESP32 做出會感知、會動作的裝置。">
+<meta property="og:url" content="https://henrychao521.github.io/pc13110-platform/ch5-mechatronics/">
+<meta property="og:image" content="https://henrychao521.github.io/pc13110-platform/assets/og/ch5-mechatronics.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /分享用 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -32,8 +44,8 @@
     <div class="ch-eyebrow">CHAPTER 5</div>
     <h2>機電整合的工程設計</h2>
     <p>
-      把「機構」「結構」「電」「程式」整合起來,就能打造會感知、會思考、會動作的智慧裝置。
-      本章帶你認識控制板與感測器,並用 ESP32 完成屬於自己的機電整合作品。
+      把「機構」「結構」「電」「程式」整合起來，就能打造會感知、會思考、會動作的智慧裝置。
+      本章帶你認識控制板與感測器，並用 ESP32 完成屬於自己的機電整合作品。
     </p>
     <div class="ch-goals">
       <span class="ch-goal">✦ 認識各類控制板與電子周邊</span>
@@ -50,16 +62,16 @@
 <script>
 const CH5_MODULES = [
   { id: 'ch5-boards', tag: '5-1', icon: '🎛️', title: '常見控制板',
-    desc: 'Arduino、micro:bit、ESP32——比較市面上常見的控制板,學會依專案需求挑選合適的「大腦」。',
+    desc: 'Arduino、micro:bit、ESP32——比較市面上常見的控制板，學會依專案需求挑選合適的「大腦」。',
     feats: ['控制板比較', '規格判讀', '選板挑戰'], link: 'pages/boards.html' },
   { id: 'ch5-peripherals', tag: '5-2', icon: '⚙️', title: '機電整合的電子周邊',
-    desc: '伺服馬達、感測器與序列埠通訊。動手控制伺服馬達的角度,理解輸入、處理、輸出的機電整合架構。',
+    desc: '伺服馬達、感測器與序列埠通訊。動手控制伺服馬達的角度，理解輸入、處理、輸出的機電整合架構。',
     feats: ['伺服馬達控制', '感測器', '序列埠通訊'], link: 'pages/peripherals.html' },
   { id: 'ch5-esp32', tag: '5-3', icon: '🔷', title: '認識 ESP32 與實作',
-    desc: '內建 WiFi 與藍牙的 ESP32 控制板。認識腳位圖、Arduino IDE 開發流程與燒錄,並用 Wokwi 線上模擬。',
+    desc: '內建 WiFi 與藍牙的 ESP32 控制板。認識腳位圖、Arduino IDE 開發流程與燒錄，並用 Wokwi 線上模擬。',
     feats: ['ESP32 腳位圖', '燒錄流程', 'Wokwi 模擬'], link: 'pages/esp32.html' },
   { id: 'ch5-project', tag: '統整', icon: '🏆', title: '機電整合統整專題',
-    desc: '把全書所學整合起來——規劃一個「感知 → 處理 → 動作」的機電整合作品,完成你的工程設計流程。',
+    desc: '把全書所學整合起來——規劃一個「感知 → 處理 → 動作」的機電整合作品，完成你的工程設計流程。',
     feats: ['系統規劃', '感知-處理-動作', '專題提案'], link: 'pages/project.html' },
 ];
 const grid = document.getElementById('moduleGrid');

@@ -68,30 +68,30 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 3-1・桁架結構</div>
     <h1>桁架結構解算</h1>
-    <p>橋梁、屋架、起重機骨架,背後幾乎都是「桁架」。它用最少的材料,撐起最大的負載——關鍵就在三角形。</p>
+    <p>橋梁、屋架、起重機骨架，背後幾乎都是「桁架」。它用最少的材料，撐起最大的負載——關鍵就在三角形。</p>
   </div>
 
   <section class="content-section">
-    <h2>桁架是什麼?</h2>
+    <h2>桁架是什麼？</h2>
     <p>
-      <strong>桁架(Truss)</strong>是由一根根<strong>桿件(member)</strong>,在端點以
-      <strong>節點(joint)</strong>連接而成的結構。它的核心是<strong>三角形</strong>——三角形是
-      三邊長度固定後、形狀就唯一確定(不會歪斜)的多邊形,所以桁架特別穩固。
+      <strong>桁架（Truss）</strong>是由一根根<strong>桿件（member）</strong>，在端點以
+      <strong>節點（joint）</strong>連接而成的結構。它的核心是<strong>三角形</strong>——三角形是
+      三邊長度固定後、形狀就唯一確定（不會歪斜）的多邊形，所以桁架特別穩固。
     </p>
     <p>
-      桁架受力時,每根桿件只承受<strong>沿桿件方向</strong>的力,不是被「拉長」(張力)、
-      就是被「壓短」(壓力)。分析桁架,就是要算出每根桿件到底承受多大的張力或壓力。
+      桁架受力時，每根桿件只承受<strong>沿桿件方向</strong>的力，不是被「拉長」（張力）、
+      就是被「壓短」（壓力）。分析桁架，就是要算出每根桿件到底承受多大的張力或壓力。
     </p>
   </section>
 
   <!-- 互動:桁架受力 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:桁架受力視覺化</span>
-    <h3 style="margin-bottom:4px">三種桁架,受力大不同</h3>
+    <span class="ab-label">🧪 動手操作：桁架受力視覺化</span>
+    <h3 style="margin-bottom:4px">三種桁架，受力大不同</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      切換三種經典桁架,調整中央載重,觀察每根桿件的受力狀態——
-      <span style="color:#EF4444;font-weight:700">紅色=張力(被拉)</span>、
-      <span style="color:#3B82F6;font-weight:700">藍色=壓力(被壓)</span>,線條越粗代表受力越大。
+      切換三種經典桁架，調整中央載重，觀察每根桿件的受力狀態——
+      <span style="color:#EF4444;font-weight:700">紅色=張力（被拉）</span>、
+      <span style="color:#3B82F6;font-weight:700">藍色=壓力（被壓）</span>，線條越粗代表受力越大。
     </p>
     <div class="seg" id="trussSeg"></div>
     <canvas id="trussCanvas"></canvas>
@@ -108,45 +108,45 @@
     <span class="kb-label">💡 知識小百科</span>
     <h4>三種經典桁架的差異</h4>
     <p>
-      <strong>Pratt(普拉特式)</strong>:斜桿朝中央向下傾斜。受力時<strong>斜桿為張力、直桿為壓力</strong>。
-      因為較長的斜桿承受張力(鋼材抗拉性佳),最省鋼材,是鋼橋最常見的形式。<br>
-      <strong>Howe(豪氏)</strong>:斜桿方向與 Pratt 相反。受力時<strong>斜桿為壓力、直桿為張力</strong>,
-      較適合木造桁架(木材抗壓性佳)。<br>
-      <strong>Warren(華倫式)</strong>:斜桿呈 W 形交錯,沒有直桿(或只有少數)。斜桿
-      <strong>張力、壓力交替出現</strong>,結構簡潔、桿件數少。
+      <strong>Pratt（普拉特式）</strong>：斜桿朝中央向下傾斜。受力時<strong>斜桿為張力、直桿為壓力</strong>。
+      因為較長的斜桿承受張力（鋼材抗拉性佳），最省鋼材，是鋼橋最常見的形式。<br>
+      <strong>Howe（豪氏）</strong>：斜桿方向與 Pratt 相反。受力時<strong>斜桿為壓力、直桿為張力</strong>，
+      較適合木造桁架（木材抗壓性佳）。<br>
+      <strong>Warren（華倫式）</strong>：斜桿呈 W 形交錯，沒有直桿（或只有少數）。斜桿
+      <strong>張力、壓力交替出現</strong>，結構簡潔、桿件數少。
     </p>
   </div>
 
   <section class="content-section">
-    <h2>節點法(Method of Joints)</h2>
+    <h2>節點法（Method of Joints）</h2>
     <p>
-      上面的模擬器直接把答案畫給你看,但工程師是怎麼「手算」出每根桿力的?
-      最基本的方法叫<strong>節點法</strong>:把桁架的<strong>每個節點</strong>單獨切出來畫自由體圖。
-      節點是一個「點」,不會旋轉,所以每個節點只需要兩條平衡方程式
-      <strong>ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0</strong> 就能求解;
-      解完一個節點,把結果帶到相鄰節點,像推骨牌一樣把整座桁架逐一解完。
-      <strong>靜定桁架</strong>(n = 0)用節點法就能全部解出——這正是「靜定」的意義。
+      上面的模擬器直接把答案畫給你看，但工程師是怎麼「手算」出每根桿力的？
+      最基本的方法叫<strong>節點法</strong>：把桁架的<strong>每個節點</strong>單獨切出來畫自由體圖。
+      節點是一個「點」，不會旋轉，所以每個節點只需要兩條平衡方程式
+      <strong>ΣF<sub>x</sub> = 0、ΣF<sub>y</sub> = 0</strong> 就能求解；
+      解完一個節點，把結果帶到相鄰節點，像推骨牌一樣把整座桁架逐一解完。
+      <strong>靜定桁架</strong>（n = 0）用節點法就能全部解出——這正是「靜定」的意義。
     </p>
     <div class="knowledge-box">
       <span class="kb-label">⚠️ 重要提醒</span>
       <h4>每個節點只能解 2 個未知數</h4>
       <p>
-        一個節點只有 ΣF<sub>x</sub>、ΣF<sub>y</sub> 兩條方程式,所以一次<strong>最多解 2 個未知力</strong>。
+        一個節點只有 ΣF<sub>x</sub>、ΣF<sub>y</sub> 兩條方程式，所以一次<strong>最多解 2 個未知力</strong>。
         因此解題要從「未知桿力不超過 2 根」的節點下手——通常是<strong>支承節點</strong>
-        (反力已先由整體平衡求出)。若某節點掛了 3 根未知桿件,就先去解別的節點,回頭再處理它。
+        （反力已先由整體平衡求出）。若某節點掛了 3 根未知桿件，就先去解別的節點，回頭再處理它。
       </p>
     </div>
   </section>
 
   <!-- 互動:節點法逐步解算 -->
   <div class="activity-box">
-    <span class="ab-label">✏️ 動手解:節點法逐步解算</span>
+    <span class="ab-label">✏️ 動手解：節點法逐步解算</span>
     <h3 style="margin-bottom:4px">三步解出等腰三角桁架的桿力</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      <strong>題目</strong>:等腰三角桁架,跨距 4 m、高 1.5 m;左端 B 為鉸支承、右端 C 為滾支承,
+      <strong>題目</strong>：等腰三角桁架，跨距 4 m、高 1.5 m；左端 B 為鉸支承、右端 C 為滾支承，
       頂點 A 承受向下載重 <strong>P = 100 kN</strong>。
-      由對稱性,兩支承反力各為 <strong>50 kN(向上)</strong>。
-      斜桿長 = √(2² + 1.5²) = <strong>2.5 m</strong>,故 sinθ = 1.5/2.5 = <strong>0.6</strong>、cosθ = 2/2.5 = <strong>0.8</strong>。
+      由對稱性，兩支承反力各為 <strong>50 kN（向上）</strong>。
+      斜桿長 = √(2² + 1.5²) = <strong>2.5 m</strong>，故 sinθ = 1.5/2.5 = <strong>0.6</strong>、cosθ = 2/2.5 = <strong>0.8</strong>。
     </p>
     <svg viewBox="0 0 460 232" role="img" aria-label="等腰三角桁架:跨距4公尺、高1.5公尺,左鉸右滾,頂點載重100kN"
       style="width:100%;height:auto;display:block;background:var(--bg-soft);border-radius:10px;margin-bottom:8px">
@@ -187,11 +187,11 @@
     <!-- 步驟 ① -->
     <div class="mj-step" id="mjStep1">
       <span class="mj-no">步驟 ①</span>
-      <h4>取左支承節點 B,畫自由體圖</h4>
+      <h4>取左支承節點 B，畫自由體圖</h4>
       <p>
-        節點 B 只接了 2 根桿件(斜桿 AB、下弦桿 BC),未知數剛好 2 個,從這裡下手。
-        把 B 切出來,畫出作用在它身上的三個力——<strong>先假設兩根桿都是張力</strong>
-        (箭頭沿桿方向<strong>離開</strong>節點);若算出負值,就代表其實是壓力。
+        節點 B 只接了 2 根桿件（斜桿 AB、下弦桿 BC），未知數剛好 2 個，從這裡下手。
+        把 B 切出來，畫出作用在它身上的三個力——<strong>先假設兩根桿都是張力</strong>
+        （箭頭沿桿方向<strong>離開</strong>節點）；若算出負值，就代表其實是壓力。
       </p>
       <svg viewBox="0 0 320 185" role="img" aria-label="節點B自由體圖:反力50kN向上、F_BC水平向右、F_AB沿斜桿方向">
         <defs>
@@ -201,10 +201,10 @@
         </defs>
         <line x1="82" y1="121" x2="190" y2="40" stroke="#C026D3" stroke-width="2.5"
           stroke-dasharray="6 4" marker-end="url(#mjArrM)"/>
-        <text x="196" y="38" font-size="13" font-weight="700" fill="#C026D3">F<tspan dy="3" font-size="9">AB</tspan><tspan dy="-3" font-size="11">(沿斜桿)</tspan></text>
+        <text x="196" y="38" font-size="13" font-weight="700" fill="#C026D3">F<tspan dy="3" font-size="9">AB</tspan><tspan dy="-3" font-size="11">（沿斜桿）</tspan></text>
         <line x1="84" y1="130" x2="212" y2="130" stroke="#C026D3" stroke-width="2.5"
           stroke-dasharray="6 4" marker-end="url(#mjArrM)"/>
-        <text x="220" y="134" font-size="13" font-weight="700" fill="#C026D3">F<tspan dy="3" font-size="9">BC</tspan><tspan dy="-3" font-size="11">(水平)</tspan></text>
+        <text x="220" y="134" font-size="13" font-weight="700" fill="#C026D3">F<tspan dy="3" font-size="9">BC</tspan><tspan dy="-3" font-size="11">（水平）</tspan></text>
         <line x1="70" y1="172" x2="70" y2="144" stroke="#16A34A" stroke-width="3"/>
         <path d="M70 138 l-6 10 h12 Z" fill="#16A34A"/>
         <text x="16" y="162" font-size="12.5" font-weight="700" fill="#16A34A">50 kN</text>
@@ -214,24 +214,24 @@
         <text x="48" y="126" font-size="14" font-weight="800" fill="#334155">B</text>
         <text x="14" y="20" font-size="12" fill="#64748B">sinθ = 0.6、cosθ = 0.8</text>
       </svg>
-      <button class="btn btn-primary btn-sm" id="mjNext1">我看懂了,下一步 →</button>
+      <button class="btn btn-primary btn-sm" id="mjNext1">我看懂了，下一步 →</button>
     </div>
 
     <!-- 步驟 ② -->
     <div class="mj-step locked" id="mjStep2">
       <span class="mj-no">步驟 ②</span>
-      <h4>ΣF<sub>y</sub> = 0:解斜桿力 F<sub>AB</sub></h4>
+      <h4>ΣF<sub>y</sub> = 0：解斜桿力 F<sub>AB</sub></h4>
       <p>
-        垂直方向只有兩個力:反力 50 kN(向上)與 F<sub>AB</sub> 的垂直分量 F<sub>AB</sub>·sinθ。
-        列式 <strong>50 + F<sub>AB</sub> × 0.6 = 0</strong>,解出 F<sub>AB</sub>。
-        (提示:sinθ = 1.5/2.5 = 0.6;大小取絕對值填入,再選它是張力還是壓力)
+        垂直方向只有兩個力：反力 50 kN（向上）與 F<sub>AB</sub> 的垂直分量 F<sub>AB</sub>·sinθ。
+        列式 <strong>50 + F<sub>AB</sub> × 0.6 = 0</strong>，解出 F<sub>AB</sub>。
+        （提示：sinθ = 1.5/2.5 = 0.6；大小取絕對值填入，再選它是張力還是壓力）
       </p>
       <div class="calc-row">
         <span>F<sub>AB</sub> 大小</span><input type="text" id="mjIn2" inputmode="decimal" placeholder="?">
-        <span>kN,受力狀態:</span>
+        <span>kN，受力狀態：</span>
         <span class="mj-choice" id="mjTc2">
-          <button type="button" data-tc="T">張力(被拉)</button>
-          <button type="button" data-tc="C">壓力(被壓)</button>
+          <button type="button" data-tc="T">張力（被拉）</button>
+          <button type="button" data-tc="C">壓力（被壓）</button>
         </span>
         <button class="btn btn-primary btn-sm" id="mjCheck2">驗算</button>
       </div>
@@ -241,18 +241,18 @@
     <!-- 步驟 ③ -->
     <div class="mj-step locked" id="mjStep3">
       <span class="mj-no">步驟 ③</span>
-      <h4>ΣF<sub>x</sub> = 0:解下弦桿力 F<sub>BC</sub></h4>
+      <h4>ΣF<sub>x</sub> = 0：解下弦桿力 F<sub>BC</sub></h4>
       <p>
         水平方向有 F<sub>BC</sub> 與 F<sub>AB</sub> 的水平分量 F<sub>AB</sub>·cosθ。
-        把步驟②的結果(F<sub>AB</sub> = −83.3 kN)代入
-        <strong>F<sub>AB</sub> × 0.8 + F<sub>BC</sub> = 0</strong>,解出 F<sub>BC</sub>。
+        把步驟②的結果（F<sub>AB</sub> = −83.3 kN）代入
+        <strong>F<sub>AB</sub> × 0.8 + F<sub>BC</sub> = 0</strong>，解出 F<sub>BC</sub>。
       </p>
       <div class="calc-row">
         <span>F<sub>BC</sub> 大小</span><input type="text" id="mjIn3" inputmode="decimal" placeholder="?">
-        <span>kN,受力狀態:</span>
+        <span>kN，受力狀態：</span>
         <span class="mj-choice" id="mjTc3">
-          <button type="button" data-tc="T">張力(被拉)</button>
-          <button type="button" data-tc="C">壓力(被壓)</button>
+          <button type="button" data-tc="T">張力（被拉）</button>
+          <button type="button" data-tc="C">壓力（被壓）</button>
         </span>
         <button class="btn btn-primary btn-sm" id="mjCheck3">驗算</button>
       </div>
@@ -262,27 +262,27 @@
     <!-- 完成總結 -->
     <div class="mj-step locked" id="mjDone" style="border-color:var(--success);background:var(--success-light)">
       <span class="mj-no" style="background:var(--success)">完成 🎉</span>
-      <h4>你已用節點法解出這座桁架!</h4>
+      <h4>你已用節點法解出這座桁架！</h4>
       <p>
-        斜桿 AB = <strong>83.3 kN 壓力</strong>、下弦桿 BC = <strong>66.7 kN 張力</strong>;
-        由對稱性,右斜桿 AC 也是 83.3 kN 壓力。<br>
-        <strong>和上方模擬器比一比</strong>:這座三角桁架的斜桿被往外撐開而受壓、下弦把兩端拉住而受拉。
-        上方的 Howe 桁架斜桿也朝外撐、同樣是<span style="color:#3B82F6;font-weight:700">藍色(壓力)</span>,
-        下弦是<span style="color:#EF4444;font-weight:700">紅色(張力)</span>;Pratt 的斜桿方向相反,就變成受拉。
+        斜桿 AB = <strong>83.3 kN 壓力</strong>、下弦桿 BC = <strong>66.7 kN 張力</strong>；
+        由對稱性，右斜桿 AC 也是 83.3 kN 壓力。<br>
+        <strong>和上方模擬器比一比</strong>：這座三角桁架的斜桿被往外撐開而受壓、下弦把兩端拉住而受拉。
+        上方的 Howe 桁架斜桿也朝外撐、同樣是<span style="color:#3B82F6;font-weight:700">藍色（壓力）</span>，
+        下弦是<span style="color:#EF4444;font-weight:700">紅色（張力）</span>；Pratt 的斜桿方向相反，就變成受拉。
       </p>
     </div>
   </div>
 
   <!-- 互動:靜定判斷 -->
   <div class="activity-box">
-    <span class="ab-label">🧮 動手算:靜定判斷計算器</span>
-    <h3 style="margin-bottom:4px">這個桁架是靜定還是靜不定?</h3>
-    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:4px">預設數字是上方的 Pratt 桁架:17 根桿件、10 個節點、左鉸右滾共 3 個反力。換成 Warren(15 根、9 個節點)試試看。</p>
+    <span class="ab-label">🧮 動手算：靜定判斷計算器</span>
+    <h3 style="margin-bottom:4px">這個桁架是靜定還是靜不定？</h3>
+    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:4px">預設數字是上方的 Pratt 桁架：17 根桿件、10 個節點、左鉸右滾共 3 個反力。換成 Warren（15 根、9 個節點）試試看。</p>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      用公式 <strong>n = b + r − 2j</strong> 判斷:b 桿件數、r 反力數、j 節點數。
-      輸入數值,看計算結果。
-      <span style="color:var(--text-muted)">r 怎麼數?每種支承提供的反力分量數不同——見
-      <a href="statics.html#support-types">靜力學頁的「支承類型與反力數」小卡</a>(滾支承 1、鉸支承 2、固定端 3)。</span>
+      用公式 <strong>n = b + r − 2j</strong> 判斷：b 桿件數、r 反力數、j 節點數。
+      輸入數值，看計算結果。
+      <span style="color:var(--text-muted)">r 怎麼數？每種支承提供的反力分量數不同——見
+      <a href="statics.html#support-types">靜力學頁的「支承類型與反力數」小卡</a>（滾支承 1、鉸支承 2、固定端 3）。</span>
     </p>
     <div class="calc-row">
       <span>b 桿件數</span><input type="number" id="bIn" value="17" min="0">
@@ -294,13 +294,13 @@
   </div>
 
   <details class="deep">
-    <summary>深入探究:n &lt; 0、n = 0、n &gt; 0 各代表什麼?</summary>
+    <summary>深入探究：n &lt; 0、n = 0、n &gt; 0 各代表什麼？</summary>
     <div class="deep-body">
       <p>
-        <strong>n &lt; 0(不穩定)</strong>:桿件不夠,結構會垮掉——這不是合格的結構。<br>
-        <strong>n = 0(靜定)</strong>:桿件剛剛好,可用基礎平衡方程式完全解出每根桿件的力。<br>
-        <strong>n &gt; 0(靜不定)</strong>:桿件「多」了,光靠平衡方程式解不出來,需要再考慮材料變形
-        ——這時就要靠電腦的 FEA 分析。多出來的桿件雖然增加分析難度,卻也讓結構更穩固、更安全。
+        <strong>n &lt; 0（不穩定）</strong>：桿件不夠，結構會垮掉——這不是合格的結構。<br>
+        <strong>n = 0（靜定）</strong>：桿件剛剛好，可用基礎平衡方程式完全解出每根桿件的力。<br>
+        <strong>n &gt; 0（靜不定）</strong>：桿件「多」了，光靠平衡方程式解不出來，需要再考慮材料變形
+        ——這時就要靠電腦的 FEA 分析。多出來的桿件雖然增加分析難度，卻也讓結構更穩固、更安全。
       </p>
     </div>
   </details>
@@ -317,31 +317,31 @@
       <span class="rc-icon">🌉</span>
       <span><span class="rc-title">Bridge Designer</span>
       <span class="rc-src">bridgecontest.org</span>
-      <span class="rc-desc">免費的橋梁桁架設計與測試軟體,可實際解算桿力。</span></span>
+      <span class="rc-desc">免費的橋梁桁架設計與測試軟體，可實際解算桿力。</span></span>
     </a>
     <a class="resource-card" href="https://www.engineeringtoolbox.com" target="_blank" rel="noopener">
       <span class="rc-icon">🧰</span>
       <span><span class="rc-title">Engineering ToolBox</span>
       <span class="rc-src">engineeringtoolbox.com</span>
-      <span class="rc-desc">桁架、樑、材料力學的工程參考資料。</span></span>
+      <span class="rc-desc">桁架、梁、材料力學的工程參考資料。</span></span>
     </a>
     <a class="resource-card" href="https://github.com/OpenSees/OpenSees" target="_blank" rel="noopener">
       <span class="rc-icon">🧮</span>
       <span><span class="rc-title">OpenSees</span>
       <span class="rc-src">github.com/OpenSees</span>
-      <span class="rc-desc">UC Berkeley 開發的開源結構分析平台,地震與土木工程界的學術／業界標準。</span></span>
+      <span class="rc-desc">UC Berkeley 開發的開源結構分析平台，地震與土木工程界的學術／業界標準。</span></span>
     </a>
     <a class="resource-card" href="https://frame3dd.sourceforge.net/" target="_blank" rel="noopener">
       <span class="rc-icon">🏗</span>
       <span><span class="rc-title">Frame3DD</span>
       <span class="rc-src">frame3dd.sourceforge.net</span>
-      <span class="rc-desc">開源(GPL)3D 框架/桁架靜力與動力分析求解器,可看真正工程師用什麼解算桿力。</span></span>
+      <span class="rc-desc">開源（GPL）3D 框架/桁架靜力與動力分析求解器，可看真正工程師用什麼解算桿力。</span></span>
     </a>
   </div>
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="statics.html">← 靜力學與自由體圖</a>
-    <a class="btn btn-primary" href="fea.html" id="nextBtn">下一個:電腦輔助結構分析 →</a>
+    <a class="btn btn-primary" href="fea.html" id="nextBtn">下一個：電腦輔助結構分析 →</a>
   </div>
 </main>
 
@@ -350,8 +350,8 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/truss.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch3-mechanism/pages/truss.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/truss.js?v=r3"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch3-mechanism/pages/truss.html"></script>
 </body>
 </html>

@@ -44,6 +44,11 @@
   .wire-ctrl-row input[type=range] { flex:1; accent-color:var(--theme); }
   .wire-ctrl-row .wcl { min-width:110px; }
   .wire-ctrl-row .wcv { font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--theme); min-width:70px; text-align:right; }
+  @media (max-width:480px) {   /* 手機：名稱和數值一行、拉桿自己一行，才不會把頁面撐寬 */
+    .wire-ctrl-row { flex-wrap:wrap; gap:6px 12px; }
+    .wire-ctrl-row .wcl { flex:1 1 auto; min-width:0; }
+    .wire-ctrl-row input[type=range] { order:3; flex:1 1 100%; min-width:0; }
+  }
   .wire-btn-toggle { background:#fff; border:2px solid var(--theme); color:var(--theme);
     padding:7px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
   .wire-btn-toggle.on { background:var(--theme); color:#fff; }
@@ -75,35 +80,35 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 5-2・機電整合的電子周邊元件</div>
     <h1>機電整合的電子周邊</h1>
-    <p>控制板是大腦,但它需要「感官」來感知世界、需要「手腳」來執行動作。這些周邊元件,讓機電系統真正活起來。</p>
+    <p>控制板是大腦，但它需要「感官」來感知世界、需要「手腳」來執行動作。這些周邊元件，讓機電系統真正活起來。</p>
   </div>
 
   <section class="content-section">
     <h2>機電整合的基本架構</h2>
-    <p>機電整合(Mechatronics)的系統,可以拆解成三個環節:</p>
+    <p>機電整合（Mechatronics）的系統，可以拆解成三個環節：</p>
     <div class="timeline">
-      <div class="tl-item"><div class="tl-year">① 感知(輸入)</div>
-        <div class="tl-text">由各種<strong>感測器</strong>偵測環境——光線、溫度、距離、觸碰等,轉成電訊號。</div></div>
-      <div class="tl-item"><div class="tl-year">② 處理(運算)</div>
-        <div class="tl-text">由<strong>控制板</strong>執行程式,根據感測到的資料做出判斷與決策。</div></div>
-      <div class="tl-item"><div class="tl-year">③ 動作(輸出)</div>
-        <div class="tl-text">由<strong>致動器</strong>(伺服馬達)與其他輸出元件(燈、蜂鳴器)執行實際的動作。</div></div>
+      <div class="tl-item"><div class="tl-year">① 感知（輸入）</div>
+        <div class="tl-text">由各種<strong>感測器</strong>偵測環境——光線、溫度、距離、觸碰等，轉成電訊號。</div></div>
+      <div class="tl-item"><div class="tl-year">② 處理（運算）</div>
+        <div class="tl-text">由<strong>控制板</strong>執行程式，根據感測到的資料做出判斷與決策。</div></div>
+      <div class="tl-item"><div class="tl-year">③ 動作（輸出）</div>
+        <div class="tl-text">由<strong>致動器</strong>（伺服馬達）與其他輸出元件（燈、蜂鳴器）執行實際的動作。</div></div>
     </div>
   </section>
 
   <!-- 互動:伺服馬達角度控制 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:伺服馬達角度控制</span>
+    <span class="ab-label">🧪 動手操作：伺服馬達角度控制</span>
     <h3 style="margin-bottom:4px">用程式精準控制旋轉角度</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      <strong>伺服馬達(Servo)</strong>和一般馬達不同——它能<strong>精準轉到指定角度</strong>(常見 0°～180°)。
-      拖動滑桿,看伺服臂轉到對應角度,下方的「序列埠監控視窗」也會即時印出角度值。
+      <strong>伺服馬達（Servo）</strong>和一般馬達不同——它能<strong>精準轉到指定角度</strong>（常見 0°～180°）。
+      拖動滑桿，看伺服臂轉到對應角度，下方的「序列埠監控視窗」也會即時印出角度值。
     </p>
     <figure class="figure">
       <img src="../../assets/photos/sensor-servo.jpg" alt="SG90 微型伺服馬達" loading="lazy">
       <figcaption>
         <span class="fc-t">SG90 微型伺服馬達實物</span>
-        最常見的入門伺服馬達,附三種伺服臂與三條訊號線(電源、接地、控制訊號)。
+        最常見的入門伺服馬達，附三種伺服臂與三條訊號線（電源、接地、控制訊號）。
         📷 Suyash Dwivedi・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
       </figcaption>
     </figure>
@@ -114,28 +119,28 @@
       <input type="range" id="angSlider" min="0" max="180" value="90"
         style="width:100%;accent-color:var(--theme);margin-top:4px">
     </div>
-    <div style="font-size:12px;font-weight:700;color:var(--text-muted)">📟 序列埠監控視窗(Serial Monitor)</div>
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted)">📟 序列埠監控視窗（Serial Monitor）</div>
     <div class="serial-mon" id="serialMon"></div>
   </div>
 
   <section class="content-section">
-    <h2>致動器的供電安全:GPIO 是「訊號腳」不是「電源腳」</h2>
+    <h2>致動器的供電安全：GPIO 是「訊號腳」不是「電源腳」</h2>
     <p>
-      伺服馬達、直流馬達這些致動器「很耗電」,而控制板的 GPIO 腳位天生只是用來
-      <strong>傳遞訊號</strong>的——把馬達直接接上 GPIO,是機電整合最常見、也最傷板子的錯誤。
-      接上外部電源之前,先記住四個保命重點:
+      伺服馬達、直流馬達這些致動器「很耗電」，而控制板的 GPIO 腳位天生只是用來
+      <strong>傳遞訊號</strong>的——把馬達直接接上 GPIO，是機電整合最常見、也最傷板子的錯誤。
+      接上外部電源之前，先記住四個保命重點：
     </p>
     <div class="verify-box">
       <span class="vb-label">⚡ 致動器供電的四個保命重點</span>
       <ul>
-        <li><strong>① 電流上限</strong>:ESP32 每支 GPIO 建議輸出 <strong>≤12mA</strong>、絕對上限約 <strong>40mA</strong>;
-          小直流馬達動輒需要<strong>數百 mA 起跳</strong>(啟動瞬間更高)——<strong>絕不可用 GPIO 直接驅動馬達</strong>。</li>
-        <li><strong>② 一定要共地</strong>:改用外部電源供電時,外部電源的 GND 必須和 ESP32 的 GND
-          <strong>接在一起(共地)</strong>。沒有共同的參考點,高低電位就無從判斷,控制訊號與讀值都會亂跳。</li>
-        <li><strong>③ 用開關元件</strong>:讓 GPIO 只送「小訊號」,由 <strong>NPN 電晶體、MOSFET</strong>
-          或<strong>馬達驅動板(L298N、DRV8833)</strong>去開關馬達的大電流。</li>
-        <li><strong>④ 加飛輪二極體</strong>:馬達、繼電器等<strong>感性負載</strong>斷電瞬間會產生反電動勢(電壓尖波),
-          要<strong>反向並聯一顆二極體</strong>吸收它,保護電晶體與控制板。</li>
+        <li><strong>① 電流上限</strong>：ESP32 每支 GPIO 建議輸出 <strong>≤12mA</strong>、絕對上限約 <strong>40mA</strong>；
+          小直流馬達動輒需要<strong>數百 mA 起跳</strong>（啟動瞬間更高）——<strong>絕不可用 GPIO 直接驅動馬達</strong>。</li>
+        <li><strong>② 一定要共地</strong>：改用外部電源供電時，外部電源的 GND 必須和 ESP32 的 GND
+          <strong>接在一起（共地）</strong>。沒有共同的參考點，高低電位就無從判斷，控制訊號與讀值都會亂跳。</li>
+        <li><strong>③ 用開關元件</strong>：讓 GPIO 只送「小訊號」，由 <strong>NPN 電晶體、MOSFET</strong>
+          或<strong>馬達驅動板（L298N、DRV8833）</strong>去開關馬達的大電流。</li>
+        <li><strong>④ 加飛輪二極體</strong>：馬達、繼電器等<strong>感性負載</strong>斷電瞬間會產生反電動勢（電壓尖波），
+          要<strong>反向並聯一顆二極體</strong>吸收它，保護電晶體與控制板。</li>
       </ul>
     </div>
     <div class="wire-stage" style="margin-top:12px">
@@ -155,8 +160,8 @@
         <text x="265" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2937">M</text>
         <line x1="168" y1="159" x2="200" y2="191" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
         <line x1="200" y1="159" x2="168" y2="191" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
-        <text x="184" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">⚠ 過流燒腳位!</text>
-        <text x="180" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">馬達動輒數百 mA,遠超過腳位上限</text>
+        <text x="184" y="148" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626">⚠ 過流燒腳位！</text>
+        <text x="180" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">馬達動輒數百 mA，遠超過腳位上限</text>
         <text x="180" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">→ 腳位燒毀、板子不斷重啟</text>
         <!-- 右:正確接法 -->
         <text x="540" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#15803D">✓ 電晶體開關 + 外部電源 + 共地</text>
@@ -212,46 +217,46 @@
         <path d="M690 186 L690 255" stroke="#1F2937" stroke-width="2.5" fill="none"/>
         <circle cx="690" cy="255" r="2.5" fill="#1F2937"/>
         <circle cx="690" cy="62" r="2.5" fill="#DC2626"/>
-        <text x="545" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">兩個電源的 GND 接在一起(共地)</text>
+        <text x="545" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#15803D">兩個電源的 GND 接在一起（共地）</text>
       </svg>
     </div>
     <p style="font-size:12.5px;color:var(--text-muted);margin-top:8px">
-      圖:左為錯誤接法——GPIO 直接推馬達會過流燒腳位;右為正確接法——GPIO 經電阻控制 NPN 電晶體的基極,
-      馬達由外部 5V 供電接在集極端,並反向並聯飛輪二極體,外部電源的負極和 ESP32 的 GND 接在同一條地線上(共地)。
+      圖：左為錯誤接法——GPIO 直接推馬達會過流燒腳位；右為正確接法——GPIO 經電阻控制 NPN 電晶體的基極，
+      馬達由外部 5V 供電接在集極端，並反向並聯飛輪二極體，外部電源的負極和 ESP32 的 GND 接在同一條地線上（共地）。
     </p>
   </section>
 
   <section class="content-section">
     <h2>常見的感測器</h2>
-    <p>感測器是系統的「感官」,把物理世界的變化轉成電訊號。常見的有:</p>
+    <p>感測器是系統的「感官」，把物理世界的變化轉成電訊號。常見的有：</p>
     <div class="sensor-grid">
-      <div class="sensor-card"><b>💡 光感測器</b><p>光敏電阻、光電二極體——偵測環境亮度,如自動感應燈。</p></div>
-      <div class="sensor-card"><b>🌡️ 溫濕度感測器</b><p>如 DHT11/DHT22——偵測溫度與濕度,用於環境監測。</p></div>
-      <div class="sensor-card"><b>📏 距離感測器</b><p>超音波(HC-SR04)、紅外線——偵測物體距離,用於避障、停車。</p></div>
+      <div class="sensor-card"><b>💡 光感測器</b><p>光敏電阻、光電二極體——偵測環境亮度，如自動感應燈。</p></div>
+      <div class="sensor-card"><b>🌡️ 溫濕度感測器</b><p>如 DHT11/DHT22——偵測溫度與濕度，用於環境監測。</p></div>
+      <div class="sensor-card"><b>📏 距離感測器</b><p>超音波（HC-SR04）、紅外線——偵測物體距離，用於避障、停車。</p></div>
       <div class="sensor-card"><b>👆 觸控／按鈕</b><p>按鈕、電容觸控——偵測使用者的操作輸入。</p></div>
     </div>
     <div class="fig-grid">
       <figure class="figure">
         <img src="../../assets/photos/sensor-ldr.jpg" alt="光敏電阻 LDR" loading="lazy">
         <figcaption>
-          <span class="fc-t">光敏電阻(LDR)</span>
-          表面蛇形紋路為感光材料,光線越強電阻越小,常用於自動感應燈。
+          <span class="fc-t">光敏電阻（LDR）</span>
+          表面蛇形紋路為感光材料，光線越強電阻越小，常用於自動感應燈。
           📷 Suyash Dwivedi・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:25mm_light-dependent_resistor_(LDR)_(4).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
       <figure class="figure">
         <img src="../../assets/photos/sensor-dht.jpg" alt="DHT22 溫濕度感測器模組" loading="lazy">
         <figcaption>
-          <span class="fc-t">溫濕度感測器(DHT22)</span>
-          白色外殼內含溫度與濕度感測元件,以數位訊號回傳讀值,用於環境監測。
+          <span class="fc-t">溫濕度感測器（DHT22）</span>
+          白色外殼內含溫度與濕度感測元件，以數位訊號回傳讀值，用於環境監測。
           📷 Suyash Dwivedi・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:AM2302_(DHT22)_digital_temperature_and_humidity_sensor_module.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
       <figure class="figure">
         <img src="../../assets/photos/sensor-ultrasonic.jpg" alt="HC-SR04 超音波距離感測器" loading="lazy">
         <figcaption>
-          <span class="fc-t">超音波距離感測器(HC-SR04)</span>
-          兩個圓筒分別發射與接收超音波,以聲波來回時間換算物體距離,用於避障。
+          <span class="fc-t">超音波距離感測器（HC-SR04）</span>
+          兩個圓筒分別發射與接收超音波，以聲波來回時間換算物體距離，用於避障。
           📷 Suyash Dwivedi・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:HC_SR04_Ultrasonic_Module.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -260,11 +265,11 @@
 
   <!-- 互動:感測器接到 ESP32 — 接線 + 即時讀值 -->
   <div class="activity-box">
-    <span class="ab-label">🔌 動手接線:感測器接到 ESP32</span>
+    <span class="ab-label">🔌 動手接線：感測器接到 ESP32</span>
     <h3 style="margin-bottom:4px">虛擬接線實驗 + 即時讀值</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      認識感測器後,實際看看它怎麼「接到」ESP32 的哪幾隻腳。選一個感測器,點「▶ 接線通電」看完整接線動畫,
-      再拖動環境變數(亮度、距離等),觀察 ESP32 即時讀到的值並印在序列埠監控視窗。
+      認識感測器後，實際看看它怎麼「接到」ESP32 的哪幾隻腳。選一個感測器，點「▶ 接線通電」看完整接線動畫，
+      再拖動環境變數（亮度、距離等），觀察 ESP32 即時讀到的值並印在序列埠監控視窗。
     </p>
     <div class="wire-tabs" id="wireTabs">
       <button data-s="ldr" class="active">💡 光敏電阻 LDR</button>
@@ -276,15 +281,15 @@
     </div>
     <button class="wire-go-btn" id="wireGo">▶ 接線通電</button>
     <div id="wireCtrls" style="margin-top:6px"></div>
-    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px">📟 序列埠監控視窗(Serial Monitor)</div>
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-top:8px">📟 序列埠監控視窗（Serial Monitor）</div>
     <div class="serial-mon" id="wireSerial"></div>
   </div>
 
   <section class="content-section">
-    <h2>序列埠通訊(Serial)</h2>
+    <h2>序列埠通訊（Serial）</h2>
     <p>
-      <strong>序列埠(Serial)</strong>是控制板與電腦之間傳遞訊息的管道。透過它,我們可以:
-      把感測值傳回電腦觀察、為程式除錯(Debug),或與其他裝置互傳資料。
+      <strong>序列埠（Serial）</strong>是控制板與電腦之間傳遞訊息的管道。透過它，我們可以：
+      把感測值傳回電腦觀察、為程式除錯（Debug），或與其他裝置互傳資料。
     </p>
     <p>
       程式中用 <code>Serial.begin(鮑率)</code> 啟用、用 <code>Serial.println()</code> 印出訊息。
@@ -292,11 +297,11 @@
     </p>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
-      <h4>開關彈跳(Bounce)</h4>
+      <h4>開關彈跳（Bounce）</h4>
       <p>
-        機械開關的接點在切換的瞬間,會快速地「閉合→打開→閉合……」彈跳數次才穩定下來,
-        這稱為<strong>彈跳現象</strong>(約持續數毫秒;程式常等待 20～50 ms 再讀取)。微處理器速度極快,會把這些彈跳誤判成多次按壓。
-        解決方法稱為<strong>「去彈跳」(Debounce)</strong>:在程式中加一點延遲、或等待接點穩定後再讀取。
+        機械開關的接點在切換的瞬間，會快速地「閉合→打開→閉合……」彈跳數次才穩定下來，
+        這稱為<strong>彈跳現象</strong>（約持續數毫秒；程式常等待 20～50 ms 再讀取）。微處理器速度極快，會把這些彈跳誤判成多次按壓。
+        解決方法稱為<strong>「去彈跳」（Debounce）</strong>：在程式中加一點延遲、或等待接點穩定後再讀取。
       </p>
     </div>
   </section>
@@ -311,7 +316,7 @@
   <div class="resource-grid">
     <a class="resource-card" href="https://docs.arduino.cc/learn/electronics/servo-motors" target="_blank" rel="noopener">
       <span class="rc-icon">⚙️</span>
-      <span><span class="rc-title">Arduino:伺服馬達</span>
+      <span><span class="rc-title">Arduino：伺服馬達</span>
       <span class="rc-src">docs.arduino.cc</span>
       <span class="rc-desc">伺服馬達的原理與程式控制官方教學。</span></span>
     </a>
@@ -325,7 +330,7 @@
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="boards.html">← 常見控制板</a>
-    <a class="btn btn-primary" href="esp32.html" id="nextBtn">下一個:認識 ESP32 與實作 →</a>
+    <a class="btn btn-primary" href="esp32.html" id="nextBtn">下一個：認識 ESP32 與實作 →</a>
   </div>
 </main>
 
@@ -334,9 +339,9 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/peripherals.js?v=r2"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch5-mechatronics/pages/peripherals.html"></script>
-<script src="../../ltb-kit/pages/peripherals-servo.js?v=2"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/peripherals.js?v=r4"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch5-mechatronics/pages/peripherals.html"></script>
+<script src="../../ltb-kit/pages/peripherals-servo.js?v=3"></script>
 </body>
 </html>

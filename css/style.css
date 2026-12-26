@@ -61,7 +61,7 @@ body.ch4 { --theme: var(--c4); --theme-dark: #B91C1C; --theme-light: var(--c4-li
 body.ch5 { --theme: var(--c5); --theme-dark: #6D28D9; --theme-light: var(--c5-light); }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }   /* 標題列黏在上方：跳到某一段時，那一段的標題不可以被蓋住 */
 
 body {
   font-family: var(--font-sans);
@@ -556,6 +556,7 @@ table.data th {
 }
 table.data td { padding: 10px 14px; border-top: 1px solid var(--border); color: var(--text-soft); }
 table.data tr:nth-child(even) td { background: var(--bg-soft); }
+@media (max-width: 480px) { table.data th, table.data td { padding: 9px 8px; } }   /* 手機：左右留白縮小，窄欄才不會一字一行 */
 
 /* 分頁籤 */
 .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
@@ -590,6 +591,11 @@ table.data tr:nth-child(even) td { background: var(--bg-soft); }
   font-size: 20px; transition: transform .2s var(--easing);
 }
 .sound-toggle:hover { transform: scale(1.1); }
+@media (max-width: 640px) {                     /* 手機：縮小、半透明，少擋一點文字 */
+  .sound-toggle { width: 42px; height: 42px; right: 12px; bottom: 12px; font-size: 18px; opacity: .85; }
+}
+/* 排序練習的「重新洗牌」：標題長的時候按鈕不可以被擠成三行 */
+.sp-wrapper .sp-shuffle { white-space: nowrap; flex-shrink: 0; margin-left: 10px; }
 
 .toast {
   position: fixed; bottom: 26px; left: 50%;
@@ -643,6 +649,24 @@ footer .footer-note {
   .module-head h1 { font-size: 25px; }
   .ring-arrow { display: none; }
   .ring-step { min-width: 44%; }
+}
+@media (max-width: 480px) {   /* 手機：標題列收成一行（約 56 px），原本折成兩行 113 px 一直黏在上方 */
+  html { scroll-padding-top: 72px; }
+  .topbar { flex-wrap: nowrap; padding: 8px 14px; gap: 6px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand .logo { width: 34px; height: 34px; font-size: 18px; flex: none; }
+  .brand-text { min-width: 0; }
+  .brand-text h1 { font-size: 14.5px; }
+  .brand-text h1, .brand-text .subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topnav { flex-wrap: nowrap; gap: 0; flex: none; }
+  .topnav a { padding: 10px 8px; font-size: 13px; white-space: nowrap; }
+}
+@media (max-width: 640px) {   /* 選單項目多的頁（首頁、講義目錄）：選單放在標題下方一行，放不下就左右滑 */
+  html:has(body.hub) { scroll-padding-top: 112px; }
+  body.hub .topbar { flex-wrap: wrap; padding: 8px 14px 0; gap: 0; }
+  body.hub .topnav { flex: 1 1 100%; width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  body.hub .topnav::-webkit-scrollbar { display: none; }
+  body.hub .topnav a { white-space: nowrap; flex: none; }
 }
 
 /* ============================================================
@@ -905,8 +929,8 @@ footer .footer-note {
   .tb-tabs, .tb-main { padding-left: 16px; padding-right: 16px; }
   .assign-banner { padding: 0 16px; }
   .tb-summary { grid-template-columns: repeat(2, 1fr); }
-  .tb-grid2 { grid-template-columns: 1fr; }
-  .tb-pick-list { grid-template-columns: 1fr; }
+  .tb-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .tb-pick-list { grid-template-columns: minmax(0, 1fr); }
   /* 學生彙整表欄多,改為可橫向捲動 */
   .tb-stu { display: block; overflow-x: auto; white-space: nowrap; }
   /* 分頁改為 2×2 方格,避免標籤折行 */

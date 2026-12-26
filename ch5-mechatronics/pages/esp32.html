@@ -47,7 +47,7 @@
     padding:10px; text-align:center; }
   .pwm-volt small { font-size:11px; color:var(--text-muted); font-weight:700; display:block; }
   .pwm-volt b { font-family:var(--font-mono); font-size:19px; display:block; margin-top:2px; }
-  @media(max-width:680px){ .pwm-wrap{flex-direction:column;}
+  @media(max-width:680px){ .pwm-wrap{flex-direction:column;} #pwmCanvas{flex:none;width:100%;}
     .pwm-side{width:100%; flex-direction:row;} .pwm-side>*{flex:1;} }
 </style>
 </head>
@@ -83,35 +83,35 @@
   <section class="content-section">
     <h2>ESP32 的特色</h2>
     <p>
-      ESP32 內建 <strong>WiFi 與低功耗藍牙(BLE)</strong>,晶片共有 34 支 GPIO(其中 GPIO6–11 接內部快閃記憶體不能用、34–39 只能輸入),約半數腳位兼具
-      類比輸入(ADC)功能,核心採用時脈高達 240 MHz 的<strong>雙核心 CPU</strong>,內建觸控感測器,
-      並支援 SPI、I2C、UART 等通訊介面,價格也具競爭力。
+      ESP32 內建 <strong>WiFi 與低功耗藍牙（BLE）</strong>，晶片共有 34 支 GPIO（其中 GPIO6–11 接內部快閃記憶體不能用、34–39 只能輸入），約半數腳位兼具
+      類比輸入（ADC）功能，核心採用時脈高達 240 MHz 的<strong>雙核心 CPU</strong>，內建觸控感測器，
+      並支援 SPI、I2C、UART 等通訊介面，價格也具競爭力。
     </p>
     <p>
-      市面上有不少款 ESP32 開發板,如 <strong>NodeMCU-32s</strong>、附 OLED 的 ESP32-TTGO、
+      市面上有不少款 ESP32 開發板，如 <strong>NodeMCU-32s</strong>、附 OLED 的 ESP32-TTGO、
       附相機的 ESP32-CAM、縮小版的 ESP32 D1 Mini 等。本章以最常見的 NodeMCU-32s 為例。
     </p>
   </section>
 
   <!-- 互動①:ESP32 腳位圖 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:ESP32 腳位互動圖</span>
-    <h3 style="margin-bottom:4px">點腳位,認識它的功能</h3>
+    <span class="ab-label">🧪 動手操作：ESP32 腳位互動圖</span>
+    <h3 style="margin-bottom:4px">點腳位，認識它的功能</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      ESP32 雖有 38 個腳位,但不是每個都能隨意使用——規劃時必須先查好功能。點下方任一腳位看說明。
+      ESP32 雖有 38 個腳位，但不是每個都能隨意使用——規劃時必須先查好功能。點下方任一腳位看說明。
     </p>
     <div class="esp-board" id="espBoard"></div>
-    <div class="pin-info" id="pinInfo">👆 點任一個腳位,看看它的功能與使用建議。</div>
+    <div class="pin-info" id="pinInfo">👆 點任一個腳位，看看它的功能與使用建議。</div>
   </div>
 
   <section class="content-section">
     <h2>在 Arduino IDE 開發 ESP32</h2>
     <p>
-      ESP32 可在開源的 <strong>Arduino IDE</strong> 上開發。除了安裝 IDE 本身,
-      還需要安裝 USB 晶片驅動程式與 ESP32 相容性套件。完整流程如下:
+      ESP32 可在開源的 <strong>Arduino IDE</strong> 上開發。除了安裝 IDE 本身，
+      還需要安裝 USB 晶片驅動程式與 ESP32 相容性套件。完整流程如下：
     </p>
     <div class="activity-box" style="border-style:solid;border-color:var(--border)">
-      <span class="ab-label">🧩 動手做:把開發流程排回正確順序</span>
+      <span class="ab-label">🧩 動手做：把開發流程排回正確順序</span>
       <div class="seqbox" id="seqArea"></div>
     </div>
     <div class="knowledge-box">
@@ -119,21 +119,21 @@
       <h4>程式燒錄與下載模式</h4>
       <p>
         把程式從電腦傳進 ESP32 的動作稱為「<strong>燒錄</strong>」。燒錄時要在工具選單選對
-        開發板(如 NodeMCU-32S,選 Node32s 也可)與序列埠。若出現「Connecting……」遲遲無法燒錄,可在編譯完成、
-        出現連線訊息時,按住 ESP32 上的 <strong>BOOT(IO0)</strong>鍵,讓它進入下載模式。
+        開發板（如 NodeMCU-32S，選 Node32s 也可）與序列埠。若出現「Connecting……」遲遲無法燒錄，可在編譯完成、
+        出現連線訊息時，按住 ESP32 上的 <strong>BOOT(IO0)</strong>鍵，讓它進入下載模式。
       </p>
     </div>
   </section>
 
   <!-- 互動②:Wokwi 模擬 -->
   <div class="activity-box">
-    <span class="ab-label">🚀 線上實作:Wokwi ESP32 模擬器</span>
-    <h3 style="margin-bottom:4px">沒有硬體?用 Wokwi 線上模擬</h3>
+    <span class="ab-label">🚀 線上實作：Wokwi ESP32 模擬器</span>
+    <h3 style="margin-bottom:4px">沒有硬體？用 Wokwi 線上模擬</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      <strong>Wokwi</strong> 是一個線上電子模擬平台(部分模擬核心開源),不需要實體硬體,就能在瀏覽器中
+      <strong>Wokwi</strong> 是一個線上電子模擬平台（部分模擬核心開源），不需要實體硬體，就能在瀏覽器中
       接線、寫程式、模擬 ESP32 的運作——非常適合在家練習。課本的「序列埠控制 LED 閃滅」
-      可以完整在 Wokwi 上模擬;「藍牙音樂盒」則只能模擬播放音樂的部分,藍牙連線無法模擬——
-      Wokwi 官方文件的 ESP32 模擬功能表把 Bluetooth 列為尚未支援(docs.wokwi.com/guides/esp32,2026-11-15 查閱),
+      可以完整在 Wokwi 上模擬；「藍牙音樂盒」則只能模擬播放音樂的部分，藍牙連線無法模擬——
+      Wokwi 官方文件的 ESP32 模擬功能表把 Bluetooth 列為尚未支援（docs.wokwi.com/guides/esp32,2026-11-15 查閱），
       藍牙控制要用實體 ESP32 測試。
     </p>
     <div style="text-align:center">
@@ -142,59 +142,59 @@
     </div>
     <div class="oss-credit" style="margin-top:12px">
       <span class="oss-icon">🔗</span>
-      <span>Wokwi(<a href="https://wokwi.com" target="_blank" rel="noopener">wokwi.com</a>)
-        為線上模擬平台,其部分模擬核心(如 avr8js)開源。</span>
+      <span>Wokwi（<a href="https://wokwi.com" target="_blank" rel="noopener">wokwi.com</a>）
+        為線上模擬平台，其部分模擬核心（如 avr8js）開源。</span>
     </div>
   </div>
 
   <section class="content-section">
-    <h2>隨堂實作:序列埠控制 LED</h2>
+    <h2>隨堂實作：序列埠控制 LED</h2>
     <p>
-      課本的第一個 ESP32 實作,是用<strong>序列埠</strong>下指令控制一顆 LED:
+      課本的第一個 ESP32 實作，是用<strong>序列埠</strong>下指令控制一顆 LED：
       從序列埠送出「0」讓 LED 熄滅、送「1」讓 LED 恆亮、送「2」讓 LED 持續閃爍。
     </p>
     <p>
       程式的關鍵是用 <code>Serial.available()</code> 判斷有沒有收到訊息、
-      用 <code>Serial.readStringUntil('\n')</code> 讀取指令,再依指令用 <code>digitalWrite()</code>
+      用 <code>Serial.readStringUntil('\n')</code> 讀取指令，再依指令用 <code>digitalWrite()</code>
       改變 LED 狀態。這展示了「<strong>用通訊指令即時控制硬體</strong>」的機電整合概念。
     </p>
     <div class="verify-box">
       <span class="vb-label">🔍 程式中的「狀態控制」概念</span>
       <ul>
-        <li>「恆亮」「恆滅」是一次性設定,放在「有收到指令」時判斷一次即可。</li>
-        <li>「閃爍」需要持續改變狀態,所以要放在每次都會執行的迴圈裡,不斷切換。</li>
-        <li>這就是「狀態控制」——程式記住目前的模式,持續依模式做出對應行為。</li>
+        <li>「恆亮」「恆滅」是一次性設定，放在「有收到指令」時判斷一次即可。</li>
+        <li>「閃爍」需要持續改變狀態，所以要放在每次都會執行的迴圈裡，不斷切換。</li>
+        <li>這就是「狀態控制」——程式記住目前的模式，持續依模式做出對應行為。</li>
       </ul>
     </div>
   </section>
 
   <section class="content-section">
-    <h2>PWM:讓數位腳位也能「調亮度、調速度」</h2>
+    <h2>PWM：讓數位腳位也能「調亮度、調速度」</h2>
     <p>
-      <code>digitalWrite()</code> 只能輸出「全開(3.3V)」或「全關(0V)」——那 LED 想要「半亮」、
-      馬達想要「半速」怎麼辦?答案是 <strong>PWM(Pulse Width Modulation,脈寬調變)</strong>:
-      讓腳位以極快的速度反覆開關,輸出一列<strong>方波</strong>。
+      <code>digitalWrite()</code> 只能輸出「全開（3.3V）」或「全關（0V）」——那 LED 想要「半亮」、
+      馬達想要「半速」怎麼辦？答案是 <strong>PWM（Pulse Width Modulation，脈寬調變）</strong>：
+      讓腳位以極快的速度反覆開關，輸出一列<strong>方波</strong>。
     </p>
     <p>
-      一個週期中「高電位所占的時間比例」稱為<strong>工作週期(Duty Cycle)</strong>。
-      工作週期越大,平均送出的功率就越高:對 LED 來說,開關快到人眼跟不上,只會感覺「亮度改變」;
-      對直流馬達來說,平均電壓改變就是「轉速改變」;伺服馬達更是靠特定脈寬(約 1~2 ms)來決定轉到幾度。
+      一個週期中「高電位所占的時間比例」稱為<strong>工作週期（Duty Cycle）</strong>。
+      工作週期越大，平均送出的功率就越高：對 LED 來說，開關快到人眼跟不上，只會感覺「亮度改變」；
+      對直流馬達來說，平均電壓改變就是「轉速改變」；伺服馬達更是靠特定脈寬（約 1~2 ms）來決定轉到幾度。
       LED 調光、馬達調速、伺服定角度——背後都是同一招 PWM。
     </p>
-    <p>ESP32 用內建的 LEDC 硬體產生 PWM,程式只需要兩個函式:</p>
+    <p>ESP32 用內建的 LEDC 硬體產生 PWM，程式只需要兩個函式：</p>
     <div class="code-blk">const int LED_PIN = 2;
-<span class="cmt">// ESP32 Arduino 核心 3.X 版寫法(2.X 舊版要改用 ledcSetup + ledcAttachPin,並以通道編號呼叫 ledcWrite)</span>
+<span class="cmt">// ESP32 Arduino 核心 3.X 版寫法（2.X 舊版要改用 ledcSetup + ledcAttachPin，並以通道編號呼叫 ledcWrite）</span>
 void setup() { <span class="fn">ledcAttach</span>(LED_PIN, 5000, 8); }  <span class="cmt">// 腳位、頻率 5kHz、8 位元解析度</span>
 void loop()  { <span class="fn">ledcWrite</span>(LED_PIN, 64); }         <span class="cmt">// 64/255 ≈ 25% 工作週期 → 約 1/4 亮</span></div>
   </section>
 
   <!-- 互動③:PWM 工作週期模擬 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:工作週期 × 方波 × 平均電壓</span>
-    <h3 style="margin-bottom:4px">拖動工作週期,看方波、亮度與平均電壓怎麼變</h3>
+    <span class="ab-label">🧪 動手操作：工作週期 × 方波 × 平均電壓</span>
+    <h3 style="margin-bottom:4px">拖動工作週期，看方波、亮度與平均電壓怎麼變</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
       下方方波中<strong>高電位所占的比例</strong>就是工作週期。本模擬的頻率固定為 <strong>1 kHz</strong>
-      (每 1 ms 一個週期)——開關快到人眼與馬達都「感覺不到閃爍」,只感覺得到平均值。
+      （每 1 ms 一個週期）——開關快到人眼與馬達都「感覺不到閃爍」，只感覺得到平均值。
     </p>
     <div class="pwm-wrap">
       <canvas id="pwmCanvas"></canvas>
@@ -229,13 +229,13 @@ void loop()  { <span class="fn">ledcWrite</span>(LED_PIN, 64); }         <span c
       <span class="rc-icon">🛠️</span>
       <span><span class="rc-title">Wokwi</span>
       <span class="rc-src">wokwi.com</span>
-      <span class="rc-desc">線上電子模擬平台,可模擬 ESP32、Arduino 而無需硬體。</span></span>
+      <span class="rc-desc">線上電子模擬平台，可模擬 ESP32、Arduino 而無需硬體。</span></span>
     </a>
     <a class="resource-card" href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">
       <span class="rc-icon">💻</span>
       <span><span class="rc-title">Arduino IDE</span>
       <span class="rc-src">arduino.cc</span>
-      <span class="rc-desc">開發 ESP32 的整合式開發環境,免費下載。</span></span>
+      <span class="rc-desc">開發 ESP32 的整合式開發環境，免費下載。</span></span>
     </a>
     <a class="resource-card" href="https://randomnerdtutorials.com" target="_blank" rel="noopener">
       <span class="rc-icon">📗</span>
@@ -247,7 +247,7 @@ void loop()  { <span class="fn">ledcWrite</span>(LED_PIN, 64); }         <span c
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="peripherals.html">← 機電整合的電子周邊</a>
-    <a class="btn btn-primary" href="project.html" id="nextBtn">下一個:機電整合統整專題 →</a>
+    <a class="btn btn-primary" href="project.html" id="nextBtn">下一個：機電整合統整專題 →</a>
   </div>
 </main>
 
@@ -256,8 +256,8 @@ void loop()  { <span class="fn">ledcWrite</span>(LED_PIN, 64); }         <span c
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/esp32.js?v=r3"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch5-mechatronics/pages/esp32.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/esp32.js?v=r5"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch5-mechatronics/pages/esp32.html"></script>
 </body>
 </html>

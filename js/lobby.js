@@ -205,27 +205,27 @@ const ENTITIES = [
   { id: 'npc-chief', kind: 'npc', col: 6, row: 6,
     look: { skin: 1, hair: 0, shirt: 0, hairStyle: 0, acc: 3 },
     name: '實驗室主任', lines: [
-      '歡迎來到工程設計實驗室!我是這裡的主任。',
-      '這裡有五道章節傳送門,每一道通往課本的一章;另外還有一道通往生活科技工坊。走到門口按 E 就能進入。',
-      '完成模組會累積你的「總進度」,也會解鎖成就徽章 —— 點右上角的「🏅 成就」看看吧!',
+      '歡迎來到工程設計實驗室！我是這裡的主任。',
+      '這裡有五道章節傳送門，每一道通往課本的一章；另外還有一道通往生活科技工坊。走到門口按 E 就能進入。',
+      '完成模組會累積你的「總進度」，也會解鎖成就徽章 —— 點右上角的「🏅 成就」看看吧！',
     ] },
   { id: 'npc-senior', kind: 'npc', col: 13, row: 6,
     look: { skin: 2, hair: 2, shirt: 2, hairStyle: 2, acc: 2 },
     name: '工程師學長', lines: [
-      '嗨,學弟妹!不知道從哪開始?我建議照順序從第 1 章走起。',
+      '嗨，學弟妹！不知道從哪開始？我建議照順序從第 1 章走起。',
       '第 1 章會教你「工程設計流程」—— 這是貫穿全部五章的主軸。',
-      '記得:工程不是一次到位,測試、修正、再測試,才是真功夫。',
+      '記得：工程不是一次到位，測試、修正、再測試，才是真功夫。',
     ] },
   { id: 'npc-maker', kind: 'npc', col: 9, row: 10,
     look: { skin: 0, hair: 4, shirt: 4, hairStyle: 1, acc: 1 },
     name: '創客社同學', lines: [
-      '我最愛第 2 章的數位加工!3D 列印、雷射切割超好玩。',
-      '想動手做專題的話,第 5 章的機電整合可以讓你的作品「動起來」喔。',
+      '我最愛第 2 章的數位加工！3D 列印、雷射切割超好玩。',
+      '想動手做專題的話，第 5 章的機電整合可以讓你的作品「動起來」喔。',
     ] },
   { id: 'board-notice', kind: 'board', col: 2, row: 2,
     name: '實驗室布告欄', lines: [
-      '【怎麼移動】方向鍵 / WASD;手機用左下角的虛擬搖桿。',
-      '【進入關卡】走到傳送門,按 E 或點「進入」。',
+      '【怎麼移動】方向鍵 / WASD；手機用左下角的虛擬搖桿。',
+      '【進入關卡】走到傳送門，按 E 或點「進入」。',
       '【成就徽章】完成模組、走訪傳送門、和 NPC 對話都會解鎖徽章。',
       '【切換介面】右上角可切回經典首頁。',
     ] },
@@ -487,7 +487,7 @@ function startWorld() {
     });
   }
   function connectMP() {
-    if (location.protocol === 'https:') { setNet('單機模式(線上版)', false); return; }
+    if (location.protocol === 'https:') { setNet('單機模式（線上版）', false); return; }
     let ws;
     try { ws = new WebSocket('ws://' + location.hostname + ':8732'); }
     catch (e) { setNet('單機模式', false); return; }
@@ -506,7 +506,7 @@ function startWorld() {
       else if (m.t === 'notice') { showNotice('📢 ' + m.text); if (typeof SoundFX !== 'undefined') SoundFX.success(); }
       else if (m.t === 'summon') {
         player.x = m.x; player.y = m.y;
-        showNotice('📢 老師請大家集合,你已被帶到集合點!');
+        showNotice('📢 老師請大家集合，你已被帶到集合點！');
         if (typeof SoundFX !== 'undefined') SoundFX.win();
       }
       else if (m.t === 'chat') {
@@ -516,7 +516,7 @@ function startWorld() {
       const label = me.room ? '班級 ' + me.room : '公開實驗室';
       setNet(label + ' ・ ' + (net.others.size + 1) + ' 人', true);
     });
-    ws.addEventListener('close', () => { net.ws = null; net.others.clear(); setNet('單機模式(已斷線)', false); });
+    ws.addEventListener('close', () => { net.ws = null; net.others.clear(); setNet('單機模式（已斷線）', false); });
     ws.addEventListener('error', () => { /* close 事件會接著處理 */ });
   }
 

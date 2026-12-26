@@ -76,37 +76,36 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 5-1・市面上常見控制板</div>
     <h1>常見控制板</h1>
-    <p>控制板是機電整合作品的「大腦」。它讀取感測器、執行程式、再驅動馬達與燈光。選對大腦,專案就成功了一半。</p>
+    <p>控制板是機電整合作品的「大腦」。它讀取感測器、執行程式、再驅動馬達與燈光。選對大腦，專案就成功了一半。</p>
   </div>
 
   <section class="content-section">
-    <h2>控制板在做什麼?</h2>
+    <h2>控制板在做什麼？</h2>
     <p>
-      一個機電整合系統,通常遵循「<strong>感知 → 處理 → 動作</strong>」的架構:
-      感測器負責「感知」環境、控制板負責「處理」(執行程式做判斷)、致動器(馬達、燈)負責「動作」。
+      一個機電整合系統，通常遵循「<strong>感知 → 處理 → 動作</strong>」的架構：
+      感測器負責「感知」環境、控制板負責「處理」（執行程式做判斷）、致動器（馬達、燈）負責「動作」。
     </p>
     <p>
-      控制板的核心是一顆<strong>微控制器(Microcontroller)</strong>晶片。不同的控制板,
-      在運算能力、通訊功能(WiFi／藍牙)、腳位數量、價格上各有取捨。
+      控制板的核心是一顆<strong>微控制器（Microcontroller）</strong>晶片。不同的控制板，
+      在運算能力、通訊功能（WiFi／藍牙）、腳位數量、價格上各有取捨。
     </p>
   </section>
 
   <section class="content-section">
-    <h2>🔭 控制板立體模型(可旋轉,點名稱切換)</h2>
-    <p>旋轉觀察三款常見控制板的外形與腳位排列。模型依各板官方尺寸(Arduino A000066、ESP32-DevKitC V4、micro:bit V2)參數化建模,原始檔開源。</p>
+    <h2>🔭 控制板立體模型（可旋轉，點名稱切換）</h2>
+    <p>旋轉觀察三款常見控制板的外形與腳位排列。模型依各板官方尺寸（Arduino A000066、ESP32-DevKitC V4、micro:bit V2）建模。</p>
     <div id="bd3d-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0">
-      <button type="button" class="bd3d-btn" data-src="arduino.glb?v=6">Arduino Uno</button>
-      <button type="button" class="bd3d-btn" data-src="microbit.glb?v=6">micro:bit</button>
-      <button type="button" class="bd3d-btn" data-src="esp32.glb?v=6">ESP32</button>
+      <button type="button" class="bd3d-btn" data-src="arduino.glb?v=7">Arduino Uno</button>
+      <button type="button" class="bd3d-btn" data-src="microbit.glb?v=7">micro:bit</button>
+      <button type="button" class="bd3d-btn" data-src="esp32.glb?v=7">ESP32</button>
     </div>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer id="bd3d-viewer" src="../../assets/models/arduino.glb?v=6" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer id="bd3d-viewer" src="../../assets/models/arduino.glb?v=7" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
     </div>
-    <p style="font-size:13px;color:#64748b;margin-top:6px">💡 建模原始碼見 livingtech-tools repo 的 <code>models/tool-glb/</code>(microcontroller.py、esp32.py、microbit.py);可列印的簡化 OpenSCAD 版在 <code>models/microcontroller/</code>。</p>
     <script>
     (function(){
       var v=document.getElementById('bd3d-viewer'),tabs=document.querySelectorAll('#bd3d-tabs .bd3d-btn');
-      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'var(--brand,#0ea5e9)':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';});}
+      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'var(--brand,#0ea5e9)':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';x.setAttribute('aria-pressed',String(x===b));});}
       tabs.forEach(function(b){
         b.style.cssText='padding:6px 14px;border:none;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600';
         b.addEventListener('click',function(){v.setAttribute('src','../../assets/models/'+b.dataset.src);sel(b);});
@@ -121,23 +120,23 @@
     <div class="board-grid">
       <div class="board-card"><span class="bc-tag">入門經典</span>
         <h4>Arduino Uno</h4>
-        <p>最經典的入門控制板,生態系與教學資源最豐富。沒有內建 WiFi／藍牙,適合學習程式邏輯與基礎電子控制。</p></div>
+        <p>最經典的入門控制板，生態系與教學資源最豐富。沒有內建 WiFi／藍牙，適合學習程式邏輯與基礎電子控制。</p></div>
       <div class="board-card"><span class="bc-tag">教育首選</span>
         <h4>BBC micro:bit</h4>
-        <p>專為教育設計,板上就內建 LED 點矩陣、按鈕、加速度計與藍牙。可用積木式或 Python 程式,門檻最低。</p></div>
+        <p>專為教育設計，板上就內建 LED 點矩陣、按鈕、加速度計與藍牙。可用積木式或 Python 程式，門檻最低。</p></div>
       <div class="board-card"><span class="bc-tag">IoT 物聯網</span>
         <h4>ESP32</h4>
-        <p>內建 WiFi 與低功耗藍牙、雙核心 CPU、腳位多,且價格具競爭力。最適合需要連網的物聯網(IoT)專案。</p></div>
+        <p>內建 WiFi 與低功耗藍牙、雙核心 CPU、腳位多，且價格具競爭力。最適合需要連網的物聯網（IoT）專案。</p></div>
       <div class="board-card"><span class="bc-tag">單板電腦</span>
         <h4>Raspberry Pi</h4>
-        <p>嚴格說是一台會跑作業系統的「單板電腦」,運算力強,適合需要影像辨識、AI 等較重運算的專案。</p></div>
+        <p>嚴格說是一台會跑作業系統的「單板電腦」，運算力強，適合需要影像辨識、AI 等較重運算的專案。</p></div>
     </div>
     <div class="fig-grid">
       <figure class="figure">
         <img src="../../assets/photos/board-arduino.jpg" alt="Arduino Uno 控制板" loading="lazy">
         <figcaption>
           <span class="fc-t">Arduino Uno</span>
-          最經典的入門控制板,藍色電路板上可見 USB 埠與兩排排針腳位。
+          最經典的入門控制板，藍色電路板上可見 USB 埠與兩排排針腳位。
           📷 JrawX・CC0・<a href="https://commons.wikimedia.org/wiki/File:Arduino_Uno_board.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -145,7 +144,7 @@
         <img src="../../assets/photos/board-microbit.jpg" alt="BBC micro:bit 控制板" loading="lazy">
         <figcaption>
           <span class="fc-t">BBC micro:bit</span>
-          專為教育設計,板上內建 LED 點矩陣、按鈕與感測器,下緣金手指可直接接鱷魚夾。
+          專為教育設計，板上內建 LED 點矩陣、按鈕與感測器，下緣金手指可直接接鱷魚夾。
           📷 SimonWaldherr・CC BY 4.0・<a href="https://commons.wikimedia.org/wiki/File:BBC_micro_bit_v2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -153,7 +152,7 @@
         <img src="../../assets/photos/board-esp32.jpg" alt="ESP32 開發板" loading="lazy" style="object-position: top;">
         <figcaption>
           <span class="fc-t">ESP32</span>
-          內建 WiFi 與藍牙的開發板,板上銀色金屬罩即無線通訊模組,適合物聯網專案。
+          內建 WiFi 與藍牙的開發板，板上銀色金屬罩即無線通訊模組，適合物聯網專案。
           📷 Edwiyanto・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:ESP32_Dev_Board.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -161,7 +160,7 @@
         <img src="../../assets/photos/board-raspberrypi.jpg" alt="Raspberry Pi 4 單板電腦" loading="lazy">
         <figcaption>
           <span class="fc-t">Raspberry Pi 4</span>
-          會跑作業系統的單板電腦,具備 USB、乙太網路與 HDMI 埠,運算力遠勝微控制器。
+          會跑作業系統的單板電腦，具備 USB、乙太網路與 HDMI 埠，運算力遠勝微控制器。
           📷 Laserlicht・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -173,19 +172,19 @@
     <table class="data">
       <thead><tr><th>項目</th><th>Arduino Uno</th><th>micro:bit</th><th>ESP32</th></tr></thead>
       <tbody>
-        <tr><td>WiFi／藍牙</td><td>無(需外接)</td><td>藍牙</td><td>WiFi + 藍牙</td></tr>
-        <tr><td>內建感測器</td><td>無</td><td>多(按鈕/加速度計等)</td><td>觸控感測等</td></tr>
+        <tr><td>WiFi／藍牙</td><td>無（需外接）</td><td>藍牙</td><td>WiFi + 藍牙</td></tr>
+        <tr><td>內建感測器</td><td>無</td><td>多（按鈕/加速度計等）</td><td>觸控感測等</td></tr>
         <tr><td>運算核心</td><td>單核心</td><td>單核心</td><td>雙核心、時脈高</td></tr>
         <tr><td>最適合</td><td>基礎控制教學</td><td>初學者、課堂入門</td><td>物聯網、需連網專案</td></tr>
       </tbody>
     </table>
     <div class="knowledge-box">
       <span class="kb-label">💡 知識小百科</span>
-      <h4>為什麼 ESP32 適合做物聯網?</h4>
+      <h4>為什麼 ESP32 適合做物聯網？</h4>
       <p>
-        物聯網(IoT)的精神,是讓裝置能「<strong>連上網路、互相溝通</strong>」。
-        ESP32 把 WiFi 與藍牙直接做進晶片裡,晶片有 34 支 GPIO、雙核心 CPU,
-        內建溫度、觸控等感測器,價格又有競爭力——所以成為 IoT 與創意實作的熱門選擇。
+        物聯網（IoT）的精神，是讓裝置能「<strong>連上網路、互相溝通</strong>」。
+        ESP32 把 WiFi 與藍牙直接做進晶片裡，晶片有 34 支 GPIO、雙核心 CPU，
+        內建溫度、觸控等感測器，價格又有競爭力——所以成為 IoT 與創意實作的熱門選擇。
         本章後面就會用 ESP32 來實作。
       </p>
     </div>
@@ -193,12 +192,12 @@
 
   <!-- 互動:腳位接線挑戰 -->
   <div class="activity-box">
-    <span class="ab-label">🔌 動手操作:ESP32 腳位接線挑戰</span>
+    <span class="ab-label">🔌 動手操作：ESP32 腳位接線挑戰</span>
     <h3 style="margin-bottom:4px">為元件挑選正確的腳位</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      實作專案時,「該接哪一隻腳」是初學者最常卡住的地方。
+      實作專案時，「該接哪一隻腳」是初學者最常卡住的地方。
       ESP32 簡化腳位圖以顏色標示用途。題目告訴你要接什麼元件、需要幾隻腳——
-      點腳位圖上的腳位填入題目的空格,系統會立刻檢查對不對。
+      點腳位圖上的腳位填入題目的空格，系統會立刻檢查對不對。
     </p>
     <div class="pin-stage">
       <div class="pin-side">
@@ -214,20 +213,20 @@
       <div class="pin-board">
         <svg id="pinSvg" viewBox="0 0 360 460" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="pin-legend">
-          <span><span class="sw" style="background:#DC2626"></span>電源(3V3/5V)</span>
+          <span><span class="sw" style="background:#DC2626"></span>電源（3V3/5V）</span>
           <span><span class="sw" style="background:#1F2937"></span>GND</span>
           <span><span class="sw" style="background:#FBBF24"></span>數位 I/O</span>
-          <span><span class="sw" style="background:#22D3EE"></span>ADC(類比輸入)</span>
-          <span><span class="sw" style="background:#94A3B8"></span>僅輸入(GPIO 34–39)</span>
+          <span><span class="sw" style="background:#22D3EE"></span>ADC（類比輸入）</span>
+          <span><span class="sw" style="background:#94A3B8"></span>僅輸入（GPIO 34–39）</span>
         </div>
       </div>
     </div>
   </div>
 
   <div class="activity-box">
-    <span class="ab-label">🧠 動動腦:選板挑戰</span>
+    <span class="ab-label">🧠 動動腦：選板挑戰</span>
     <h3 style="margin-bottom:4px">幫專案挑選合適的控制板</h3>
-    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:14px">完成下方 3 題情境選擇,即可完成本模組。</p>
+    <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:14px">完成下方 3 題情境選擇，即可完成本模組。</p>
     <div id="quizArea"></div>
   </div>
 
@@ -237,7 +236,7 @@
       <span class="rc-icon">🔵</span>
       <span><span class="rc-title">Arduino</span>
       <span class="rc-src">arduino.cc</span>
-      <span class="rc-desc">Arduino 官方網站,含開發環境與大量教學。</span></span>
+      <span class="rc-desc">Arduino 官方網站，含開發環境與大量教學。</span></span>
     </a>
     <a class="resource-card" href="https://microbit.org" target="_blank" rel="noopener">
       <span class="rc-icon">🟡</span>
@@ -249,13 +248,13 @@
       <span class="rc-icon">🔷</span>
       <span><span class="rc-title">Espressif(ESP32)</span>
       <span class="rc-src">espressif.com</span>
-      <span class="rc-desc">ESP32 晶片原廠,提供官方技術文件。</span></span>
+      <span class="rc-desc">ESP32 晶片原廠，提供官方技術文件。</span></span>
     </a>
   </div>
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="../index.html">← 回第 5 章</a>
-    <a class="btn btn-primary" href="peripherals.html" id="nextBtn">下一個:機電整合的電子周邊 →</a>
+    <a class="btn btn-primary" href="peripherals.html" id="nextBtn">下一個：機電整合的電子周邊 →</a>
   </div>
 </main>
 
@@ -264,9 +263,9 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/boards.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch5-mechatronics/pages/boards.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/boards.js?v=r3"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch5-mechatronics/pages/boards.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@
   .dmm-mode button { font-weight:700; font-size:13px; padding:6px 12px; border-radius:8px; border:2px solid #92400E;
     background:#fff; cursor:pointer; }
   .dmm-mode button.on { background:#92400E; color:#fff; }
-  .dmm-probe { display:flex; gap:8px; align-items:center; margin:6px 0; font-size:13px; }
+  .dmm-probe { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:6px 0; font-size:13px; }
   .dmm-probe .pl { width:90px; font-weight:700; }
   .dmm-probe .pr { display:flex; gap:5px; }
   .dmm-probe .pr button { font-size:13px; font-weight:700; padding:5px 10px; border-radius:6px;
@@ -51,7 +51,7 @@
   .dmm-circuit svg { display:block; width:100%; max-height:260px; }
   .dmm-note { font-size:13px; color:var(--text-soft); margin-top:10px; padding:8px 12px;
     background:var(--bg-soft); border-radius:8px; line-height:1.7; }
-  @media(max-width:680px){ .dmm-stage{grid-template-columns:1fr;} }
+  @media(max-width:680px){ .dmm-stage{grid-template-columns:minmax(0,1fr);} }
 
   /* 電流檔接法對照圖 */
   .amp-cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
@@ -92,25 +92,25 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 4-2・常用工具介紹</div>
     <h1>常用工具與量測</h1>
-    <p>工欲善其事,必先利其器。要完成一項電子製作,掌握正確的工具與使用方法,是成功的第一步。</p>
+    <p>工欲善其事，必先利其器。要完成一項電子製作，掌握正確的工具與使用方法，是成功的第一步。</p>
   </div>
 
   <section class="content-section">
     <h2>常見手工具</h2>
     <div class="tool-grid">
       <div class="tool-card"><div class="tc-em">🗜️</div><h4>尖嘴鉗</h4>
-        <p>夾持細小零件、彎折元件的腳位。焊接時導線會導熱,善用尖嘴鉗夾持可避免燙傷。</p></div>
+        <p>夾持細小零件、彎折元件的腳位。焊接時導線會導熱，善用尖嘴鉗夾持可避免燙傷。</p></div>
       <div class="tool-card"><div class="tc-em">✂️</div><h4>斜口鉗</h4>
-        <p>剪斷導線或零件接腳。刀口斜面設計可貼近電路板,方便焊接後修剪,成品更美觀。</p></div>
+        <p>剪斷導線或零件接腳。刀口斜面設計可貼近電路板，方便焊接後修剪，成品更美觀。</p></div>
       <div class="tool-card"><div class="tc-em">🔧</div><h4>剝線鉗</h4>
-        <p>剝除電線的絕緣外皮,露出內部導體。使用時應依「線徑」選擇正確孔位,以免剪斷銅線。</p></div>
+        <p>剝除電線的絕緣外皮，露出內部導體。使用時應依「線徑」選擇正確孔位，以免剪斷銅線。</p></div>
     </div>
     <div class="fig-grid">
       <figure class="figure">
         <img src="../../assets/photos/tool-pliers.jpg" alt="尖嘴鉗" loading="lazy">
         <figcaption>
           <span class="fc-t">尖嘴鉗</span>
-          前端細長,可夾持細小零件、彎折元件的腳位。
+          前端細長，可夾持細小零件、彎折元件的腳位。
           📷 oomlout・CC BY-SA 2.0・<a href="https://commons.wikimedia.org/wiki/File:Basic_NeedleNose_Pliers.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -118,7 +118,7 @@
         <img src="../../assets/photos/tool-cutter.jpg" alt="斜口鉗" loading="lazy">
         <figcaption>
           <span class="fc-t">斜口鉗</span>
-          刀口呈斜面,可貼近電路板剪斷導線與接腳。
+          刀口呈斜面，可貼近電路板剪斷導線與接腳。
           📷 A Yee・CC BY 2.0・<a href="https://commons.wikimedia.org/wiki/File:Diagonal_Pliers_(12822800605).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -126,7 +126,7 @@
         <img src="../../assets/photos/tool-stripper.jpg" alt="剝線鉗" loading="lazy">
         <figcaption>
           <span class="fc-t">剝線鉗</span>
-          刃口有多種線徑孔位,可剝除絕緣皮而不剪斷銅線。
+          刃口有多種線徑孔位，可剝除絕緣皮而不剪斷銅線。
           📷 Dmitry G・CC BY-SA 3.0・<a href="https://commons.wikimedia.org/wiki/File:Wire_stripper_amtech_B4285.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>
         </figcaption>
       </figure>
@@ -134,36 +134,36 @@
     <div class="knowledge-box">
       <span class="kb-label">⚠️ 焊接安全</span>
       <p>
-        使用電烙鐵與焊錫進行焊接時,要<strong>戴護目鏡</strong>,並<strong>保持通風或使用排煙設備</strong>,避免吸入焊接產生的煙;
-        不用時把電烙鐵<strong>放回烙鐵架</strong>,不要碰烙鐵頭與附近的金屬部分。使用<strong>含鉛錫</strong>時,焊接區不飲食,<strong>焊完一定要洗手</strong>。確實執行安全操作,是負責任的製作者基本素養。
+        使用電烙鐵與焊錫進行焊接時，要<strong>戴護目鏡</strong>，並<strong>保持通風或使用排煙設備</strong>，避免吸入焊接產生的煙；
+        不用時把電烙鐵<strong>放回烙鐵架</strong>，不要碰烙鐵頭與附近的金屬部分。使用<strong>含鉛錫</strong>時，焊接區不飲食，<strong>焊完一定要洗手</strong>。確實執行安全操作，是負責任的製作者基本素養。
       </p>
       <p style="font-size:12px;color:var(--text-muted);margin-top:6px">
-        依據:《職業安全衛生設施規則》第 287 條(置備防護眼鏡等防護具並使勞工確實使用)、第 292 條(發散有害氣體、蒸氣時採局部排氣或換氣);
-        《鉛中毒預防規則》第 37 條(洗手設備)、第 44 條(鉛作業場所禁止飲食);白光 HAKKO FX-888D 說明書(作業區要通風、不用時放回烙鐵架、不要碰烙鐵頭)。
-        條文取自全國法規資料庫(law.moj.gov.tw)。
+        依據：《職業安全衛生設施規則》第 287 條（置備防護眼鏡等防護具並使勞工確實使用）、第 292 條（發散有害氣體、蒸氣時採局部排氣或換氣）；
+        《鉛中毒預防規則》第 37 條（洗手設備）、第 44 條（鉛作業場所禁止飲食）；白光 HAKKO FX-888D 說明書（作業區要通風、不用時放回烙鐵架、不要碰烙鐵頭）。
+        條文取自全國法規資料庫（law.moj.gov.tw）。
       </p>
     </div>
   </section>
 
   <section class="content-section">
-    <h2>量測工具:三用電表</h2>
+    <h2>量測工具：三用電表</h2>
     <p>
-      <strong>三用電表(簡稱 VOM,又稱萬用電表)</strong>是電子技術人員必備的基本儀表,
-      分為指針型與數位型兩類。它的主要功能是測量:<strong>交流／直流電壓(ACV／DCV)</strong>、
-      <strong>電阻值(Ω)</strong>,以及<strong>直流電流(DCmA)</strong>。
+      <strong>三用電表（簡稱 VOM，又稱萬用電表）</strong>是電子技術人員必備的基本儀表，
+      分為指針型與數位型兩類。它的主要功能是測量：<strong>交流／直流電壓（ACV／DCV）</strong>、
+      <strong>電阻值（Ω）</strong>，以及<strong>直流電流（DCmA）</strong>。
     </p>
     <figure class="figure">
       <img src="../../assets/photos/tool-multimeter.jpg" alt="數位型三用電表" loading="lazy">
       <figcaption>
         <span class="fc-t">數位型三用電表</span>
-        中央旋鈕切換量測檔位(V／Ω／A),兩支表筆接觸待測點,螢幕即顯示讀值。
+        中央旋鈕切換量測檔位（V／Ω／A），兩支表筆接觸待測點，螢幕即顯示讀值。
         📷 Jacek Halicki・CC BY-SA 4.0・<a href="https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
       </figcaption>
     </figure>
     <div class="verify-box">
-      <span class="vb-label">🔍 量測原則:從大範圍逐步往小</span>
+      <span class="vb-label">🔍 量測原則：從大範圍逐步往小</span>
       <ul>
-        <li>若不知道待測物理量的大小,應先把檔位切到<strong>大範圍</strong>,再逐項往小範圍檢測。</li>
+        <li>若不知道待測物理量的大小，應先把檔位切到<strong>大範圍</strong>，再逐項往小範圍檢測。</li>
         <li>這樣能避免量測值超過範圍而<strong>損壞電表</strong>。</li>
         <li>測電壓用 V 檔、測電阻用 Ω 檔、測電流用 A 檔——選錯檔位可能燒毀電表。</li>
       </ul>
@@ -172,7 +172,7 @@
     <!-- 電流檔正確接法對照圖 -->
     <div class="amp-cmp">
       <div class="amp-card bad">
-        <div class="ac-t">❌ 錯誤:電表並接電池兩端</div>
+        <div class="ac-t">❌ 錯誤：電表並接電池兩端</div>
         <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="錯誤示範:電流表直接並接在電池兩端">
           <!-- 電池符號:長板=正極(上)、短板=負極(下) -->
           <g transform="translate(60,110)">
@@ -190,15 +190,15 @@
           <circle cx="230" cy="110" r="22" fill="#fff" stroke="#1F2937" stroke-width="2.5"/>
           <text x="230" y="116" text-anchor="middle" font-size="16" font-weight="800" fill="#1F2937">A</text>
           <text x="200" y="107" text-anchor="end" font-size="11" fill="#6B7280">電流表</text>
-          <text x="200" y="122" text-anchor="end" font-size="11" fill="#6B7280">(內阻極小)</text>
+          <text x="200" y="122" text-anchor="end" font-size="11" fill="#6B7280">（內阻極小）</text>
           <!-- 警示 -->
           <text x="262" y="86" font-size="16" fill="#B91C1C">⚡</text>
           <text x="160" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#B91C1C">近乎短路 → 大電流灌入 → 燒保險絲</text>
         </svg>
-        <div class="ac-note">電流表內阻極小,直接跨接電池兩端等於把電池短路。</div>
+        <div class="ac-note">電流表內阻極小，直接跨接電池兩端等於把電池短路。</div>
       </div>
       <div class="amp-card good">
-        <div class="ac-t">✓ 正確:打開迴路、電表串聯接入</div>
+        <div class="ac-t">✓ 正確：打開迴路、電表串聯接入</div>
         <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="正確示範:打開迴路,把電流表串聯接入電池、電阻的迴路中">
           <!-- 電池符號:長板=正極(上)、短板=負極(下) -->
           <g transform="translate(50,110)">
@@ -219,21 +219,21 @@
           <rect x="208" y="33" width="44" height="14" rx="3" fill="#FBBF24" stroke="#92400E" stroke-width="1.5"/>
           <text x="230" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">R 負載</text>
           <path d="M252 40 L285 40 L285 180 L50 180 L50 122" stroke="#1F2937" stroke-width="2.5" fill="none"/>
-          <text x="160" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803D">電流全部流過電表,讀值才正確又安全</text>
+          <text x="160" y="208" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803D">電流全部流過電表，讀值才正確又安全</text>
         </svg>
-        <div class="ac-note">先打開迴路,把電流表當成「一段導線」串進去,再接回電源。</div>
+        <div class="ac-note">先打開迴路，把電流表當成「一段導線」串進去，再接回電源。</div>
       </div>
     </div>
   </section>
 
   <!-- 互動:虛擬三用電表 -->
   <div class="activity-box">
-    <span class="ab-label">🔢 動手操作:虛擬三用電表</span>
+    <span class="ab-label">🔢 動手操作：虛擬三用電表</span>
     <h3 style="margin-bottom:4px">用三用電表量測電壓、電阻、電流</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:10px">
-      互動區裡有一個簡單電路(9V 電池 + 4.7kΩ + 10kΩ 串聯,中間有節點 A、B、C;D 在 A 與 R1 之間,切到電流檔時這段導線會打開成斷點)。
-      選擇電表檔位、把紅黑探棒放到不同節點,看電表讀數。<strong>挑戰</strong>:用電壓檔分別測 R1 與 R2 兩端電壓,
-      確認加總是否等於電池電壓(克希荷夫電壓定律)。
+      互動區裡有一個簡單電路（9V 電池 + 4.7kΩ + 10kΩ 串聯，中間有節點 A、B、C；D 在 A 與 R1 之間，切到電流檔時這段導線會打開成斷點）。
+      選擇電表檔位、把紅黑探棒放到不同節點，看電表讀數。<strong>挑戰</strong>：用電壓檔分別測 R1 與 R2 兩端電壓，
+      確認加總是否等於電池電壓（克希荷夫電壓定律）。
     </p>
     <div class="dmm-stage">
       <div class="dmm-body">
@@ -244,13 +244,13 @@
           <button data-m="A">A 電流</button>
         </div>
         <div class="dmm-probe red">
-          <span class="pl">🔴 紅探棒(+)</span>
+          <span class="pl">🔴 紅探棒（+）</span>
           <span class="pr" id="probeR">
             <button data-n="A" class="on">A</button><button data-n="D">D</button><button data-n="B">B</button><button data-n="C">C</button>
           </span>
         </div>
         <div class="dmm-probe black">
-          <span class="pl">⚫ 黑探棒(−)</span>
+          <span class="pl">⚫ 黑探棒（−）</span>
           <span class="pr" id="probeB">
             <button data-n="A">A</button><button data-n="D">D</button><button data-n="B">B</button><button data-n="C" class="on">C</button>
           </span>
@@ -260,22 +260,22 @@
         <svg id="dmmSvg" viewBox="0 0 380 240" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
     </div>
-    <div class="dmm-note" id="dmmNote">把紅探棒接到節點 A、黑探棒接到 C,V 檔讀數就是整個迴路的電壓 9V。</div>
+    <div class="dmm-note" id="dmmNote">把紅探棒接到節點 A、黑探棒接到 C，V 檔讀數就是整個迴路的電壓 9V。</div>
   </div>
 
   <!-- 互動:麵包板連通 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:麵包板孔位連通探索</span>
-    <h3 style="margin-bottom:4px">點一個孔,看看哪些孔跟它「相通」</h3>
+    <span class="ab-label">🧪 動手操作：麵包板孔位連通探索</span>
+    <h3 style="margin-bottom:4px">點一個孔，看看哪些孔跟它「相通」</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:6px">
-      麵包板不需焊接就能插上元件。但要會用它,得先搞懂「哪些孔在電路上是相通的」。
-      點擊任何一個孔,平台會把與它<strong>電氣相通</strong>的所有孔一起標亮。
+      麵包板不需焊接就能插上元件。但要會用它，得先搞懂「哪些孔在電路上是相通的」。
+      點擊任何一個孔，平台會把與它<strong>電氣相通</strong>的所有孔一起標亮。
     </p>
     <figure class="figure">
       <img src="../../assets/photos/tool-breadboard.jpg" alt="麵包板實物" loading="lazy">
       <figcaption>
-        <span class="fc-t">麵包板(Breadboard)實物</span>
-        上下為電源軌、中央為元件區,中間溝槽把上下兩半(a–e 與 f–j)隔開。下方互動就是模擬這塊板子的連通規則。
+        <span class="fc-t">麵包板（Breadboard）實物</span>
+        上下為電源軌、中央為元件區，中間溝槽把上下兩半（a–e 與 f–j）隔開。下方互動就是模擬這塊板子的連通規則。
         📷 oomlout・CC BY-SA 2.0・<a href="https://commons.wikimedia.org/wiki/File:400_points_breadboard.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
       </figcaption>
     </figure>
@@ -287,9 +287,9 @@
     <span class="kb-label">💡 知識小百科</span>
     <h4>麵包板的連通規則</h4>
     <p>
-      ・<strong>中間區域</strong>:每一直行的 5 個孔「<strong>縱向相通</strong>」;上下兩半(a–e 與 f–j)被中央溝槽隔開,<strong>互不相通</strong>。<br>
-      ・<strong>上下的電源軌</strong>:「<strong>橫向相通</strong>」,通常一條接正電源(紅)、一條接地(黑)。有些麵包板(常見於 830 孔)的電源軌在中間斷成兩段,看紅藍線有沒有中斷,不確定就用三用電表量或拉跳線跨接。<br>
-      搞懂連通規則,才能正確地把元件接成電路——這對理解電路與配線非常重要。
+      ・<strong>中間區域</strong>：每一直行的 5 個孔「<strong>縱向相通</strong>」；上下兩半（a–e 與 f–j）被中央溝槽隔開，<strong>互不相通</strong>。<br>
+      ・<strong>上下的電源軌</strong>：「<strong>橫向相通</strong>」，通常一條接正電源（紅）、一條接地（黑）。有些麵包板（常見於 830 孔）的電源軌在中間斷成兩段，看紅藍線有沒有中斷，不確定就用三用電表量或拉跳線跨接。<br>
+      搞懂連通規則，才能正確地把元件接成電路——這對理解電路與配線非常重要。
     </p>
   </div>
 
@@ -303,13 +303,13 @@
   <div class="resource-grid">
     <a class="resource-card" href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" target="_blank" rel="noopener">
       <span class="rc-icon">🍞</span>
-      <span><span class="rc-title">SparkFun:麵包板教學</span>
+      <span><span class="rc-title">SparkFun：麵包板教學</span>
       <span class="rc-src">learn.sparkfun.com</span>
       <span class="rc-desc">圖解麵包板的連通原理與使用方法。</span></span>
     </a>
     <a class="resource-card" href="https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter" target="_blank" rel="noopener">
       <span class="rc-icon">🔢</span>
-      <span><span class="rc-title">SparkFun:三用電表教學</span>
+      <span><span class="rc-title">SparkFun：三用電表教學</span>
       <span class="rc-src">learn.sparkfun.com</span>
       <span class="rc-desc">如何正確使用萬用電表量測電壓、電流與電阻。</span></span>
     </a>
@@ -317,7 +317,7 @@
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="components.html">← 基本電子元件</a>
-    <a class="btn btn-primary" href="circuit.html" id="nextBtn">下一個:電路設計與模擬 →</a>
+    <a class="btn btn-primary" href="circuit.html" id="nextBtn">下一個：電路設計與模擬 →</a>
   </div>
 </main>
 
@@ -326,8 +326,8 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/tools.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch4-electricity/pages/tools.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/tools.js?v=r2"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch4-electricity/pages/tools.html"></script>
 </body>
 </html>

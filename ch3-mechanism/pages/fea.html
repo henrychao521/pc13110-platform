@@ -73,50 +73,50 @@
   <div class="module-head">
     <div class="mh-tag">MODULE 3-1・從手算到電腦模擬</div>
     <h1>電腦輔助結構分析 FEA</h1>
-    <p>複雜的結構,手算幾乎不可能。工程師改用電腦把物體切成成千上萬個小元素,逐一計算——這就是有限元素分析。</p>
+    <p>複雜的結構，手算幾乎不可能。工程師改用電腦把物體切成成千上萬個小元素，逐一計算——這就是有限元素分析。</p>
   </div>
 
   <section class="content-section">
-    <h2>什麼是有限元素分析(FEA)?</h2>
+    <h2>什麼是有限元素分析（FEA）？</h2>
     <p>
-      <strong>有限元素分析(Finite Element Analysis,FEA)</strong>是電腦輔助工程(CAE)的核心技術。
-      它把一個複雜的物體,在電腦裡切割成許多微小、形狀規則的「<strong>元素(element)</strong>」——
-      這個過程稱為「<strong>網格劃分(meshing)</strong>」。
+      <strong>有限元素分析（Finite Element Analysis，FEA）</strong>是電腦輔助工程（CAE）的核心技術。
+      它把一個複雜的物體，在電腦裡切割成許多微小、形狀規則的「<strong>元素（element）</strong>」——
+      這個過程稱為「<strong>網格劃分（meshing）</strong>」。
     </p>
     <p>
-      接著,電腦對每一個小元素套用力學方程式,再把成千上萬個元素的結果組合起來,
-      就能算出整個結構在受力下的<strong>應力分布、變形量</strong>。手算辦不到的複雜結構,
+      接著，電腦對每一個小元素套用力學方程式，再把成千上萬個元素的結果組合起來，
+      就能算出整個結構在受力下的<strong>應力分布、變形量</strong>。手算辦不到的複雜結構，
       電腦能在幾分鐘內完成。
     </p>
   </section>
 
   <section class="content-section">
     <h2>FEA 模擬的操作步驟</h2>
-    <p>以一個 L 型支架為例,用 Fusion 360、Onshape 等軟體進行結構分析,流程如下:</p>
+    <p>以一個 L 型支架為例，用 Fusion 360、Onshape 等軟體進行結構分析，流程如下：</p>
     <div class="timeline">
       <div class="tl-item"><div class="tl-year">① 模型準備</div>
-        <div class="tl-text">繪製 3D 模型,並進行「模型淨化(Defeaturing)」——移除不影響結構分析的微小特徵(如裝飾性圓角、文字雕刻),簡化計算。</div></div>
+        <div class="tl-text">繪製 3D 模型，並進行「模型淨化（Defeaturing）」——移除不影響結構分析的微小特徵（如裝飾性圓角、文字雕刻），簡化計算。</div></div>
       <div class="tl-item"><div class="tl-year">② 進入模擬環境</div>
-        <div class="tl-text">切換到模擬工作空間,選擇分析類型(如「靜態應力」)。</div></div>
+        <div class="tl-text">切換到模擬工作空間，選擇分析類型（如「靜態應力」）。</div></div>
       <div class="tl-item"><div class="tl-year">③ 材料定義</div>
-        <div class="tl-text">為模型指定材料,軟體會載入該材料的楊氏模數、蒲松比、降伏強度等性質。</div></div>
+        <div class="tl-text">為模型指定材料，軟體會載入該材料的楊氏模數、蒲松比、降伏強度等性質。</div></div>
       <div class="tl-item"><div class="tl-year">④ 施加約束</div>
-        <div class="tl-text">模擬安裝方式,把固定的面設為「固定(Fixed)」約束。</div></div>
+        <div class="tl-text">模擬安裝方式，把固定的面設為「固定（Fixed）」約束。</div></div>
       <div class="tl-item"><div class="tl-year">⑤ 施加負載</div>
         <div class="tl-text">加上結構實際會承受的力。</div></div>
       <div class="tl-item"><div class="tl-year">⑥ 網格劃分</div>
-        <div class="tl-text">把模型切成許多小元素(Mesh),電腦在每個元素上計算;應力集中的地方(如內側轉角)網格要切得更細。</div></div>
+        <div class="tl-text">把模型切成許多小元素（Mesh），電腦在每個元素上計算；應力集中的地方（如內側轉角）網格要切得更細。</div></div>
       <div class="tl-item"><div class="tl-year">⑦ 求解與判讀</div>
-        <div class="tl-text">執行運算,觀察應力雲圖、位移分布與安全係數。</div></div>
+        <div class="tl-text">執行運算，觀察應力雲圖、位移分布與安全係數。</div></div>
     </div>
   </section>
 
   <!-- 互動:L 型支架應力模擬 -->
   <div class="activity-box">
-    <span class="ab-label">🧪 動手操作:L 型支架應力模擬器</span>
+    <span class="ab-label">🧪 動手操作：L 型支架應力模擬器</span>
     <h3 style="margin-bottom:4px">找出結構最脆弱的地方</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      L 型支架的垂直面用螺絲固定在牆上,水平端承受向下載重。調整材料、厚度與載重,
+      L 型支架的垂直面用螺絲固定在牆上，水平端承受向下載重。調整材料、厚度與載重，
       觀察<strong>應力雲圖</strong>——顏色越紅代表應力越大、越接近破壞。
     </p>
     <div class="ctrl"><label>材料</label><div class="seg" id="matSeg" style="margin-top:4px"></div></div>
@@ -136,91 +136,91 @@
     <span class="kb-label">💡 知識小百科</span>
     <h4>馮·米塞斯應力與安全係數</h4>
     <p>
-      <strong>馮·米塞斯應力(Von Mises stress)</strong>:把複雜的多方向應力,換算成一個能直接
-      與材料強度比較的「等效應力」。FEA 結果的彩色雲圖,通常就是它——紅色代表應力最高、最易破壞之處。
+      <strong>馮·米塞斯應力（Von Mises stress）</strong>：把複雜的多方向應力，換算成一個能直接
+      與材料強度比較的「等效應力」。FEA 結果的彩色雲圖，通常就是它——紅色代表應力最高、最易破壞之處。
     </p>
     <p>
-      <strong>安全係數(Safety Factor)= 材料降伏強度 ÷ 最大應力</strong>。
-      安全係數大於 1 才不會破壞;工程上會依用途與規範預留安全餘裕(一般結構常見 1.5–3,載人設施更高;本平台練習以 2 以上為過關門檻)。L 型支架的應力會
+      <strong>安全係數（Safety Factor）= 材料降伏強度 ÷ 最大應力</strong>。
+      安全係數大於 1 才不會破壞；工程上會依用途與規範預留安全餘裕（一般結構常見 1.5–3，載人設施更高；本平台練習以 2 以上為過關門檻）。L 型支架的應力會
       集中在「<strong>內側轉角</strong>」——這正是設計時要特別補強的地方。
     </p>
   </div>
 
   <div class="activity-box">
-    <span class="ab-label">🧩 動手做:把 FEA 步驟排回正確順序</span>
+    <span class="ab-label">🧩 動手做：把 FEA 步驟排回正確順序</span>
     <div id="seqArea"></div>
   </div>
 
   <div class="verify-box">
-    <span class="vb-label">🔍 觀念釐清:為什麼要「模型淨化」?</span>
+    <span class="vb-label">🔍 觀念釐清：為什麼要「模型淨化」？</span>
     <ul>
-      <li>真實 3D 模型常有圓角、刻字、小孔等細節,對整體結構強度幾乎沒影響。</li>
-      <li>但這些細節會讓網格切得非常細、元素暴增,拖慢甚至卡住運算。</li>
-      <li>「模型淨化」先移除這些不重要的特徵,讓分析又快又穩——這是 FEA 的第一個重要技巧。</li>
+      <li>真實 3D 模型常有圓角、刻字、小孔等細節，對整體結構強度幾乎沒影響。</li>
+      <li>但這些細節會讓網格切得非常細、元素暴增，拖慢甚至卡住運算。</li>
+      <li>「模型淨化」先移除這些不重要的特徵，讓分析又快又穩——這是 FEA 的第一個重要技巧。</li>
     </ul>
   </div>
 
   <div class="activity-box">
-    <span class="ab-label">🖥 上機實作:跟著做一次 FEA</span>
+    <span class="ab-label">🖥 上機實作：跟著做一次 FEA</span>
     <h3 style="margin-bottom:4px">用開源 FreeCAD 完成 L 型支架的有限元素分析</h3>
     <p style="font-size:13.5px;color:var(--text-soft);margin-bottom:8px">
-      上方學了 FEA 的觀念與操作步驟,這裡帶你用<strong>完全免費、開源</strong>的工具實際走過一次。
-      <strong>FreeCAD</strong> 是業界與教育界廣泛使用的開源 CAD/CAE 軟體(LGPL 授權,Windows/macOS/Linux 皆可),內建
-      <strong>FEM Workbench</strong>,呼叫 <strong>CalculiX</strong>(GPL 求解器)執行 FEA 計算。
-      教室或家用電腦皆可安裝,沒有試用期。
+      上方學了 FEA 的觀念與操作步驟，這裡帶你用<strong>完全免費、開源</strong>的工具實際走過一次。
+      <strong>FreeCAD</strong> 是業界與教育界廣泛使用的開源 CAD/CAE 軟體（LGPL 授權，Windows/macOS/Linux 皆可），內建
+      <strong>FEM Workbench</strong>，呼叫 <strong>CalculiX</strong>（GPL 求解器）執行 FEA 計算。
+      教室或家用電腦皆可安裝，沒有試用期。
     </p>
     <div class="oss-credit" style="margin-bottom:12px">
       <span class="oss-icon">🧩</span>
-      <span>FreeCAD ©2002–present, The FreeCAD Project,LGPL 2.1+;CalculiX ©Guido Dhondt,GPL v2。兩者皆為完全免費的開源軟體。</span>
+      <span>FreeCAD ©2002–present, The FreeCAD Project，LGPL 2.1+；CalculiX ©Guido Dhondt，GPL v2。兩者皆為完全免費的開源軟體。</span>
     </div>
 
     <div class="timeline">
       <div class="tl-item"><div class="tl-year">① 下載與安裝</div>
-        <div class="tl-text">到 <a href="https://www.freecad.org/" target="_blank" rel="noopener">freecad.org</a> 下載對應作業系統的安裝檔(約 500 MB)。安裝完成後啟動,左上 Workbench 切換到 <strong>FEM</strong>。</div></div>
+        <div class="tl-text">到 <a href="https://www.freecad.org/" target="_blank" rel="noopener">freecad.org</a> 下載對應作業系統的安裝檔（約 500 MB）。安裝完成後啟動，左上 Workbench 切換到 <strong>FEM</strong>。</div></div>
       <div class="tl-item"><div class="tl-year">② 建立或匯入模型</div>
-        <div class="tl-text">用 Part Design 畫一個簡單 L 型支架(或匯入課本提供的 STEP 檔)。先移除不影響結構強度的圓角、刻字、小孔——這就是「模型淨化」。</div></div>
+        <div class="tl-text">用 Part Design 畫一個簡單 L 型支架（或匯入課本提供的 STEP 檔）。先移除不影響結構強度的圓角、刻字、小孔——這就是「模型淨化」。</div></div>
       <div class="tl-item"><div class="tl-year">③ 建立 FEM 分析容器</div>
-        <div class="tl-text">點工具列「Analysis container」建立分析容器,系統會依偏好設定自動帶入求解器 Solver(CalculiXccxTools);材料與約束不會自動加入。接著按「Material for solid」加入材料,先選「Steel」(或課堂指定的鋼/鋁);約束在下一步自行加入。</div></div>
+        <div class="tl-text">點工具列「Analysis container」建立分析容器，系統會依偏好設定自動帶入求解器 Solver(CalculiXccxTools)；材料與約束不會自動加入。接著按「Material for solid」加入材料，先選「Steel」（或課堂指定的鋼/鋁）；約束在下一步自行加入。</div></div>
       <div class="tl-item"><div class="tl-year">④ 設定邊界條件</div>
-        <div class="tl-text">在支架要固定的安裝面加入 <strong>Constraint fixed</strong>(完全約束);在受力面加入 <strong>Constraint force</strong>,輸入力的大小與方向(例如 100 N,沿 -Z)。</div></div>
+        <div class="tl-text">在支架要固定的安裝面加入 <strong>Constraint fixed</strong>（完全約束）；在受力面加入 <strong>Constraint force</strong>，輸入力的大小與方向（例如 100 N，沿 -Z）。</div></div>
       <div class="tl-item"><div class="tl-year">⑤ 網格切割</div>
-        <div class="tl-text">右鍵 Analysis container → 加入 <strong>Mesh / Gmsh</strong>,讓 FreeCAD 把物體切成有限元素。先用預設參數跑一次;結果若不夠細緻再縮小元素尺寸。</div></div>
+        <div class="tl-text">右鍵 Analysis container → 加入 <strong>Mesh / Gmsh</strong>，讓 FreeCAD 把物體切成有限元素。先用預設參數跑一次；結果若不夠細緻再縮小元素尺寸。</div></div>
       <div class="tl-item"><div class="tl-year">⑥ 執行求解</div>
-        <div class="tl-text">雙擊 Solver,點 <strong>Write .inp file</strong> 產出輸入檔,再點 <strong>Run CalculiX</strong> 啟動求解(視模型大小,幾秒到幾分鐘)。</div></div>
+        <div class="tl-text">雙擊 Solver，點 <strong>Write .inp file</strong> 產出輸入檔，再點 <strong>Run CalculiX</strong> 啟動求解（視模型大小，幾秒到幾分鐘）。</div></div>
       <div class="tl-item"><div class="tl-year">⑦ 檢視結果雲圖</div>
-        <div class="tl-text">求解完成後,雙擊結果項目並選 <strong>von Mises Stress</strong>,即可看到應力雲圖。紅色為應力最大、最易破壞處——驗證:它是不是出現在「<strong>內側轉角</strong>」?與課堂講解一致。</div></div>
+        <div class="tl-text">求解完成後，雙擊結果項目並選 <strong>von Mises Stress</strong>，即可看到應力雲圖。紅色為應力最大、最易破壞處——驗證：它是不是出現在「<strong>內側轉角</strong>」？與課堂講解一致。</div></div>
     </div>
     <p style="font-size:12px;color:var(--text-muted);margin-top:10px">
-      ※ 詳細圖文教學可參閱 FreeCAD 官方 <a href="https://wiki.freecad.org/FEM_tutorial" target="_blank" rel="noopener">FEM Tutorial wiki</a>。學校電腦若沒安裝權限,可改用免安裝的可攜版(FreeCAD AppImage / Portable)。
+      ※ 詳細圖文教學可參閱 FreeCAD 官方 <a href="https://wiki.freecad.org/FEM_tutorial" target="_blank" rel="noopener">FEM Tutorial wiki</a>。學校電腦若沒安裝權限，可改用免安裝的可攜版（FreeCAD AppImage / Portable）。
     </p>
   </div>
 
   <div class="fail-path">
-    <span class="fp-label">🧗 失敗路徑:從卡住的電腦學到的事</span>
-    <h3>網格切太細,電腦跑不動了</h3>
+    <span class="fp-label">🧗 失敗路徑：從卡住的電腦學到的事</span>
+    <h3>網格切太細，電腦跑不動了</h3>
     <p class="fp-lead">
-      失敗不是繞路,而是課程的一部分。下面是做 FEA 時幾乎人人都會踩一次的坑——先看別人怎麼踩,你可以少等半小時。
+      失敗不是繞路，而是課程的一部分。下面是做 FEA 時幾乎人人都會踩一次的坑——先看別人怎麼踩，你可以少等半小時。
     </p>
     <div class="fp-grid">
       <div class="fp-stage">
         <span class="fp-tag" style="background:var(--brand-light);color:#1D4ED8">嘗試</span>
-        <p>想要「最精準」的結果,一開始就把<strong>整個模型</strong>的網格切到最細,元素尺寸調到最小。</p>
+        <p>想要「最精準」的結果，一開始就把<strong>整個模型</strong>的網格切到最細，元素尺寸調到最小。</p>
       </div>
       <div class="fp-stage">
         <span class="fp-tag" style="background:var(--danger-light);color:var(--danger)">失敗</span>
-        <p>元素數暴增到幾十萬個,電腦風扇狂轉、畫面卡死,等了<strong>半小時</strong>還沒算完,甚至直接當掉。</p>
+        <p>元素數暴增到幾十萬個，電腦風扇狂轉、畫面卡死，等了<strong>半小時</strong>還沒算完，甚至直接當掉。</p>
       </div>
       <div class="fp-stage">
         <span class="fp-tag" style="background:var(--warning-light);color:#B45309">改用</span>
-        <p>先用<strong>粗網格</strong>快速跑一次(幾秒鐘),從雲圖找出<strong>應力集中區</strong>(紅色區域),只在該區域<strong>局部細化</strong>網格,再跑一次。</p>
+        <p>先用<strong>粗網格</strong>快速跑一次（幾秒鐘），從雲圖找出<strong>應力集中區</strong>（紅色區域），只在該區域<strong>局部細化</strong>網格，再跑一次。</p>
       </div>
       <div class="fp-stage">
         <span class="fp-tag" style="background:var(--success-light);color:#15803D">學到</span>
-        <p><strong>模擬精度與計算成本是取捨</strong>。網格不是越細越好——把計算資源花在刀口(應力集中區)上,又快又準。</p>
+        <p><strong>模擬精度與計算成本是取捨</strong>。網格不是越細越好——把計算資源花在刀口（應力集中區）上，又快又準。</p>
       </div>
     </div>
     <div class="fp-take">
-      💡 這也呼應了前面的「模型淨化」:兩者都是同一件事——<strong>把計算力用在真正重要的地方</strong>。真正的工程師不是擁有最強的電腦,而是最會分配計算資源的人。
+      💡 這也呼應了前面的「模型淨化」：兩者都是同一件事——<strong>把計算力用在真正重要的地方</strong>。真正的工程師不是擁有最強的電腦，而是最會分配計算資源的人。
     </div>
   </div>
 
@@ -236,31 +236,31 @@
       <span class="rc-icon">🌊</span>
       <span><span class="rc-title">SimScale</span>
       <span class="rc-src">simscale.com</span>
-      <span class="rc-desc">雲端 FEA／CFD 模擬平台,有教育方案可實作。</span></span>
+      <span class="rc-desc">雲端 FEA／CFD 模擬平台，有教育方案可實作。</span></span>
     </a>
     <a class="resource-card" href="https://www.autodesk.com/products/fusion-360/overview" target="_blank" rel="noopener">
       <span class="rc-icon">🧩</span>
       <span><span class="rc-title">Autodesk Fusion</span>
       <span class="rc-src">autodesk.com</span>
-      <span class="rc-desc">課本範例採用的軟體,內建 FEA 模擬,教育版免費。</span></span>
+      <span class="rc-desc">課本範例採用的軟體，內建 FEA 模擬，教育版免費。</span></span>
     </a>
     <a class="resource-card" href="https://www.freecad.org/" target="_blank" rel="noopener">
       <span class="rc-icon">🛠</span>
       <span><span class="rc-title">FreeCAD</span>
       <span class="rc-src">freecad.org</span>
-      <span class="rc-desc">完全免費的開源 CAD/CAE(LGPL),內建 FEM Workbench,本模組上機實作的工具。</span></span>
+      <span class="rc-desc">完全免費的開源 CAD/CAE(LGPL)，內建 FEM Workbench，本模組上機實作的工具。</span></span>
     </a>
     <a class="resource-card" href="http://www.dhondt.de/" target="_blank" rel="noopener">
       <span class="rc-icon">🧮</span>
       <span><span class="rc-title">CalculiX</span>
       <span class="rc-src">dhondt.de</span>
-      <span class="rc-desc">FreeCAD 背後的開源 FEA 求解器(GPL),由 Guido Dhondt 等學者維護。</span></span>
+      <span class="rc-desc">FreeCAD 背後的開源 FEA 求解器（GPL），由 Guido Dhondt 等學者維護。</span></span>
     </a>
   </div>
 
   <div class="module-nav">
     <a class="btn btn-ghost" href="truss.html">← 桁架結構解算</a>
-    <a class="btn btn-primary" href="mechanism.html" id="nextBtn">下一個:機構類型與運動 →</a>
+    <a class="btn btn-primary" href="mechanism.html" id="nextBtn">下一個：機構類型與運動 →</a>
   </div>
 </main>
 
@@ -269,8 +269,8 @@
 <script src="../../js/sheet-config.js?v=s1"></script>
 <script src="../../js/sheet-log.js?v=s1"></script>
 <script src="../../js/sheet-track.js?v=s1"></script>
-<script src="../../js/interactions.js?v=r4"></script>
-<script src="../js/fea.js?v=r1"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="ch3-mechanism/pages/fea.html"></script>
+<script src="../../js/interactions.js?v=r5"></script>
+<script src="../js/fea.js?v=r2"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="ch3-mechanism/pages/fea.html"></script>
 </body>
 </html>

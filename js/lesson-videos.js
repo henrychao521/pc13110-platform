@@ -21,6 +21,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "正投影與三視圖（三）：尺度標註、找錯與等角圖",
 "u": "https://youtu.be/7S9_4Ys2Ygs"
+},
+{
+"t": "AI 畫的圖不是設計圖：從概念草圖變成可製作的三視圖",
+"u": "https://youtu.be/go8WEUPl90E"
 }
 ],
 "ch5-mechatronics/pages/project.html": [
@@ -31,6 +35,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "機電整合架構：從感知、處理到動作",
 "u": "https://youtu.be/O0CuuAMRt18"
+},
+{
+"t": "機電加 AI 怎麼測：用情境測試表找出盲點再改進",
+"u": "https://youtu.be/zooejtAM1G4"
 }
 ],
 "ch1-engineering/pages/process.html": [
@@ -57,6 +65,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "專案管控：風險、延誤與變更紀錄",
 "u": "https://youtu.be/NFju5D-M5D8"
+},
+{
+"t": "設計流程裡的 AI：點子和訪談誰來把關",
+"u": "https://youtu.be/LgkjGsQQmSc"
 }
 ],
 "ch4-electricity/pages/components.html": [
@@ -95,6 +107,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "半導體（下）：各國方向、環境影響與臺灣的角色",
 "u": "https://youtu.be/7eECS71Duug"
+},
+{
+"t": "自動化來了，工作怎麼變？：從作業重組看人機協作",
+"u": "https://youtu.be/23_tzDyZps8"
 }
 ],
 "ch1-engineering/pages/planner.html": [
@@ -163,6 +179,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "拓樸最佳化：讓材料留在受力的路徑上",
 "u": "https://youtu.be/nQuL9-wFEKA"
+},
+{
+"t": "衍生式設計與製造取捨：百種形狀裡挑出可行方案",
+"u": "https://youtu.be/AoCbqIIL7zQ"
 }
 ],
 "ch3-mechanism/pages/ai-analysis.html": [
@@ -177,6 +197,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "拓樸最佳化：讓材料留在受力的路徑上",
 "u": "https://youtu.be/nQuL9-wFEKA"
+},
+{
+"t": "衍生式設計與製造取捨：百種形狀裡挑出可行方案",
+"u": "https://youtu.be/AoCbqIIL7zQ"
 }
 ],
 "ch3-mechanism/pages/mechanism.html": [
@@ -213,6 +237,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "微控制器的五感與四肢：機電周邊與 ESP32 實作",
 "u": "https://youtu.be/xAlTcKwp8Mc"
+},
+{
+"t": "科技週報｜2026-12-06：樹莓派每日更新、Linux 停止支援、電子看板防駭",
+"u": "https://youtu.be/zr1Ay0-qxlk"
 }
 ],
 "ch5-mechatronics/pages/peripherals.html": [
@@ -223,6 +251,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "微控制器的五感與四肢：機電周邊與 ESP32 實作",
 "u": "https://youtu.be/xAlTcKwp8Mc"
+},
+{
+"t": "科技週報｜2026-12-06：樹莓派每日更新、Linux 停止支援、電子看板防駭",
+"u": "https://youtu.be/zr1Ay0-qxlk"
 }
 ],
 "ch5-mechatronics/pages/esp32.html": [
@@ -233,6 +265,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "微控制器的五感與四肢：機電周邊與 ESP32 實作",
 "u": "https://youtu.be/xAlTcKwp8Mc"
+},
+{
+"t": "科技週報｜2026-12-06：樹莓派每日更新、Linux 停止支援、電子看板防駭",
+"u": "https://youtu.be/zr1Ay0-qxlk"
 }
 ],
 "ch2-fabrication/pages/cad-intro.html": [
@@ -409,6 +445,14 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "新興科技：通訊演進與技術趨勢",
 "u": "https://youtu.be/UlNpEQFT3-8"
+},
+{
+"t": "AI 產品出錯，誰要負責？：六方分工讓科技更可靠",
+"u": "https://youtu.be/FuFBCvjxaeI"
+},
+{
+"t": "科技週報｜2026-11-29：Drupal 漏洞、3D 列印換頭、黎曼猜想",
+"u": "https://youtu.be/bxVfcl0nQvc"
 }
 ],
 "ch1-engineering/pages/trends.html": [
@@ -419,6 +463,14 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "新興科技：通訊演進與技術趨勢",
 "u": "https://youtu.be/UlNpEQFT3-8"
+},
+{
+"t": "AI 產品出錯，誰要負責？：六方分工讓科技更可靠",
+"u": "https://youtu.be/FuFBCvjxaeI"
+},
+{
+"t": "科技週報｜2026-11-29：Drupal 漏洞、3D 列印換頭、黎曼猜想",
+"u": "https://youtu.be/bxVfcl0nQvc"
 }
 ]
 };
@@ -440,11 +492,11 @@ window.__LESSON_VIDEOS__ = {
     p.textContent = '先看動畫再動手操作，或做完回頭複習（在 YouTube 開啟）。';
     p.style.cssText = 'margin:0 0 10px;color:var(--text-soft,#52606d);font-size:14px';
     var ul = document.createElement('ul');
-    ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px';
+    ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:0';
     list.forEach(function (v) {
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = v.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '▶ ' + v.t;
-      a.style.cssText = 'color:var(--primary,#1d4ed8);text-decoration:underline;text-underline-offset:3px';
+      a.style.cssText = 'display:flex;align-items:center;min-height:44px;color:var(--primary,#1d4ed8);text-decoration:underline;text-underline-offset:3px'; // 原本 18px 高，手指不好按
       li.appendChild(a); ul.appendChild(li);
     });
     box.appendChild(h); box.appendChild(p); box.appendChild(ul);

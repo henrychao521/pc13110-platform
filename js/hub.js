@@ -7,43 +7,43 @@ const PROCESS_STEPS = [
   { icon: '🎯', name: '界定問題', en: 'Identify', book: '第 1 章 1-2 節',
     tool: '工程設計流程互動圖、創意思考工具箱', desc: '從真實情境中找出真正要解決的問題與限制。', link: 'ch1-engineering/index.html' },
   { icon: '🔍', name: '研究與背景調查', en: 'Research', book: '第 1 章 1-1 / 1-3 節',
-    tool: '科技趨勢儀表板、競賽圖鑑', desc: '蒐集科技趨勢、案例與既有方案,建立背景知識。', link: 'ch1-engineering/pages/trends.html' },
+    tool: '科技趨勢儀表板、競賽圖鑑', desc: '蒐集科技趨勢、案例與既有方案，建立背景知識。', link: 'ch1-engineering/pages/trends.html' },
   { icon: '📋', name: '定義需求與限制', en: 'Criteria', book: '第 1 章 1-2 節',
-    tool: '專題規劃器', desc: '寫下可檢驗的需求,並列出成本、時間、資源等限制條件。', link: 'ch1-engineering/pages/planner.html' },
+    tool: '專題規劃器', desc: '寫下可檢驗的需求，並列出成本、時間、資源等限制條件。', link: 'ch1-engineering/pages/planner.html' },
   { icon: '💡', name: '構思解決方案', en: 'Brainstorm', book: '第 1 章 1-2 節',
     tool: '六頂思考帽 / SCAMPER / 曼陀羅九宮格', desc: '用創意思考法激發多元、不受框架限制的點子。', link: 'ch1-engineering/pages/thinking.html' },
   { icon: '⚖️', name: '選擇最佳方案', en: 'Select', book: '第 1 章・第 3 章',
-    tool: '決策評估、結構分析比較', desc: '依成本、強度、可行性等指標,評估並選出最佳解。', link: 'ch1-engineering/index.html' },
+    tool: '決策評估、結構分析比較', desc: '依成本、強度、可行性等指標，評估並選出最佳解。', link: 'ch1-engineering/index.html' },
   { icon: '🧮', name: '預測分析', en: 'Predict', book: '第 1 章 1-2 節・第 3 章',
-    tool: '桁架解算、FEA 應力分析', desc: '動手前先算:用數學模型與電腦模擬預測方案表現。', link: 'ch3-mechanism/index.html' },
+    tool: '桁架解算、FEA 應力分析', desc: '動手前先算：用數學模型與電腦模擬預測方案表現。', link: 'ch3-mechanism/index.html' },
   { icon: '🔧', name: '建構原型', en: 'Prototype', book: '第 2 章・第 5 章',
     tool: 'CAD 建模器、ESP32 模擬', desc: '把方案做成可測試的實體或數位原型。', link: 'ch1-engineering/index.html' },
   { icon: '📊', name: '測試與評估', en: 'Test', book: '第 3 章・第 4 章',
     tool: '結構/機構模擬、電路模擬', desc: '用模擬與量測數據驗證原型是否達到設計需求。', link: 'ch1-engineering/index.html' },
   { icon: '🔄', name: '改進設計', en: 'Redesign', book: '第 3 章 最佳化',
-    tool: '迭代分析、最佳化', desc: '依測試結果反覆修改,追求材料最少、強度足夠的最佳化。', link: 'ch1-engineering/index.html' },
+    tool: '迭代分析、最佳化', desc: '依測試結果反覆修改，追求材料最少、強度足夠的最佳化。', link: 'ch1-engineering/index.html' },
 ];
 
 /* ---- 五大章節 ---- */
 const CHAPTERS = [
   { id: 'ch1', n: 'CHAPTER 1', cls: 'cc-c1', title: '加速發展的科技與工程',
-    desc: '認識 AI、量子、生醫與再生能源四大趨勢,掌握工程設計流程,並用創意思考法規劃自己的專題。',
+    desc: '認識 AI、量子、生醫與再生能源四大趨勢，掌握工程設計流程，並用創意思考法規劃自己的專題。',
     tags: ['科技趨勢', '工程設計流程', '六頂思考帽 / SCAMPER', '心智圖 + 甘特圖'],
     link: 'ch1-engineering/index.html', ready: true },
   { id: 'ch2', n: 'CHAPTER 2', cls: 'cc-c2', title: '數位加工到機構實作',
-    desc: '從 CAD 建模、實體原型,到 3D 列印、雷射切割、CNC 雕銑——動手操作四大數位加工機具,完整走過「從設計到成品」的歷程。',
+    desc: '從 CAD 建模、實體原型，到 3D 列印、雷射切割、CNC 雕銑——動手操作四大數位加工機具，完整走過「從設計到成品」的歷程。',
     tags: ['程式化 CAD', '3D 列印操作', '雷射切割', 'CNC 雕銑', '新興設備'],
     link: 'ch2-fabrication/index.html', ready: true },
   { id: 'ch3', n: 'CHAPTER 3', cls: 'cc-c3', title: '機構與結構的深化探究',
-    desc: '從手算靜力學 FBD 到電腦 FEA 模擬,解算桁架受力,並觀察曲柄、凸輪、齒輪等機構的運動。',
+    desc: '從手算靜力學 FBD 到電腦 FEA 模擬，解算桁架受力，並觀察曲柄、凸輪、齒輪等機構的運動。',
     tags: ['自由體圖', '桁架解算', 'FEA 應力雲圖', '機構運動模擬'],
     link: 'ch3-mechanism/index.html', ready: true },
   { id: 'ch4', n: 'CHAPTER 4', cls: 'cc-c4', title: '日常生活中的電',
-    desc: '認識電阻、電容、電晶體等元件與量測工具,並用開源電路模擬器設計分壓、邏輯閘與感應電路。',
+    desc: '認識電阻、電容、電晶體等元件與量測工具，並用開源電路模擬器設計分壓、邏輯閘與感應電路。',
     tags: ['電子元件', '電阻色碼', 'CircuitJS 模擬', '邏輯閘'],
     link: 'ch4-electricity/index.html', ready: true },
   { id: 'ch5', n: 'CHAPTER 5', cls: 'cc-c5', title: '機電整合的工程設計',
-    desc: '比較常見控制板,認識感測器與伺服馬達,並用 Wokwi 線上模擬器體驗 ESP32 程式撰寫、燒錄與序列埠控制。',
+    desc: '比較常見控制板，認識感測器與伺服馬達，並用 Wokwi 線上模擬器體驗 ESP32 程式撰寫、燒錄與序列埠控制。',
     tags: ['ESP32', 'Arduino IDE', 'Wokwi 模擬', '藍牙控制'],
     link: 'ch5-mechatronics/index.html', ready: true },
 ];
@@ -113,7 +113,7 @@ const CHAPTERS = [
         </div>
       </div>`;
     if (!ch.ready) {
-      card.addEventListener('click', e => { e.preventDefault(); showToast('此章節開發中,敬請期待', 'warning'); });
+      card.addEventListener('click', e => { e.preventDefault(); showToast('此章節開發中，敬請期待', 'warning'); });
     }
     grid.appendChild(card);
   });
@@ -129,7 +129,7 @@ const CHAPTERS = [
 })();
 
 document.getElementById('resetBtn').addEventListener('click', () => {
-  if (confirm('確定要清除所有學習進度嗎?此動作無法復原。')) {
+  if (confirm('確定要清除所有學習進度嗎？此動作無法復原。')) {
     Progress.reset();
     location.reload();
   }
@@ -160,8 +160,8 @@ function openModal(title, bodyHTML) {
 document.getElementById('exportBtn').addEventListener('click', () => {
   if (typeof SoundFX !== 'undefined') SoundFX.click();
   const pct = Progress.overallPercent();
-  if (pct === 0 && !confirm('目前進度為 0%，仍要匯出紀錄嗎?')) return;
-  const raw = prompt('請輸入你的姓名或座號（會附在紀錄上交給老師）:', '');
+  if (pct === 0 && !confirm('目前進度為 0%，仍要匯出紀錄嗎？')) return;
+  const raw = prompt('請輸入你的姓名或座號（會附在紀錄上交給老師）：', '');
   if (raw === null) return;
   const code = exportProgressCode(raw.trim());
   openModal('📤 匯出學習紀錄', `

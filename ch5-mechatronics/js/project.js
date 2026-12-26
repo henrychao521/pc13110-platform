@@ -53,15 +53,15 @@ function refresh() {
   const ok = state.topic && state.sensor && state.board && state.actuator && state.desc && state.desc.length >= 8;
   document.getElementById('doneBtn').disabled = !ok;
   document.getElementById('projHint').textContent = ok
-    ? '✓ 規劃完整,可以按「完成專題規劃」了!'
-    : '請填入主題、選好三個元件,並寫下運作方式描述(至少 8 個字)。';
+    ? '✓ 規劃完整，可以按「完成專題規劃」了！'
+    : '請填入主題、選好三個元件，並寫下運作方式描述（至少 8 個字）。';
 }
 refresh();
 
 document.getElementById('doneBtn').addEventListener('click', () => {
   const b = document.getElementById('doneBtn');
   celebrateModule('ch5-project', '機電整合統整專題');
-  if (Progress.overallPercent() === 100) showToast('🎉 恭喜!你已完成第 5 章與全部五章課程!', 'success');
+  if (Progress.overallPercent() === 100) showToast('🎉 恭喜！你已完成第 5 章與全部五章課程！', 'success');
   else chapterDoneToast('ch5');
   b.textContent = '✓ 已完成'; b.disabled = true;
   document.getElementById('nextBtn').classList.add('pop-in');
@@ -79,17 +79,17 @@ document.getElementById('printBtn').addEventListener('click', () => window.print
   /* 感測器 → 控制板:輸入訊號類型 */
   const SENSOR_SIG = {
     '💡 光感測器':   { type:'類比 0–3.3V', code:'analogRead()', color:'#22D3EE' },
-    '🌡️ 溫濕度感測器':{ type:'單線數位協定(single-wire,非 Dallas 1-Wire 標準)', code:'dht.read()',     color:'#A78BFA' },
-    '📏 距離感測器': { type:'數位(回波脈寬)', code:'pulseIn()',     color:'#FBBF24' },
+    '🌡️ 溫濕度感測器':{ type:'單線數位協定（single-wire，非 Dallas 1-Wire 標準）', code:'dht.read()',     color:'#A78BFA' },
+    '📏 距離感測器': { type:'數位（回波脈寬）', code:'pulseIn()',     color:'#FBBF24' },
     '👆 觸控／按鈕': { type:'數位 HIGH/LOW',  code:'digitalRead()',   color:'#FBBF24' },
     '🔊 聲音感測器': { type:'類比 0–3.3V',    code:'analogRead()',    color:'#22D3EE' },
   };
   /* 控制板 → 致動器:輸出訊號類型 */
   const ACTUATOR_SIG = {
-    '💡 LED 燈':     { type:'數位 HIGH/LOW(或 PWM 調亮度)', code:'digitalWrite()',  color:'#F87171' },
-    '⚙️ 伺服馬達':   { type:'PWM(1–2ms 脈寬)',           code:'servo.write()',   color:'#34D399' },
-    '🔔 蜂鳴器':     { type:'PWM 頻率(產生音高)',         code:'tone()',          color:'#F472B6' },
-    '🔄 直流馬達':   { type:'PWM(透過驅動器調速)',         code:'analogWrite()',   color:'#F59E0B' },
+    '💡 LED 燈':     { type:'數位 HIGH/LOW（或 PWM 調亮度）', code:'digitalWrite()',  color:'#F87171' },
+    '⚙️ 伺服馬達':   { type:'PWM（1–2ms 脈寬）',           code:'servo.write()',   color:'#34D399' },
+    '🔔 蜂鳴器':     { type:'PWM 頻率（產生音高）',         code:'tone()',          color:'#F472B6' },
+    '🔄 直流馬達':   { type:'PWM（透過驅動器調速）',         code:'analogWrite()',   color:'#F59E0B' },
   };
 
   function draw() {
@@ -121,7 +121,7 @@ document.getElementById('printBtn').addEventListener('click', () => window.print
         <path id="arr_${ax}_${bx}" d="M${ax} ${y} L${bx} ${y}" stroke="${color}" stroke-width="3" fill="none"/>
         <polygon points="${bx-8},${y-6} ${bx},${y} ${bx-8},${y+6}" fill="${color}"/>
         <rect x="${mx-70}" y="${y-32}" width="140" height="22" rx="6" fill="${has?'#fff':'#E5E7EB'}" stroke="${color}" stroke-width="1.5"/>
-        <text x="${mx}" y="${y-17}" text-anchor="middle" font-size="11" font-weight="700" fill="${has?'#1F2937':'#6B7280'}">${has?sig.type:'(待選擇)'}</text>
+        <text x="${mx}" y="${y-17}" text-anchor="middle" font-size="11" font-weight="700" fill="${has?'#1F2937':'#6B7280'}">${has?sig.type:'（待選擇）'}</text>
         ${has ? `<text x="${mx}" y="${y+25}" text-anchor="middle" font-size="10" font-family="JetBrains Mono" fill="#6B7280">${sig.code}</text>` : ''}
       </g>`;
     }
@@ -141,13 +141,13 @@ document.getElementById('printBtn').addEventListener('click', () => window.print
 
     /* 圖例 */
     if (ss && as) {
-      leg.innerHTML = `📊 <strong>資料流</strong>:<br>
-        ① <strong>${b||'控制板'}</strong> 用 <code>${ss.code}</code> 讀取 <strong>${s}</strong> 的<strong>${ss.type}</strong>訊號;<br>
-        ② <strong>${b||'控制板'}</strong> 經程式判斷後,用 <code>${as.code}</code> 輸出<strong>${as.type}</strong>給 <strong>${a}</strong>。`;
+      leg.innerHTML = `📊 <strong>資料流</strong>：<br>
+        ① <strong>${b||'控制板'}</strong> 用 <code>${ss.code}</code> 讀取 <strong>${s}</strong> 的<strong>${ss.type}</strong>訊號；<br>
+        ② <strong>${b||'控制板'}</strong> 經程式判斷後，用 <code>${as.code}</code> 輸出<strong>${as.type}</strong>給 <strong>${a}</strong>。`;
     } else if (ss || as) {
-      leg.innerHTML = '📊 <strong>資料流</strong>:已標出部分訊號類型。三個元件都選好後,會看到完整的訊號類型與程式 API。';
+      leg.innerHTML = '📊 <strong>資料流</strong>：已標出部分訊號類型。三個元件都選好後，會看到完整的訊號類型與程式 API。';
     } else {
-      leg.innerHTML = '📊 <strong>資料流</strong>:選好三個元件後,這裡會即時顯示訊號如何從感測器流到控制板、再流到致動器,並標示<strong>訊號類型</strong>(類比/數位/PWM)。';
+      leg.innerHTML = '📊 <strong>資料流</strong>：選好三個元件後，這裡會即時顯示訊號如何從感測器流到控制板、再流到致動器，並標示<strong>訊號類型</strong>（類比/數位/PWM）。';
     }
   }
 

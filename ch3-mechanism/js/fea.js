@@ -71,7 +71,7 @@ function draw() {
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.arc(wallX + armT, cornerY, 5, 0, 7); ctx.stroke();
   ctx.fillStyle = '#fff'; ctx.font = '11px "Noto Sans TC"'; ctx.textAlign = 'left';
-  ctx.fillText('← 應力集中:內側轉角', wallX + armT + 8, cornerY - 8);
+  ctx.fillText('← 應力集中：內側轉角', wallX + armT + 8, cornerY - 8);
 
   /* 載重箭頭(水平臂端點) */
   const tipX = wallX + hL - cell, tipY = cornerY + armT / 2;
@@ -100,12 +100,12 @@ function refresh() {
   document.getElementById('tVal').textContent = thick + ' mm';
   document.getElementById('loadVal').textContent = load + ' N';
   let verdict, color;
-  if (sf < 1) { verdict = '✗ 結構失效!最大應力已超過材料降伏強度'; color = 'var(--danger)'; }
-  else if (sf < 2) { verdict = '⚠ 安全餘裕不足(工程上建議 ≥ 2)'; color = 'var(--warning)'; }
-  else { verdict = '✓ 結構安全,有足夠的安全餘裕'; color = 'var(--success)'; }
+  if (sf < 1) { verdict = '✗ 結構失效！最大應力已超過材料降伏強度'; color = 'var(--danger)'; }
+  else if (sf < 2) { verdict = '⚠ 安全餘裕不足（工程上建議 ≥ 2）'; color = 'var(--warning)'; }
+  else { verdict = '✓ 結構安全，有足夠的安全餘裕'; color = 'var(--success)'; }
   document.getElementById('feaStat').innerHTML = `
     <div class="fs-row"><span>最大馮·米塞斯應力</span><b>${s.toFixed(0)} MPa</b></div>
-    <div class="fs-row"><span>材料降伏強度(${mat})</span><b>${y} MPa</b></div>
+    <div class="fs-row"><span>材料降伏強度（${mat}）</span><b>${y} MPa</b></div>
     <div class="fs-row"><span>安全係數 = 降伏強度 ÷ 最大應力</span><b style="color:${color}">${sf.toFixed(2)}</b></div>
     <div style="color:${color};font-weight:700;margin-top:4px">${verdict}</div>`;
   draw();
@@ -138,46 +138,46 @@ Interactions.SequencePuzzle({
   container: '#seqArea',
   title: '把 FEA 模擬的操作步驟排回正確順序',
   items: [
-    '模型準備:繪製 3D 模型並進行「模型淨化」',
-    '進入模擬環境:選擇分析類型(如靜態應力)',
-    '材料定義:指定材料與其力學性質',
-    '施加約束:把固定的面設為「固定」',
-    '施加負載:加上實際承受的力',
-    '網格劃分:把模型切成許多小元素(Mesh)',
-    '求解與判讀:執行運算,觀察應力雲圖',
+    '模型準備：繪製 3D 模型並進行「模型淨化」',
+    '進入模擬環境：選擇分析類型（如靜態應力）',
+    '材料定義：指定材料與其力學性質',
+    '施加約束：把固定的面設為「固定」',
+    '施加負載：加上實際承受的力',
+    '網格劃分：把模型切成許多小元素（Mesh）',
+    '求解與判讀：執行運算，觀察應力雲圖',
   ],
   onComplete: () => {
-    if (typeof showToast === 'function') showToast('✓ FEA 模擬流程排序正確!', 'success');
+    if (typeof showToast === 'function') showToast('✓ FEA 模擬流程排序正確！', 'success');
   },
 });
 
 /* ---- 檢核 ---- */
 const QUIZ = [
-  { question: 'FEA(有限元素分析)的核心做法是什麼?',
+  { question: 'FEA（有限元素分析）的核心做法是什麼？',
     options: [
-      { text: '把複雜物體切成許多微小元素,逐一計算後再組合', correct: true,
-        explain: '正確。透過「網格劃分」把物體切成元素,電腦才能處理複雜結構。' },
+      { text: '把複雜物體切成許多微小元素，逐一計算後再組合', correct: true,
+        explain: '正確。透過「網格劃分」把物體切成元素，電腦才能處理複雜結構。' },
       { text: '用尺直接量測物體', correct: false,
         explain: '量尺寸只能知道形狀，得不到內部受力；FEA 是用電腦把物體切成元素來計算。' },
       { text: '把物體丟進水裡測體積', correct: false,
         explain: '排水法只能量體積，跟分析應力無關。' },
     ] },
-  { question: 'FEA 結果的彩色應力雲圖中,「紅色」區域代表什麼?',
+  { question: 'FEA 結果的彩色應力雲圖中，「紅色」區域代表什麼？',
     options: [
       { text: '溫度最高的地方', correct: false,
         explain: '應力雲圖的顏色代表應力大小（馮·米塞斯應力），不是溫度。' },
       { text: '應力最高、最容易破壞的地方', correct: true,
-        explain: '正確。紅色代表馮·米塞斯應力最高處;L 型支架通常集中在內側轉角。' },
+        explain: '正確。紅色代表馮·米塞斯應力最高處；L 型支架通常集中在內側轉角。' },
       { text: '完全不受力的地方', correct: false,
         explain: '正好相反：紅色是高應力區，應力最低的區域在色階的另一端（藍色）。' },
     ] },
-  { question: '某零件最大應力 100 MPa,材料降伏強度 250 MPa,安全係數是多少?是否安全?',
+  { question: '某零件最大應力 100 MPa，材料降伏強度 250 MPa，安全係數是多少？是否安全？',
     options: [
-      { text: '2.5,通常視為安全', correct: true,
-        explain: '正確。安全係數 = 250 ÷ 100 = 2.5,大於工程常用門檻 2,屬安全。' },
-      { text: '0.4,結構會失效', correct: false,
+      { text: '2.5，通常視為安全', correct: true,
+        explain: '正確。安全係數 = 250 ÷ 100 = 2.5，大於工程常用門檻 2，屬安全。' },
+      { text: '0.4，結構會失效', correct: false,
         explain: '算反了：安全係數是降伏強度 ÷ 最大應力 = 250 ÷ 100 = 2.5，不是 100 ÷ 250。' },
-      { text: '150,過度浪費材料', correct: false,
+      { text: '150，過度浪費材料', correct: false,
         explain: '安全係數是相除不是相減：250 − 100 = 150 是差值，正確是 250 ÷ 100 = 2.5。' },
     ] },
 ];

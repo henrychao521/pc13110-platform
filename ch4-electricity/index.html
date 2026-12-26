@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第 4 章 日常生活中的電 ｜ PC13110</title>
+<meta name="description" content="從電子元件、量測工具到電路模擬，弄懂日常用電背後的電路。">
+<!-- 分享用 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="工程設計學習平台">
+<meta property="og:title" content="第 4 章 日常生活中的電">
+<meta property="og:description" content="從電子元件、量測工具到電路模擬，弄懂日常用電背後的電路。">
+<meta property="og:url" content="https://henrychao521.github.io/pc13110-platform/ch4-electricity/">
+<meta property="og:image" content="https://henrychao521.github.io/pc13110-platform/assets/og/ch4-electricity.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /分享用 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -32,8 +44,8 @@
     <div class="ch-eyebrow">CHAPTER 4</div>
     <h2>日常生活中的電</h2>
     <p>
-      按下開關房間瞬間明亮、滑動手機螢幕世界展開——這些平常的瞬間,都離不開「電」的默默運作。
-      本章從最貼近生活的例子出發,探索看不見卻無處不在的電子電路。
+      按下開關房間瞬間明亮、滑動手機螢幕世界展開——這些平常的瞬間，都離不開「電」的默默運作。
+      本章從最貼近生活的例子出發，探索看不見卻無處不在的電子電路。
     </p>
     <div class="ch-goals">
       <span class="ch-goal">✦ 認識基本電子元件與符號</span>
@@ -50,16 +62,16 @@
 <script>
 const CH4_MODULES = [
   { id: 'ch4-components', tag: '4-1', icon: '🔌', title: '基本電子元件',
-    desc: '電阻、電容、電感、二極體、電晶體、IC——認識電路的基本零件,並動手用色碼判讀電阻值。',
+    desc: '電阻、電容、電感、二極體、電晶體、IC——認識電路的基本零件，並動手用色碼判讀電阻值。',
     feats: ['元件圖鑑', '電阻色碼計算器', '電路符號'], link: 'pages/components.html' },
   { id: 'ch4-tools', tag: '4-2', icon: '🛠️', title: '常用工具與量測',
-    desc: '尖嘴鉗、斜口鉗、剝線鉗等手工具,三用電表的量測,以及麵包板的孔位連通原理。',
+    desc: '尖嘴鉗、斜口鉗、剝線鉗等手工具，三用電表的量測，以及麵包板的孔位連通原理。',
     feats: ['手工具', '三用電表', '麵包板連通'], link: 'pages/tools.html' },
   { id: 'ch4-circuit', tag: '4-3', icon: '💡', title: '電路設計與模擬',
-    desc: '為何要先模擬?認識 Fritzing、Tinkercad 等電路軟體,並用開源模擬器 CircuitJS 動手設計電路。',
+    desc: '為何要先模擬？認識 Fritzing、Tinkercad 等電路軟體，並用開源模擬器 CircuitJS 動手設計電路。',
     feats: ['CircuitJS 模擬', 'SPICE', '電路設計軟體'], link: 'pages/circuit.html' },
   { id: 'ch4-logic', tag: '4-3', icon: '🚦', title: '邏輯與感應電路',
-    desc: '用開關練習 AND、OR 邏輯,並設計一個會「天黑自動開燈」的光感應路燈電路。',
+    desc: '用開關練習 AND、OR 邏輯，並設計一個會「天黑自動開燈」的光感應路燈電路。',
     feats: ['邏輯閘真值表', '分壓電路', '光感應路燈'], link: 'pages/logic.html' },
 ];
 const grid = document.getElementById('moduleGrid');
