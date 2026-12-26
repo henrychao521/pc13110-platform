@@ -1,26 +1,136 @@
 {
- "generated": "2026-12-23T06:30:33+08:00",
+ "generated": "2026-12-26T06:30:31+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "NASA將直播美國太空人進行太空漫步，以修復熱問題並更換泵模組",
-   "title_orig": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+   "title_zh": "APOD：2026年12月25日——恒星形成區S106：天界雪天使",
+   "title_orig": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "IEEE紀念電話問世150週年",
+   "title_orig": "IEEE Commemorates 150 Years of the Telephone",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "胰臟癌研究在2026年取得重大突破",
+   "title_orig": "Pancreatic cancer research leapt forward in 2026",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/pancreatic-cancer-research-vaccine-daraxonrasib",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "研究聯結主幹獨斷選擇的2026年國立天文臺注目研究成果",
+   "title_orig": "研究連携主幹が独断で選んだ2026年注目の国立天文台の研究成果",
+   "source": "國立天文台（日本 NAOJ）",
+   "source_id": "naoj",
+   "lang": "ja",
+   "lang_label": "日文",
+   "url": "https://www.nao.ac.jp/news/blog/2026/20261225-releases.html",
+   "date": "2026-12-25"
+  },
+  {
+   "title_zh": "NASA哈伯望遠鏡發現宿主恆星剝奪行星大氣層",
+   "title_orig": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "每日天文圖：2026年12月24日——X射線中的聖誕樹星團",
+   "title_orig": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "人形機器人將焦點從腿部移開",
+   "title_orig": "Humanoid Robots Take a Step Back From Legs",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "揭示突觸的隱藏架構",
+   "title_orig": "Surfacing the hidden architecture of synapses",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/surfacing-hidden-architecture-synapses-1224",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "麻省理工學院工程師將塑膠廢棄物轉化為食品原料",
+   "title_orig": "MIT engineers turn plastic waste into food ingredients",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/mit-engineers-turn-plastic-waste-into-food-ingredients-1224",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "會員間的薪資不平等阻礙工會發展",
+   "title_orig": "Wage inequality among members hinders unions",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/wage-inequality-among-members-hinders-unions-1224",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "我們很喜歡今年認識的這6個物種",
+   "title_orig": "We loved meeting these 6 species this year",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/new-species-discovered-2026-best-2026",
+   "date": "2026-12-24"
+  },
+  {
+   "title_zh": "赫拉號小行星在陽光下清晰可見",
+   "title_orig": "Hera’s asteroids spotlit in sunlight",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
    "date": "2026-12-23"
   },
   {
-   "title_zh": "NASA的黃金時代：從月球到火星的2026年歷史性時刻",
-   "title_orig": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "守護地球免受太陽風暴侵襲",
+   "title_orig": "Guarding the Planet from Solar Storms",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+   "url": "https://spectrum.ieee.org/guarding-from-solar-storms",
    "date": "2026-12-23"
   },
   {
@@ -34,14 +144,24 @@
    "date": "2026-12-23"
   },
   {
-   "title_zh": "在麥哲倫大雲中神遊",
-   "title_orig": "Space Out in the Large Magellanic Cloud",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
-   "date": "2026-12-22"
+   "title_zh": "以科學為之驚嘆",
+   "title_orig": "S'étonner avec la science",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/setonner-avec-la-science",
+   "date": "2026-12-23"
+  },
+  {
+   "title_zh": "用科學讓你驚嘆的 20 篇文章（4）",
+   "title_orig": "20 articles pour s’étonner avec la science (4)",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-4-1",
+   "date": "2026-12-23"
   },
   {
    "title_zh": "赫拉任務延長將前往未知小行星",
@@ -64,86 +184,6 @@
    "date": "2026-12-22"
   },
   {
-   "title_zh": "直播：Ariane 6 發射 MetOp-SG-B1",
-   "title_orig": "Watch live: MetOp-SG-B1 launch on Ariane 6",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "人工智慧的下一個新事物可能是一個舊觀念",
-   "title_orig": "AI’s Next New Thing Could Be an Old Idea",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/recurrent-neural-network",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "IEEE虛擬職業博覽會促成1.1萬名工程師與工作機會接軌",
-   "title_orig": "IEEE Virtual Career Fair Connected 11,000 Engineers With Jobs",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/career",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "2026年麻省理工學院十大發現",
-   "title_orig": "The top 10 MIT discoveries of 2026",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/mit-top-research-stories-1222",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "麻省理工學院工程師利用人工智慧減少綠氫生產中的磨損",
-   "title_orig": "MIT engineers use AI to reduce wear and tear in green hydrogen production",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "研究顯示：提高房東的洪水保險補貼可為政府節省開支",
-   "title_orig": "Study: Raising flood insurance subsidies for homeowners would save the government money",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/raising-flood-insurance-subsidies-homeowners-would-save-government-money-1222",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "我們談話變少了，這就是為什麼這很重要",
-   "title_orig": "We’re talking less. Here’s why that matters",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/talking-less-words-disconnect-podcast",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "遵循這些健康建議每天可能耗時高達22小時，誰有那個時間？",
-   "title_orig": "Following health tips can take up to 22 hours daily. Who has that?",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/follow-health-tips-take-22-hours-daily",
-   "date": "2026-12-22"
-  },
-  {
    "title_zh": "H3火箭第12號機發射SDA衛星",
    "title_orig": "H3ロケット12号機によるSDA衛星の打上げ",
    "source": "JAXA 日本宇宙航空研究開發機構",
@@ -152,26 +192,6 @@
    "lang_label": "日文",
    "url": "https://www.jaxa.jp/press/2026/12/20261222-1_j.html",
    "date": "2026-12-22"
-  },
-  {
-   "title_zh": "令人驚嘆的科學文章（4）",
-   "title_orig": "20 articles pour s’étonner avec la science (4)",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-4-1",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "中國記憶體晶片製造商將在全球市場與世界競爭於2027年",
-   "title_orig": "China’s Memory-Chip Makers Will Take on the World in 2027",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/chinese-memory-industry",
-   "date": "2026-12-21"
   },
   {
    "title_zh": "小型月球著陸驗證機（SLIM）科學觀測成果刊載於《Science》及《Science Advances》期刊",
@@ -204,16 +224,6 @@
    "date": "2026-12-18"
   },
   {
-   "title_zh": "南極洲：冰層下的森林",
-   "title_orig": "Antarctique : des forêts sous la glace",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/videos/antarctique-des-forets-sous-la-glace",
-   "date": "2026-12-18"
-  },
-  {
    "title_zh": "火星衛星探測器（MMX）搭載的超級高清攝影機拍攝影像公開",
    "title_orig": "火星衛星探査機（MMX）搭載スーパーハイビジョンカメラによる撮影画像の公開",
    "source": "JAXA 日本宇宙航空研究開發機構",
@@ -232,16 +242,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/topics/2026/20261215-chile.html",
    "date": "2026-12-15"
-  },
-  {
-   "title_zh": "以尖端科技連結對宇宙的探索熱情：公民科學與天文學",
-   "title_orig": "宇宙への好奇心を最先端でつなぐ シチズンサイエンスと天文学",
-   "source": "國立天文台（日本 NAOJ）",
-   "source_id": "naoj",
-   "lang": "ja",
-   "lang_label": "日文",
-   "url": "https://www.nao.ac.jp/news/blog/2026/20261211-gc.html",
-   "date": "2026-12-11"
   },
   {
    "title_zh": "可靠監控橋樑",
