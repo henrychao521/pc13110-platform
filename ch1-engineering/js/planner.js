@@ -55,9 +55,17 @@ document.addEventListener('focusin', e => {
   let t = 0;
   const later = () => { clearTimeout(t); t = setTimeout(center, 120); };
   vv.addEventListener('resize', later);
-  // 鍵盤本來就開著、直接換編輯另一個節點時，可見範圍不會再變，所以觸控裝置另外排一次
-  if (matchMedia('(pointer: coarse)').matches) t = setTimeout(center, 350);
-  box.addEventListener('blur', () => { clearTimeout(t); vv.removeEventListener('resize', later); }, { once: true });
+  const room = document.body.style.paddingBottom, again = [];
+  if (matchMedia('(pointer: coarse)').matches) {
+    // 心智圖在頁面最下面，不先墊高就捲不上去；離開編輯框再還原
+    document.body.style.paddingBottom = '60vh';
+    // 鍵盤動畫有快有慢，升起途中 iPhone 自己也會捲一次；只看一次會時好時壞，所以多看幾次（已經看得到就不動）
+    for (const ms of [350, 700, 1100, 1600]) again.push(setTimeout(center, ms));
+  }
+  box.addEventListener('blur', () => {
+    clearTimeout(t); again.forEach(clearTimeout); vv.removeEventListener('resize', later);
+    document.body.style.paddingBottom = room;
+  }, { once: true });
 });
 
 /* ---- 初始化 jsMind ---- */
