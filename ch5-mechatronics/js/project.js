@@ -66,6 +66,12 @@ document.getElementById('doneBtn').addEventListener('click', () => {
   b.textContent = '✓ 已完成'; b.disabled = true;
   document.getElementById('nextBtn').classList.add('pop-in');
 });
+/* 在 App 裡把這個模組改回「未完成」時，App 會送出 ltb-uncomplete：按鈕跟著回到可以再按的樣子 */
+window.addEventListener('ltb-uncomplete', () => {
+  document.getElementById('doneBtn').textContent = '完成專題規劃';
+  document.getElementById('nextBtn').classList.remove('pop-in');
+  refresh();
+});
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 
 /* ============================================================

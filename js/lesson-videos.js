@@ -109,7 +109,7 @@ window.__LESSON_VIDEOS__ = {
 "u": "https://youtu.be/7eECS71Duug"
 },
 {
-"t": "自動化來了，工作怎麼變？：從作業重組看人機協作",
+"t": "自動化來了，工作怎麼變？從作業重組看人機協作",
 "u": "https://youtu.be/23_tzDyZps8"
 }
 ],
@@ -447,7 +447,7 @@ window.__LESSON_VIDEOS__ = {
 "u": "https://youtu.be/UlNpEQFT3-8"
 },
 {
-"t": "AI 產品出錯，誰要負責？：六方分工讓科技更可靠",
+"t": "AI 產品出錯，誰要負責？六方分工讓科技更可靠",
 "u": "https://youtu.be/FuFBCvjxaeI"
 },
 {
@@ -465,7 +465,7 @@ window.__LESSON_VIDEOS__ = {
 "u": "https://youtu.be/UlNpEQFT3-8"
 },
 {
-"t": "AI 產品出錯，誰要負責？：六方分工讓科技更可靠",
+"t": "AI 產品出錯，誰要負責？六方分工讓科技更可靠",
 "u": "https://youtu.be/FuFBCvjxaeI"
 },
 {

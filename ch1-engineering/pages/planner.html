@@ -55,6 +55,8 @@
     .fp-step::after { content:'↓'; right:auto; left:50%; top:auto; bottom:-16px; transform:translateX(-50%); }
     .fp-step:last-child::after { content:''; }
   }
+/* 編輯框原本跟節點一樣窄，兩個字的新節點打字時看不到自己打了什麼 */
+  #jsmindBox .jsmind-editor { min-width:9em; }
 </style>
 </head>
 <body class="ch1">
@@ -235,7 +237,7 @@
 <script src="../../vendor/frappe-gantt/frappe-gantt.umd.js"></script>
 <script src="../../js/main.js"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/planner.js?v=r3"></script>
-<script src="../../js/lesson-videos.js?v=2" data-page="ch1-engineering/pages/planner.html"></script>
+<script src="../js/planner.js?v=r4"></script>
+<script src="../../js/lesson-videos.js?v=3" data-page="ch1-engineering/pages/planner.html"></script>
 </body>
 </html>

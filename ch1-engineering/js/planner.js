@@ -39,6 +39,27 @@ function defaultMind() {
   };
 }
 
+/* ---- 編輯節點時別被鍵盤蓋住 ----
+ * jsMind 的編輯框是臨時放進節點裡的，手機鍵盤升起後常常剛好在鍵盤底下。
+ * 鍵盤升好（可見範圍改變）後，把編輯框捲到看得見的範圍中段；沒有螢幕鍵盤的電腦上不會觸發。 */
+document.addEventListener('focusin', e => {
+  const box = e.target;
+  if (!box.classList || !box.classList.contains('jsmind-editor') || !window.visualViewport) return;
+  const vv = window.visualViewport;
+  const center = () => {
+    if (!box.isConnected) return;
+    const r = box.getBoundingClientRect(), top = vv.offsetTop, bottom = top + vv.height;
+    // 上緣留給頂端列、下緣留給 App 的卡片列；已經在中段就不動
+    if (r.top < top + 90 || r.bottom > bottom - 110) window.scrollBy(0, (r.top + r.bottom) / 2 - (top + vv.height * .4));
+  };
+  let t = 0;
+  const later = () => { clearTimeout(t); t = setTimeout(center, 120); };
+  vv.addEventListener('resize', later);
+  // 鍵盤本來就開著、直接換編輯另一個節點時，可見範圍不會再變，所以觸控裝置另外排一次
+  if (matchMedia('(pointer: coarse)').matches) t = setTimeout(center, 350);
+  box.addEventListener('blur', () => { clearTimeout(t); vv.removeEventListener('resize', later); }, { once: true });
+});
+
 /* ---- 初始化 jsMind ---- */
 let jm;
 function initMind() {
@@ -481,4 +502,11 @@ document.getElementById('doneBtn').addEventListener('click', () => {
   const b = document.getElementById('doneBtn');
   b.textContent = '✓ 已完成'; b.disabled = true;
   document.getElementById('nextBtn').classList.add('pop-in');
+});
+/* 在 App 裡把這個模組改回「未完成」時，App 會送出 ltb-uncomplete：按鈕跟著回到可以再按的樣子 */
+window.addEventListener('ltb-uncomplete', () => {
+  const b = document.getElementById('doneBtn');
+  if (b.textContent !== '✓ 已完成') return;   // 還沒按過完成：維持原本能不能按的狀態
+  b.textContent = '完成專題規劃'; b.disabled = false;
+  document.getElementById('nextBtn').classList.remove('pop-in');
 });

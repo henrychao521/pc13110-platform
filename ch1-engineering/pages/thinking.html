@@ -32,13 +32,16 @@
   .scamper-letter { width:38px; height:38px; flex-shrink:0; border-radius:10px; color:#fff;
     font-weight:900; font-size:18px; display:flex; align-items:center; justify-content:center; }
   /* 曼陀羅 */
-  .mandala { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  /* minmax(0,1fr)＋欄位寬 100%：不讓文字方塊自己的預設寬度把某一欄撐大，手機上九格才會一樣寬 */
+  .mandala { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .mandala-cell textarea { width:100%; min-width:0; box-sizing:border-box; }
   .mandala-cell { border:1.5px solid var(--border); border-radius:12px; padding:10px;
     background:#fff; min-height:96px; display:flex; flex-direction:column; }
   .mandala-cell .mc-n { font-size:10px; font-family:var(--font-mono); color:var(--text-light); }
   .mandala-center { background:linear-gradient(135deg,var(--theme),var(--theme-dark)); color:#fff;
     border:none; align-items:center; justify-content:center; text-align:center; font-weight:800; }
-  .mandala-center textarea { color:#fff; text-align:center; font-weight:700; }
+  /* 底要跟著設：文字方塊預設白底，只設白字會變成白底白字、看不到主題 */
+  .mandala-center textarea { color:#fff; background:transparent; border:none; text-align:center; font-weight:700; }
   .mandala-center textarea::placeholder { color:rgba(255,255,255,.7); }
   @media(max-width:680px){ .hats-grid{grid-template-columns:1fr;} }
   @media print { .topbar,.crumb,.module-nav,.tabs,.sound-toggle,footer,.no-print{display:none!important;}
@@ -226,7 +229,7 @@
 
 <script src="../../js/main.js"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/thinking.js?v=r2"></script>
-<script src="../../js/lesson-videos.js?v=2" data-page="ch1-engineering/pages/thinking.html"></script>
+<script src="../js/thinking.js?v=r3"></script>
+<script src="../../js/lesson-videos.js?v=3" data-page="ch1-engineering/pages/thinking.html"></script>
 </body>
 </html>

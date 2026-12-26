@@ -142,6 +142,13 @@ document.getElementById('doneBtn').addEventListener('click', () => {
   document.getElementById('nextBtn').classList.add('pop-in');
 });
 
+/* 在 App 裡把這個模組改回「未完成」時，App 會送出 ltb-uncomplete：按鈕跟著回到可以再按的樣子 */
+window.addEventListener('ltb-uncomplete', () => {
+  document.getElementById('doneBtn').textContent = '完成創意發想';
+  document.getElementById('nextBtn').classList.remove('pop-in');
+  refreshCount();
+});
+
 document.getElementById('printBtn').addEventListener('click', () => {
   // 列印時三套工具全部展開，印完還原原本的分頁狀態
   const activePanel = document.querySelector('.tab-panel.active');

@@ -7,9 +7,12 @@
   if (!slider || !cv) return;
   var host = document.createElement('div');
   host.className = 'ltb3d-host';
-  cv.parentNode.insertBefore(host, cv.nextSibling);
+  // 放在滑桿下面：2D 刻度圖、滑桿、3D 擺臂連在一起，手機上拉滑桿時兩邊都看得到（原本夾在中間，滑桿被推到好幾百點以下）
+  var row = slider.closest('div') || cv;
+  row.parentNode.insertBefore(host, row.nextSibling);
   import('../../ltb-3d/viewer.js?v=8').then(function (V) {
-    return V.mount(host, 'sg90', { height: 260, controls: false, view: [0.35, 1.0, 1.1] });
+    // zoom 0.8：開場退遠一點，擺臂在 90° 時才不會被右上角的「重設視角」蓋住
+    return V.mount(host, 'sg90', { height: 260, controls: false, view: [0.35, 1.0, 1.1], zoom: 0.8 });
   }).then(function (v) {
     if (!v) return;
     var sync = function () { v.set('angle', +slider.value); };
