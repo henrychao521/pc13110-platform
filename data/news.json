@@ -1,8 +1,18 @@
 {
- "generated": "2026-12-27T06:30:35+08:00",
+ "generated": "2026-12-28T06:30:39+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
+  {
+   "title_zh": "每日天文圖片：2026年12月27日：曼丘瀑布上的英仙座流星雨",
+   "title_orig": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
+   "date": "2026-12-27"
+  },
   {
    "title_zh": "APOD：2026年12月26日——讓-弗朗索瓦·米勒的《星夜》",
    "title_orig": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
@@ -11,6 +21,16 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
+   "date": "2026-12-26"
+  },
+  {
+   "title_zh": "耗電量大的數據中心在2027年迎來類比晶片",
+   "title_orig": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/analog-ai-chips",
    "date": "2026-12-26"
   },
   {
@@ -52,16 +72,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/blog/2026/20261225-releases.html",
    "date": "2026-12-25"
-  },
-  {
-   "title_zh": "NASA哈伯望遠鏡發現宿主恆星剝奪行星大氣層",
-   "title_orig": "NASA’s Hubble Telescope Spots Host Star Stripping Planet’s Atmosphere",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
-   "date": "2026-12-24"
   },
   {
    "title_zh": "人形機器人將焦點從腿部轉向其他領域",
@@ -124,16 +134,6 @@
    "date": "2026-12-23"
   },
   {
-   "title_zh": "守護地球免受太陽風暴侵襲",
-   "title_orig": "Guarding the Planet from Solar Storms",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/guarding-from-solar-storms",
-   "date": "2026-12-23"
-  },
-  {
    "title_zh": "這種魚的細胞可轉化為微型雷射",
    "title_orig": "This fish’s cells can be turned into tiny lasers",
    "source": "Science News",
@@ -144,7 +144,7 @@
    "date": "2026-12-23"
   },
   {
-   "title_zh": "以科學為之驚嘆",
+   "title_zh": "以科學為基礎感到驚奇",
    "title_orig": "S'étonner avec la science",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
