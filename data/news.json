@@ -1,27 +1,77 @@
 {
- "generated": "2026-12-28T06:30:39+08:00",
+ "generated": "2026-12-29T06:30:34+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "每日天文圖片：2026年12月27日：曼丘瀑布上的英仙座流星雨",
-   "title_orig": "APOD: 2026 December 27: Geminid Meteors over the Mangyu Waterfall",
+   "title_zh": "NASA與阿耳忒彌斯協定夥伴為月球探索建立動能",
+   "title_orig": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-27-geminid-meteors-over-the-mangyu-waterfall/",
-   "date": "2026-12-27"
+   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+   "date": "2026-12-29"
   },
   {
-   "title_zh": "APOD：2026年12月26日——讓-弗朗索瓦·米勒的《星夜》",
-   "title_orig": "APOD: 2026 December 26 – Starry Night by Jean-François Millet",
+   "title_zh": "2026年AI代理在執行任務上更勝一籌，下一步是什麼？",
+   "title_orig": "In 2026, AI agents got better at doing tasks. What comes next?",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/ai-agents-2026-tasks-future-prediction",
+   "date": "2026-12-29"
+  },
+  {
+   "title_zh": "從收購到應用：CSDA 計畫如何評估商業衛星數據",
+   "title_orig": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-26-starry-night-by-jean-francois-millet/",
-   "date": "2026-12-26"
+   "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
+   "date": "2026-12-28"
+  },
+  {
+   "title_zh": "韋伯望遠鏡讓隱藏恆星顯現",
+   "title_orig": "Webb Telescope Brings Hidden Stars to Light",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
+   "date": "2026-12-28"
+  },
+  {
+   "title_zh": "六顆雷達衛星加入義大利IRIDE計畫",
+   "title_orig": "Six radar satellites join Italy’s IRIDE",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride",
+   "date": "2026-12-28"
+  },
+  {
+   "title_zh": "類腦運算將於2027年普及至消費市場",
+   "title_orig": "Brain-Like Computing Is Coming to Consumers in 2027",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/neuromorphic-gadgets",
+   "date": "2026-12-28"
+  },
+  {
+   "title_zh": "飛翼噴射機加速邁向2027年首飛目標",
+   "title_orig": "A Flying Wing Jet Speeds Toward a 2027 First Flight",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/jetzero-blended-wing-body",
+   "date": "2026-12-27"
   },
   {
    "title_zh": "耗電量大的數據中心在2027年迎來類比晶片",
@@ -32,26 +82,6 @@
    "lang_label": "英文",
    "url": "https://spectrum.ieee.org/analog-ai-chips",
    "date": "2026-12-26"
-  },
-  {
-   "title_zh": "APOD：2026年12月25日——恒星形成區S106：天界雪天使",
-   "title_orig": "APOD: 2026 December 25 – Star Forming Region S106: The Celestial Snow Angel",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-25-star-forming-region-s106-the-celestial-snow-angel/",
-   "date": "2026-12-25"
-  },
-  {
-   "title_zh": "IEEE紀念電話問世150週年",
-   "title_orig": "IEEE Commemorates 150 Years of the Telephone",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
-   "date": "2026-12-25"
   },
   {
    "title_zh": "胰臟癌研究在2026年取得重大突破",
@@ -72,16 +102,6 @@
    "lang_label": "日文",
    "url": "https://www.nao.ac.jp/news/blog/2026/20261225-releases.html",
    "date": "2026-12-25"
-  },
-  {
-   "title_zh": "人形機器人將焦點從腿部轉向其他領域",
-   "title_orig": "Humanoid Robots Take a Step Back From Legs",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
-   "date": "2026-12-24"
   },
   {
    "title_zh": "揭示突觸的隱藏架構",
@@ -124,7 +144,7 @@
    "date": "2026-12-24"
   },
   {
-   "title_zh": "赫拉號小行星在陽光下清晰可見",
+   "title_zh": "赫拉太空船的小行星在陽光下清晰可見",
    "title_orig": "Hera’s asteroids spotlit in sunlight",
    "source": "ESA 歐洲太空總署",
    "source_id": "esa",
@@ -134,17 +154,7 @@
    "date": "2026-12-23"
   },
   {
-   "title_zh": "這種魚的細胞可轉化為微型雷射",
-   "title_orig": "This fish’s cells can be turned into tiny lasers",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/neon-tetra-fish-cells-lasers-light",
-   "date": "2026-12-23"
-  },
-  {
-   "title_zh": "以科學為基礎感到驚奇",
+   "title_zh": "以科學為之驚嘆",
    "title_orig": "S'étonner avec la science",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
@@ -171,16 +181,6 @@
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-   "date": "2026-12-22"
-  },
-  {
-   "title_zh": "阿耳忒彌斯太陽能翼控制器在歐洲進行測試",
-   "title_orig": "Artemis solar wing controller tested in Europe",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/moon/artemis/artemis-solar-wing-controller-tested-in-europe",
    "date": "2026-12-22"
   },
   {
