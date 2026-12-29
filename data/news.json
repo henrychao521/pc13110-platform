@@ -1,16 +1,56 @@
 {
- "generated": "2026-12-29T06:30:34+08:00",
+ "generated": "2026-12-30T06:31:43+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "NASA與阿耳忒彌斯協定夥伴為月球探索建立動能",
-   "title_orig": "NASA, Artemis Accords Partners Build Momentum for Lunar Exploration",
+   "title_zh": "美國太空總署頒發計畫分析與支援服務合約",
+   "title_orig": "NASA Awards Program Analysis, Support Services Contract",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/organizations/oiir/artemis-accords/nasa-artemis-accords-partners-build-momentum-for-lunar-exploration/",
+   "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+   "date": "2026-12-30"
+  },
+  {
+   "title_zh": "這些2026年的發現屬初步結果，但可能產生巨大影響",
+   "title_orig": "These 2026 findings are preliminary, but could have huge impacts",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/2026-big-if-true-preliminary-findings",
+   "date": "2026-12-30"
+  },
+  {
+   "title_zh": "獵戶座A的壯麗多彩景象",
+   "title_orig": "Dramatic, Colorful Scene in Orion A",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
+   "date": "2026-12-29"
+  },
+  {
+   "title_zh": "APOD：2026年12月29日——天王星的環與衛星",
+   "title_orig": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
+   "date": "2026-12-29"
+  },
+  {
+   "title_zh": "誰擁有月球的無線電頻譜？",
+   "title_orig": "Who Gets the Moon’s Radio Spectrum?",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/moon-radio-spectrum",
    "date": "2026-12-29"
   },
   {
@@ -24,24 +64,24 @@
    "date": "2026-12-29"
   },
   {
-   "title_zh": "從收購到應用：CSDA 計畫如何評估商業衛星數據",
-   "title_orig": "From Acquisition to Applications: How the CSDA Program Evaluates Commercial Satellite Data",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/science-research/earth-science/from-acquisition-to-applications-how-the-csda-program-evaluates-commercial-satellite-data/",
-   "date": "2026-12-28"
+   "title_zh": "以科學為基礎感到驚奇",
+   "title_orig": "S'étonner avec la science",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/setonner-avec-la-science",
+   "date": "2026-12-29"
   },
   {
-   "title_zh": "韋伯望遠鏡讓隱藏恆星顯現",
-   "title_orig": "Webb Telescope Brings Hidden Stars to Light",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/webb-telescope-brings-hidden-stars-to-light/",
-   "date": "2026-12-28"
+   "title_zh": "用科學讓你驚嘆的 20 篇文章（3）",
+   "title_orig": "20 articles pour s’étonner avec la science (3)",
+   "source": "CNRS Le Journal 法國國家科學研究中心",
+   "source_id": "cnrs",
+   "lang": "fr",
+   "lang_label": "法文",
+   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-3-0",
+   "date": "2026-12-29"
   },
   {
    "title_zh": "六顆雷達衛星加入義大利IRIDE計畫",
@@ -72,16 +112,6 @@
    "lang_label": "英文",
    "url": "https://spectrum.ieee.org/jetzero-blended-wing-body",
    "date": "2026-12-27"
-  },
-  {
-   "title_zh": "耗電量大的數據中心在2027年迎來類比晶片",
-   "title_orig": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/analog-ai-chips",
-   "date": "2026-12-26"
   },
   {
    "title_zh": "胰臟癌研究在2026年取得重大突破",
@@ -134,43 +164,13 @@
    "date": "2026-12-24"
   },
   {
-   "title_zh": "我們很喜歡今年認識的這6個物種",
-   "title_orig": "We loved meeting these 6 species this year",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/new-species-discovered-2026-best-2026",
-   "date": "2026-12-24"
-  },
-  {
-   "title_zh": "赫拉太空船的小行星在陽光下清晰可見",
+   "title_zh": "赫拉號小行星在陽光下清晰可見",
    "title_orig": "Hera’s asteroids spotlit in sunlight",
    "source": "ESA 歐洲太空總署",
    "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
    "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
-   "date": "2026-12-23"
-  },
-  {
-   "title_zh": "以科學為之驚嘆",
-   "title_orig": "S'étonner avec la science",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/dossiers/setonner-avec-la-science",
-   "date": "2026-12-23"
-  },
-  {
-   "title_zh": "用科學讓你驚嘆的 20 篇文章（4）",
-   "title_orig": "20 articles pour s’étonner avec la science (4)",
-   "source": "CNRS Le Journal 法國國家科學研究中心",
-   "source_id": "cnrs",
-   "lang": "fr",
-   "lang_label": "法文",
-   "url": "https://lejournal.cnrs.fr/dossiers/20-articles-pour-setonner-avec-la-science-4-1",
    "date": "2026-12-23"
   },
   {
