@@ -1,16 +1,76 @@
 {
- "generated": "2026-12-30T06:31:43+08:00",
+ "generated": "2026-12-31T06:30:41+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "美國太空總署頒發計畫分析與支援服務合約",
-   "title_orig": "NASA Awards Program Analysis, Support Services Contract",
+   "title_zh": "2026年NASA工程與安全中心榮譽獎",
+   "title_orig": "2026 NASA Engineering & Safety Center Honor Awards",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract/",
+   "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+   "date": "2026-12-31"
+  },
+  {
+   "title_zh": "NASA的Artemis III短堆組件注水測試倒數計時說明",
+   "title_orig": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+   "date": "2026-12-31"
+  },
+  {
+   "title_zh": "TB 26-11：用於高氧環境的織物",
+   "title_orig": "TB 26-11: Woven Fabric for Use in a High Oxygen Environment",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/",
+   "date": "2026-12-31"
+  },
+  {
+   "title_zh": "今年發現的化石讓我們慶幸自己正生活在2026年",
+   "title_orig": "This year’s fossil finds make us glad we’re living in 2026",
+   "source": "Science News",
+   "source_id": "science-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.sciencenews.org/article/2026-fossil-finds-artifacts-digs",
+   "date": "2026-12-31"
+  },
+  {
+   "title_zh": "2027年值得期待的11項工程里程碑",
+   "title_orig": "11 Engineering Milestones to Expect in 2027",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+   "date": "2026-12-30"
+  },
+  {
+   "title_zh": "頂級科技 2027",
+   "title_orig": "Top Tech 2027",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/special-reports/top-tech-2027/",
+   "date": "2026-12-30"
+  },
+  {
+   "title_zh": "AI加速晶圓廠調查，但工程師仍負責找出根本原因",
+   "title_orig": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations",
    "date": "2026-12-30"
   },
   {
@@ -22,36 +82,6 @@
    "lang_label": "英文",
    "url": "https://www.sciencenews.org/article/2026-big-if-true-preliminary-findings",
    "date": "2026-12-30"
-  },
-  {
-   "title_zh": "獵戶座A的壯麗多彩景象",
-   "title_orig": "Dramatic, Colorful Scene in Orion A",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.nasa.gov/image-article/dramatic-colorful-scene-in-orion-a/",
-   "date": "2026-12-29"
-  },
-  {
-   "title_zh": "APOD：2026年12月29日——天王星的環與衛星",
-   "title_orig": "APOD: 2026 December 29 – The Rings and Moons of Uranus",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://science.nasa.gov/image-article/apod-2026-december-29-the-rings-and-moons-of-uranus/",
-   "date": "2026-12-29"
-  },
-  {
-   "title_zh": "誰擁有月球的無線電頻譜？",
-   "title_orig": "Who Gets the Moon’s Radio Spectrum?",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/moon-radio-spectrum",
-   "date": "2026-12-29"
   },
   {
    "title_zh": "2026年AI代理在執行任務上更勝一籌，下一步是什麼？",
@@ -94,37 +124,7 @@
    "date": "2026-12-28"
   },
   {
-   "title_zh": "類腦運算將於2027年普及至消費市場",
-   "title_orig": "Brain-Like Computing Is Coming to Consumers in 2027",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/neuromorphic-gadgets",
-   "date": "2026-12-28"
-  },
-  {
-   "title_zh": "飛翼噴射機加速邁向2027年首飛目標",
-   "title_orig": "A Flying Wing Jet Speeds Toward a 2027 First Flight",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/jetzero-blended-wing-body",
-   "date": "2026-12-27"
-  },
-  {
-   "title_zh": "胰臟癌研究在2026年取得重大突破",
-   "title_orig": "Pancreatic cancer research leapt forward in 2026",
-   "source": "Science News",
-   "source_id": "science-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.sciencenews.org/article/pancreatic-cancer-research-vaccine-daraxonrasib",
-   "date": "2026-12-25"
-  },
-  {
-   "title_zh": "研究聯結主幹獨斷選擇的2026年國立天文臺注目研究成果",
+   "title_zh": "研究聯結主幹獨斷選擇的2026年國立天文臺值得關注的研究成果",
    "title_orig": "研究連携主幹が独断で選んだ2026年注目の国立天文台の研究成果",
    "source": "國立天文台（日本 NAOJ）",
    "source_id": "naoj",
@@ -264,7 +264,7 @@
    "date": "2026-12-01"
   },
   {
-   "title_zh": "古代配方作為建築轉型的藍圖",
+   "title_zh": "古方配方作為建築轉型的藍圖",
    "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
