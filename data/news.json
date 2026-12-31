@@ -1,36 +1,76 @@
 {
- "generated": "2026-12-31T06:30:41+08:00",
+ "generated": "2027-01-01T06:30:33+08:00",
  "translator": "本機模型 qwen3.6:35b-a3b（Ollama）",
  "note": "外文標題由本機模型自動翻譯，可能有誤；以原文為準。未通過檢查的譯文不顯示，改顯示原文。",
  "items": [
   {
-   "title_zh": "2026年NASA工程與安全中心榮譽獎",
-   "title_orig": "2026 NASA Engineering & Safety Center Honor Awards",
+   "title_zh": "本月焦點：NASA 提供 2027 年 1 月觀星建議",
+   "title_orig": "What’s Up: January 2027 Skywatching Tips from NASA",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards/",
+   "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+   "date": "2027-01-01"
+  },
+  {
+   "title_zh": "工程師將基礎電腦科學轉化為家庭桌遊",
+   "title_orig": "Engineer Turns Basic Computer Science Into a Family Board Game",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/computer-science-board-game",
+   "date": "2027-01-01"
+  },
+  {
+   "title_zh": "AI驅動方法或能開發更強力的核融合磁鐵",
+   "title_orig": "AI-powered approach could unlock more powerful magnets for fusion energy",
+   "source": "MIT News 麻省理工學院新聞",
+   "source_id": "mit-news",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+   "date": "2027-01-01"
+  },
+  {
+   "title_zh": null,
+   "title_orig": "Artemis III SLS Short Stack Rolls Out",
+   "source": "NASA 美國國家航空暨太空總署",
+   "source_id": "nasa",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out/",
    "date": "2026-12-31"
   },
   {
-   "title_zh": "NASA的Artemis III短堆組件注水測試倒數計時說明",
-   "title_orig": "NASA’s Artemis III Short Stack Tanking Test Countdown Explained",
+   "title_zh": "APOD：2026年12月31日——發射之年",
+   "title_orig": "APOD: 2026 December 31 – A Year of Launches",
    "source": "NASA 美國國家航空暨太空總署",
    "source_id": "nasa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/",
+   "url": "https://science.nasa.gov/image-article/apod-2026-december-31-a-year-of-launches/",
    "date": "2026-12-31"
   },
   {
-   "title_zh": "TB 26-11：用於高氧環境的織物",
-   "title_orig": "TB 26-11: Woven Fabric for Use in a High Oxygen Environment",
-   "source": "NASA 美國國家航空暨太空總署",
-   "source_id": "nasa",
+   "title_zh": "赫拉號望遠鏡對岩石小行星的暗部觀測視角",
+   "title_orig": "Hera’s underlit view of rocky asteroids",
+   "source": "ESA 歐洲太空總署",
+   "source_id": "esa",
    "lang": "en",
    "lang_label": "英文",
-   "url": "https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment/",
+   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-underlit-view-of-rocky-asteroids",
+   "date": "2026-12-31"
+  },
+  {
+   "title_zh": "敬祝新的一年創新有趣",
+   "title_orig": "Here’s to a Year of Innovating Interestingly",
+   "source": "IEEE Spectrum",
+   "source_id": "ieee-spectrum",
+   "lang": "en",
+   "lang_label": "英文",
+   "url": "https://spectrum.ieee.org/weird-times-in-tech",
    "date": "2026-12-31"
   },
   {
@@ -54,26 +94,6 @@
    "date": "2026-12-30"
   },
   {
-   "title_zh": "頂級科技 2027",
-   "title_orig": "Top Tech 2027",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/special-reports/top-tech-2027/",
-   "date": "2026-12-30"
-  },
-  {
-   "title_zh": "AI加速晶圓廠調查，但工程師仍負責找出根本原因",
-   "title_orig": "AI Speeds Up Fab Investigations, but Engineers Still Determine the Root Cause",
-   "source": "IEEE Spectrum",
-   "source_id": "ieee-spectrum",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://spectrum.ieee.org/spotlight-ai-semiconductor-fab-investigations",
-   "date": "2026-12-30"
-  },
-  {
    "title_zh": "這些2026年的發現屬初步結果，但可能產生巨大影響",
    "title_orig": "These 2026 findings are preliminary, but could have huge impacts",
    "source": "Science News",
@@ -84,7 +104,7 @@
    "date": "2026-12-30"
   },
   {
-   "title_zh": "2026年AI代理在執行任務上更勝一籌，下一步是什麼？",
+   "title_zh": "2026年AI代理在執行任務上更勝一籌，接下來會如何發展？",
    "title_orig": "In 2026, AI agents got better at doing tasks. What comes next?",
    "source": "Science News",
    "source_id": "science-news",
@@ -94,7 +114,7 @@
    "date": "2026-12-29"
   },
   {
-   "title_zh": "以科學為基礎感到驚奇",
+   "title_zh": "以科學為之驚嘆",
    "title_orig": "S'étonner avec la science",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
@@ -104,7 +124,7 @@
    "date": "2026-12-29"
   },
   {
-   "title_zh": "用科學讓你驚嘆的 20 篇文章（3）",
+   "title_zh": "用科學令人驚嘆的 20 篇文章（3）",
    "title_orig": "20 articles pour s’étonner avec la science (3)",
    "source": "CNRS Le Journal 法國國家科學研究中心",
    "source_id": "cnrs",
@@ -124,7 +144,7 @@
    "date": "2026-12-28"
   },
   {
-   "title_zh": "研究聯結主幹獨斷選擇的2026年國立天文臺值得關注的研究成果",
+   "title_zh": "研究聯合作為主導者獨斷選擇的2026年國立天文臺值得關注的研究成果",
    "title_orig": "研究連携主幹が独断で選んだ2026年注目の国立天文台の研究成果",
    "source": "國立天文台（日本 NAOJ）",
    "source_id": "naoj",
@@ -154,16 +174,6 @@
    "date": "2026-12-24"
   },
   {
-   "title_zh": "會員間的薪資不平等阻礙工會發展",
-   "title_orig": "Wage inequality among members hinders unions",
-   "source": "MIT News 麻省理工學院新聞",
-   "source_id": "mit-news",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://news.mit.edu/2026/wage-inequality-among-members-hinders-unions-1224",
-   "date": "2026-12-24"
-  },
-  {
    "title_zh": "赫拉號小行星在陽光下清晰可見",
    "title_orig": "Hera’s asteroids spotlit in sunlight",
    "source": "ESA 歐洲太空總署",
@@ -172,16 +182,6 @@
    "lang_label": "英文",
    "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-s-asteroids-spotlit-in-sunlight",
    "date": "2026-12-23"
-  },
-  {
-   "title_zh": "赫拉任務延長將前往未知小行星",
-   "title_orig": "Extended Hera mission will go to unknown asteroid",
-   "source": "ESA 歐洲太空總署",
-   "source_id": "esa",
-   "lang": "en",
-   "lang_label": "英文",
-   "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid",
-   "date": "2026-12-22"
   },
   {
    "title_zh": "H3火箭第12號機發射SDA衛星",
@@ -264,7 +264,7 @@
    "date": "2026-12-01"
   },
   {
-   "title_zh": "古方配方作為建築轉型的藍圖",
+   "title_zh": "古代配方作為建築轉型的藍圖",
    "title_orig": "Antike Rezepturen als Blaupause für die Bauwende",
    "source": "Fraunhofer 弗勞恩霍夫協會",
    "source_id": "fraunhofer",
@@ -275,6 +275,11 @@
   }
  ],
  "dropped": [
+  {
+   "source": "nasa",
+   "title": "Artemis III SLS Short Stack Rolls Out",
+   "reason": "含簡體字"
+  },
   {
    "source": "fraunhofer",
    "title": "KI-Modelle zur Krisenbewältigung",
